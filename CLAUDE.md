@@ -168,6 +168,19 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
   — o campo é `undefined` em toda linha e o sort fica estável na ordem em que o
   PostgREST devolveu. Para recortar nota por período, use `dateOfGameKey`, que lê a
   data do próprio `game_key`.
+- **Confirmação sem `game_key` é de qualquer jogo.** `snapshot.confirmations`
+  guarda os jogos passados também. Toda pergunta "fulano está confirmado?" passa
+  por `scopedConfirmationsForApp(snapshot)` (ou `scopedConfirmations` no
+  `game.service.js`), como a lista de presença faz. Em 06/12/2026 (v1.218.1, Harmonia
+  v1.204.1) o botão "Fora" checava sem escopo e respondia "Jogador já está
+  confirmado no jogo" para quem só tinha confirmado num jogo antigo.
+- **Quem sai nunca é promovido pela própria saída.** O banco promove a fila no
+  trigger `presence_promove_fila`, e "Ceder vaga" põe quem cede na **frente** da
+  fila. Sem excluir `old.player_id` da escolha, o banco devolvia a vaga a quem
+  acabou de cedê-la, e a trava de lotação recusava o primeiro da fila (incidente de
+  06/12/2026, corrigido na migration `20261206120000`, aplicada nos dois projetos).
+  Mexeu no trigger, rode `supabase/tests/promove-fila.pglite.mjs` (instruções no
+  topo do arquivo).
 
 ## Pendências conhecidas
 
@@ -190,6 +203,10 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
   começou em 22/10/2026, com 18 jogos votados para 16 duplas. **Decidido em
   09/10/2026, ainda não aplicado:** recortar por data do jogo (`dateOfGameKey`) a
   partir do `start_date` do `carne_rotation`.
+- **Migration também não sobe com o push, e o Claude não aplica.** O MCP do
+  Supabase está em `read_only=true`: serve para consultar e conferir (compare o
+  `md5` do `prosrc` com o arquivo), mas quem cola a migration no SQL Editor dos
+  **dois** projetos é o William.
 - **Edge Function não sobe com o push.** O push publica só o PWA. Mudou algo em
   `supabase/functions/*`, faça o deploy à mão nos **dois** projetos Supabase: o do
   Harmonia sai da branch `production` e o do Convocados sai do `main`.
