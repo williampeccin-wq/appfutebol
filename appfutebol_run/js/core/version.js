@@ -1,1 +1,1 @@
-export const APP_VERSION = 'v1.218.0-push-aniversario';
+export const APP_VERSION = 'v1.218.1-incluir-jogador-fora';
