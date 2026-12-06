@@ -7,7 +7,7 @@
 //   mkdir /tmp/pglite && (cd /tmp/pglite && npm init -y && npm i @electric-sql/pglite@0.2.17)
 //   node supabase/tests/promove-fila.pglite.mjs . /tmp/pglite
 //
-// Cobre: admin remove e o primeiro da fila entra (incidente 14/10), jogador
+// Cobre: ceder vaga (06/12), admin remove e o primeiro da fila entra (incidente 14/10), jogador
 // cancela, linha apagada, goleiro, convidado de linha, preferência para quem
 // está em dia, jogo sem limite, trava recusando a promoção, dado torto e
 // multi-tenant.
@@ -35,6 +35,7 @@ async function banco({ multi = false } = {}) {
   `);
   await db.exec(mig('20260929190000_trava_lotacao_presenca.sql'));
   await db.exec(mig('20261015180000_promove_fila_no_banco.sql'));
+  await db.exec(mig('20261206120000_promove_fila_nao_devolve_quem_cedeu.sql'));
   return db;
 }
 
@@ -91,6 +92,26 @@ async function jogoCheio(db, opts = {}) {
   await assert.rejects(q(db, `update presence_confirmations set status='confirmed' where player_id='bignoti'`), /JOGO_LOTADO/,
     'não há segunda vaga para quem o cliente escolheu errado');
   console.log('ok - admin remove: o primeiro da fila entra na mesma transação');
+}
+
+// ---------------------------------------------------------------- 06/12: o Samuel cede a vaga ao Paulo
+{
+  const db = await banco();
+  await meta(db, { max_players: 16 });
+  await jogoCheio(db);
+  // Leva 1 do app: quem cede vai para a fila NA FRENTE do Feijó (um segundo antes).
+  await q(db, `update presence_confirmations set status='cancelled',
+    data = data || '{"confirmed": false, "status": "waitlist", "waitlisted_at": "2026-10-13T09:59:59.000Z"}' where player_id='caue'`);
+  assert.equal((await status(db, 'caue')).ds, 'waitlist', 'quem cedeu não volta para o jogo pela própria saída');
+  assert.equal((await status(db, 'feijo')).status, 'confirmed', 'quem estava na frente da fila entra');
+  // Leva 2 do app: grava a confirmação do Feijó, que o banco já fez.
+  await q(db, `update presence_confirmations set status='confirmed' where player_id='feijo'`);
+  assert.equal(await linhaConfirmada(db), 16, '16 de 16');
+  // Abre outra vaga: agora quem cedeu volta primeiro.
+  await sair(db, 'p1');
+  assert.equal((await status(db, 'caue')).status, 'confirmed', 'na vaga seguinte, quem cedeu entra antes do Bignoti');
+  assert.equal((await status(db, 'bignoti')).ds, 'waitlist');
+  console.log('ok - ceder vaga: o primeiro da fila entra e quem cedeu espera na frente');
 }
 
 // ---------------------------------------------------------------- jogador comum cancela (o Broca)
