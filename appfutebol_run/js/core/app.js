@@ -2516,8 +2516,11 @@ if (action === "admin-remove-from-game") {
 
   if (!player) return;
 
-  const isPlayerConfirmed = Array.isArray(snapshot.confirmations)
-    && snapshot.confirmations.some((entry) => String(entry.player_id) === String(id) && isConfirmedEntry(entry));
+  // Só o jogo vigente conta, como na lista que o admin está vendo: sem o
+  // escopo, a confirmação de um jogo passado fazia o "Fora" responder que o
+  // jogador já estava confirmado.
+  const isPlayerConfirmed = scopedConfirmationsForApp(snapshot)
+    .some((entry) => String(entry.player_id) === String(id) && isConfirmedEntry(entry));
 
   if (!isPlayerConfirmed) {
     showToast("Jogador não está confirmado no jogo", "error");
@@ -2607,8 +2610,11 @@ if (action === "admin-add-to-game") {
 
   if (!player) return;
 
-  const isPlayerConfirmed = Array.isArray(snapshot.confirmations)
-    && snapshot.confirmations.some((entry) => String(entry.player_id) === String(id) && isConfirmedEntry(entry));
+  // Só o jogo vigente conta, como na lista que o admin está vendo: sem o
+  // escopo, a confirmação de um jogo passado fazia o "Fora" responder que o
+  // jogador já estava confirmado.
+  const isPlayerConfirmed = scopedConfirmationsForApp(snapshot)
+    .some((entry) => String(entry.player_id) === String(id) && isConfirmedEntry(entry));
 
   if (isPlayerConfirmed) {
     showToast("Jogador já está confirmado no jogo", "error");
