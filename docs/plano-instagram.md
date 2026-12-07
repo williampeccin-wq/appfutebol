@@ -371,10 +371,15 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 
 ## 5. Roteiros de reels
 
-**Regras que valem para os oito.**
+**Regras que valem para os doze.**
 
-- **30 a 60 segundos** — é a faixa com melhor taxa de alcance na base da Socialinsider
-  (5,60%) ([Socialinsider](https://www.socialinsider.io/blog/instagram-reels-statistics/)).
+- **20 a 45 segundos enquanto a conta estiver fria.** A faixa de melhor alcance medida é
+  30–60s (5,60% na base da Socialinsider,
+  [Socialinsider](https://www.socialinsider.io/blog/instagram-reels-statistics/)), mas o
+  teto mais baixo da seção 3 vale até 50 seguidores, e **ele manda**. Dois roteiros foram
+  escritos acima dele: o **R7** (40–60s), que fica como exceção porque é a peça de
+  confiança e não cabe em menos, e o **R4** (40–50s), que deve ser fechado em **45s** na
+  edição — a última batida dele é só o CTA.
 - **Vertical 9:16, celular na mão, sem tripé.** Se precisar de equipe, está errado.
 - **Fala a palavra-chave em voz alta** no primeiro segundo ("pelada", "mensalidade",
   "organizar") — o áudio é indexado.
@@ -623,6 +628,196 @@ Pelada não é só o jogo. O Convocados organiza o resto também.
 
 👉 Link na bio.
 🔥 Manda pro coitado que fez o churrasco das últimas cinco.
+
+#pelada #churrasco #futebolamador #resenha
+```
+
+---
+
+### A série do admin — R9 a R12
+
+**Por que estas quatro são diferentes das oito de cima.** R1 a R8 falam com o jogador: a
+dor é do grupo. R9 a R12 falam com **quem administra** — é ele que decide, que apanha e
+que instala. São peças de alta intenção e alcance frio baixo: rendem pouca visualização e
+muita **conversa no comentário**, que é onde um admin se reconhece. Não troque uma delas
+por uma de alcance esperando os dois efeitos.
+
+Duas cruzam com peças que já existem, e nenhuma substitui:
+
+| Nova | Cruza com | O que muda |
+|---|---|---|
+| R11 — O caixa | R2 — O comprovante | R2 é o **jogador** mandando o print; R11 é o **admin** olhando o caixa que aquele print encheu |
+| R12 — De quem é a vez | R8 — O churrasco | R8 é a piada do coitado da grelha; R12 é o **rodízio montado uma vez**, e o app lembrando por você |
+
+**Nunca grave as quatro na mesma semana.** São do mesmo registro e cansam. O encaixe é
+uma por semana, alternando com uma peça de alcance frio (R5, R8) na outra data.
+
+---
+
+### R9 — "Abre sozinha" · pilar 1 · 30–40s · *admin*
+
+**Gancho (0–3s):** o relógio do celular virando 21:00 numa segunda. Voz: *"Toda segunda,
+nove da noite, alguém tem que abrir a lista da pelada."*
+**Texto na tela:** `21h00 DE SEGUNDA`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–3s) | Relógio do celular virando 21:00 | `21h00 DE SEGUNDA` |
+| 2 (3–10s) | Grupo do WhatsApp: "abriu?", "abre aí", "tô esperando" | *"Se esse alguém esquece, o grupo cobra. Se abre atrasado, reclamam. Se abre cedo, lota antes de todo mundo ver."* |
+| 3 (10–16s) | Tela do app: novo jogo — data, hora, máximo de jogadores | *"No Convocados você marca o jogo uma vez: data, hora e quantas vagas."* `14 VAGAS` |
+| 4 (16–24s) | Marcando "Abrir inscrições automaticamente no horário" e escolhendo segunda, 21h | *"E deixa marcado a hora que abre."* `ABRE SOZINHA · SEG 21:00` |
+| 5 (24–33s) | Celular largado na mesa; a notificação chega sozinha: "Inscrições abertas ⚽" | *"Na segunda, nove da noite, o app abre e avisa o grupo. Você pode estar dormindo."* |
+| 6 (33–40s) | Rosto, câmera na mão | *"Marcar o jogo e agendar a abertura são de graça. Manda pro cara que abre a lista da sua pelada."* |
+
+**Áudio:** voz original; música instrumental baixa (−18 dB).
+**Variante que vale gravar depois:** o clube que usa **presença automática** — o jogo abre
+e os fixos **já entram confirmados**; quem não vai é que avisa. A notificação muda para
+*"Jogo aberto ⚽ — quem é fixo já está no jogo. Não vai? Avise no app."* É outro reel, não
+uma cena a mais: misturar os dois modos num vídeo só confunde quem nunca viu o app.
+**Por que dá para dizer "de graça":** marcar o jogo, confirmar, a fila de espera e
+**agendar a abertura** são Free por desenho — é a régua "diversão no Free, controle no
+Pro" do `CLAUDE.md`. Não estique isso para o resto.
+**Legenda:**
+```
+Abrir a lista da pelada toda segunda às 21h é tarefa de alguém — e esse alguém sempre esquece. No Convocados você agenda a abertura e o app avisa o grupo sozinho.
+
+Marcar o jogo, agendar a abertura e a fila de espera são de graça.
+
+👉 Link na bio.
+📲 Manda pro cara que abre a lista da sua pelada. É pra ele que eu fiz.
+
+#pelada #futebolamador #appdepelada #organizarpelada
+```
+
+---
+
+### R10 — "Quem tá devendo joga?" · pilar 1 + 2 · 35–45s · **a peça de comentário**
+
+**Gancho (0–4s):** rosto, direto na câmera, sem introdução. Voz: *"Na sua pelada, quem tá
+devendo a mensalidade joga?"*
+**Texto na tela:** `QUEM TÁ DEVENDO JOGA?`
+
+Esta é a única das quatro desenhada para **comentário**, não para envio. A pergunta divide
+qualquer grupo de pelada, e é a resposta do comentário que carrega o vídeo.
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Rosto, direto na câmera | `QUEM TÁ DEVENDO JOGA?` |
+| 2 (4–10s) | Grupo do WhatsApp, a cobrança constrangida rolando | *"Porque alguém tem que falar. E quem fala vira o chato da pelada."* |
+| 3 (10–17s) | Tela: "Regra para inadimplentes", as três opções lado a lado | *"O Convocados não decide isso por você. Ele te dá três."* `SEM BLOQUEIO · PARCIAL · TOTAL` |
+| 4 (17–28s) | Zoom em cada opção, uma por vez | *"Sem bloqueio: só fica marcado quem tá devendo. Parcial: quem tá devendo não entra, mas quem já tava confirmado fica. Total: não entra e sai da lista — a vaga vai pra fila."* |
+| 5 (28–36s) | Toque em "Quem está em dia tem preferência na fila de espera" | *"E tem o meio-termo: ninguém é barrado, mas quando abre vaga, quem tá em dia entra na frente."* |
+| 6 (36–44s) | Rosto | *"Só vale depois do vencimento, e o admin sempre pode pôr quem ele quiser. Qual dessas é a da sua pelada? Comenta — e manda pro grupo, que isso aí vai dar pano."* |
+
+**Áudio:** **só voz.** É uma pergunta, não um clipe.
+**Atenção de gravação:** não mostre nome de inadimplente real — nem borrado, nem de
+relance na rolagem. Use o clube de teste. Isto é dado pessoal e financeiro de terceiro, a
+pior combinação possível de vazar.
+**O que não dizer:** que o app "cobra" ou "bloqueia o devedor". Ele aplica a regra que o
+clube escolheu, **só depois do vencimento**, e o administrador nunca é bloqueado. Quem for
+isento — goleiro que não paga, perfil só do churrasco — nunca entra na conta.
+**Resposta pronta para o comentário que vai aparecer** ("isso é ruim, vai afastar gente"):
+*"Por isso são três opções e o padrão é a mais leve — sem bloqueio. Tem clube que só quer
+ver quem tá devendo, e tem clube que precisa da vaga. A regra é do grupo, não minha."*
+**Legenda:**
+```
+Mensalidade atrasada na pelada: quem tá devendo joga? No Convocados a regra é sua — sem bloqueio, bloqueio parcial ou total — e só passa a valer depois do vencimento.
+
+Tem também o meio-termo: ninguém barrado, mas quem está em dia entra na frente quando abre vaga.
+
+👉 Link na bio.
+💬 Comenta qual é a regra da sua pelada. Essa discussão existe em todo grupo.
+
+#pelada #mensalidade #futebolamador #organizarpelada
+```
+
+---
+
+### R11 — "O caixa" · pilar 2 · 35–45s · **o diferencial, lado admin**
+
+**Gancho (0–4s):** um caderninho ou o bloco de notas do celular com contas de pelada
+rabiscadas. Voz: *"Quanto tem no caixa da sua pelada agora?"*
+**Texto na tela:** `QUANTO TEM NO CAIXA?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Caderninho/bloco de notas com contas rabiscadas | `QUANTO TEM NO CAIXA?` |
+| 2 (4–10s) | Rolagem no grupo: prints de comprovante soltos entre mensagens | *"Se a resposta é 'tenho que somar', isso não é um caixa. É um palpite."* |
+| 3 (10–17s) | Tela Financeiro: saldo em caixa, entradas e saídas do mês, em atraso | *"Saldo, o que entrou, o que saiu e quem tá em atraso. Uma tela."* `SALDO EM CAIXA` |
+| 4 (17–23s) | Novo lançamento: despesa — aluguel da quadra | *"Aluguel da quadra, bola nova, água: você lança e sai do saldo."* |
+| 5 (23–33s) | **Sem corte.** Comprovante compartilhado do app do banco direto para o Convocados; o status vira Pago | *"E a entrada se lança sozinha. O jogador compartilha o comprovante do banco aqui dentro, e o app lê: valor, quem recebeu, data."* `BAIXA AUTOMÁTICA` |
+| 6 (33–39s) | Zoom no identificador da transação no comprovante | *"E confere o identificador do PIX. O mesmo comprovante não passa duas vezes."* `MESMO PRINT, 2× = NÃO` |
+| 7 (39–45s) | Rosto | *"Isso é do Pro — e hoje tá liberado pra quem está começando com a gente. Manda pro tesoureiro do seu grupo."* |
+
+**Áudio:** **só voz**, sem música. É a peça de credibilidade, igual à R2.
+**A cena 6 é a razão de existir deste reel.** "O app lê o comprovante" qualquer um promete;
+"o mesmo print não passa duas vezes" é específico, verificável e ninguém mais diz. Se
+precisar cortar o vídeo, corte a 4, nunca a 6.
+**Atenção de gravação:**
+- Comprovante de **teste**, sempre. Valor e nome de terceiro cobertos, inclusive na
+  pré-visualização do app do banco.
+- O caminho "compartilhar direto do banco" é **Android**. No iPhone o caminho é copiar no
+  banco e tocar em **"Colar comprovante"** no app — se gravar com iPhone, grave o Colar,
+  não invente a folha de compartilhamento.
+- Pode dizer, e é verdade: **a imagem do comprovante não fica guardada.**
+**O que não dizer, em nenhuma hipótese:** que o PIX com IA é grátis, ou de graça, ou grátis
+para sempre. É o gancho do Pro. A frase é a da seção 10, literal: *"hoje tá liberado pra
+quem está começando com a gente"*.
+**Legenda:**
+```
+Controle financeiro de pelada: saldo em caixa, o que entrou, o que saiu e quem tá em atraso, numa tela só. No Convocados o jogador manda o comprovante do PIX e a entrada se lança sozinha.
+
+O app confere valor, beneficiário, data e o identificador da transação — o mesmo comprovante não passa duas vezes.
+
+O financeiro completo faz parte do Pro, R$39,90/mês pelo clube todo, e hoje tá liberado pra quem está começando com a gente.
+
+👉 Link na bio.
+📲 Manda pro tesoureiro do seu grupo. Ele soma isso na mão hoje.
+
+#pelada #mensalidade #futebolamador #appdepelada
+```
+
+---
+
+### R12 — "De quem é a vez" · pilar 3 + 1 · 35–45s · *admin*
+
+**Gancho (0–4s):** grelha apagada, carne na bancada, ninguém por perto. Voz: *"De quem é o
+churrasco da semana que vem?"*
+**Texto na tela:** `DE QUEM É A VEZ?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Grelha apagada, carne na bancada | `DE QUEM É A VEZ?` |
+| 2 (4–11s) | Grupo: "acho que é do Marcão", "não, eu fiz mês passado", "foi o Léo" | *"Toda semana essa conversa. E sempre tem um que jura que já fez."* |
+| 3 (11–19s) | Tela: montando o rodízio, as duplas em sequência | *"Você monta as duplas uma vez e diz em que semana começa."* `RODÍZIO DO CHURRASCO` |
+| 4 (19–25s) | Tela do jogo, com a dupla da vez em destaque | *"Pronto. O app diz de quem é a vez, toda semana, sem ninguém puxar assunto."* |
+| 5 (25–31s) | Número ímpar de integrantes, e o "Grupo" entrando como par | *"Sobrou um sem dupla? O grupo inteiro vira o par dele."* `SOBROU UM = O GRUPO` |
+| 6 (31–38s) | Tela da nota do churrasco | *"E no dia seguinte todo mundo dá nota. Anônimo. Prepara o coração."* |
+| 7 (38–45s) | Volta pra grelha, rindo | *"Manda no grupo e vê quem reclama primeiro. É esse que tá devendo churrasco."* |
+
+**Áudio:** música de tendência, animada — mesma pegada da R8.
+**Atenção de gravação:**
+- A palavra na tela é **Churrasco**. "Carnê" é nome interno e **não aparece para o
+  usuário** — mas aparece no código e na branch do Harmonia, então confira o print antes
+  de publicar. Um frame escrito "carnê" num reel do Convocados é erro de produto, não de
+  edição.
+- **Não filme o ranking das duplas** prometendo "ciclo atual do rodízio". O recorte do
+  ranking tem uma pendência conhecida (está nas Pendências do `CLAUDE.md`) e o cartão pode
+  mostrar mais jogos do que o texto promete. Filme o rodízio e a nota, que estão certos.
+- **Não prometa que a média acompanha a dupla.** Trocar um integrante cria uma dupla nova,
+  e ela recomeça do zero no ranking. É o comportamento real; dizer o contrário vira
+  reclamação.
+**Vale dizer, e diferencia:** no churrasco **qualquer integrante do clube vota**, tenha
+confirmado o jogo ou não — quem foi só comer vota igual. A janela é das 23h do dia do jogo
+às 12h do dia seguinte.
+**Legenda:**
+```
+Rodízio do churrasco da pelada: você monta as duplas uma vez e o app diz de quem é a vez, toda semana. Acabou o "eu já fiz mês passado".
+
+Número ímpar? Quem sobrar tem o grupo inteiro como dupla. E no dia seguinte todo mundo dá nota, anônimo.
+
+👉 Link na bio.
+🔥 Manda no grupo e vê quem reclama primeiro.
 
 #pelada #churrasco #futebolamador #resenha
 ```
