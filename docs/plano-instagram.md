@@ -314,6 +314,16 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 > ar estão sem legenda** — com hashtag despriorizada, reel sem legenda não entra em busca
 > e não tem CTA; colar as duas é a tarefa de maior retorno desta semana, e não custa
 > gravação nenhuma.
+>
+> **Agendado em 08/12.** O R5 foi gravado e está **agendado para quinta 10/12, 9h**
+> (`PeladaTipos5.mp4`, 22s, 1080×1920), com legenda, no Upload-Post — a mídia já está na
+> fila do agendador, então o arquivo local não precisa ficar onde está. Os cinco tipos
+> ficaram: o que confirma e não vem, o goleiro que reclama da defesa, **o que nunca pagou a
+> mensalidade** (é esse o número 3 do CTA), o que chega no segundo tempo e o coitado que faz
+> o churrasco toda semana. Dois detalhes para o próximo render: o ouro e o navy usados na
+> peça (`#F5B82E` / `#1B365D`) não são os da marca (`#f0a500` / `#1a3a6e`), e a faixa
+> “25–35s” do roteiro original virou 22s — dentro do teto da seção 5, mas vale saber que a
+> peça ficou mais curta do que o plano previa.
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
@@ -321,7 +331,7 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 | Seg 07/12, 22h08 | **Reel publicado** (27s, sem legenda) · *fora do plano, colar a legenda à mão* | — | — | **Link na bio** |
 | ~~Ter 08/12, 19h~~ | ~~**Reel** R5~~ · **movido para 10/12** — a cota de dois reels da semana já saiu em 07/12 | — | — | — |
 | Seg 08/12 a Qui 10/12 | **Fase 0** — pedido de compartilhamento no grupo da pelada, no Harmonia e nos grupos de quadra | — | — | **Seguir + compartilhar o perfil** |
-| Qui 10/12, 9h | **Reel** R5 (25–35s) | 3 | “Os 5 tipos de jogador que toda pelada tem.” | **Marca o número 3 da sua pelada** |
+| Qui 10/12, 9h | **Reel** R5 — **agendado** (22s, legenda escrita) | 3 | “Toda pelada do Brasil tem esses 5.” | **Marca o número 3 da sua pelada** |
 | Dom 13/12 | **Bloco de produção** — grava os dois reels da semana 4 | — | — | — |
 | Seg 14/12 | **Gate da Fase 0**: passou de 40 seguidores? | — | — | — |
 
