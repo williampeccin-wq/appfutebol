@@ -339,7 +339,7 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
-| Ter 15/12, 19h | **Reel** R6 — **montado** (35s), falta a locução | 2 | "Lotou a pelada. E os 4 que ficaram de fora?" | Link na bio |
+| Ter 15/12, 19h | **Reel** R6 — **agendado** (33s, com locução e legenda) | 2 | "Lotou a pelada. E os 4 que ficaram de fora?" | Link na bio |
 | Qua 16/12, 19h | **Carrossel** 4 telas — só se a conta passou de 50 seguidores; senão pula | 5 | “Dezembro mata mais pelada que lesão.” | **Salva** |
 | Qui 17/12, 9h | **Reel** R7 (40–60s) — era 15/12 | 4 | "Por que eu fiz esse app, se já existia um." | Link na bio |
 | — | ~~**Reel** R8~~ · **movido para a semana 5** — a grade é de dois reels por semana | 3 | "O churrasco é sempre do mesmo coitado?" | **Manda pro coitado** |
@@ -595,15 +595,19 @@ Isso é de graça no Convocados.
 
 ---
 
-**Montado em 08/12.** A composição é `R6FilaEspera` no projeto Remotion
-(`src/R6FilaEspera.tsx`), 35s em 1080×1920, seis cenas na ordem acima. As telas do
-app não são mockup: saem de `marketing/instagram/render-telas.mjs`, que carrega o
-`css/app.css` de verdade e o markup dos templates do `app.js`; nomes e fotos são do
-clube de demonstração. O texto do push é o literal da Edge Function
-`notify-waitlist-promotion`. **Falta a locução:** as seis falas estão exportadas em
-`FALAS`, no topo do arquivo; grave ou gere `f1.mp3` … `f6.mp3` em `public/` e vire
-`COM_VOZ` para `true`. Sem voz o reel sai com a trilha e o texto na tela — é a
-cena 5 que mais perde, porque o "isso é de graça" mora só na fala.
+**Montado e agendado em 08/12.** A composição é `R6FilaEspera` no projeto
+Remotion (`src/R6FilaEspera.tsx`), **33s** em 1080×1920, seis cenas na ordem acima,
+com locução. As telas do app não são mockup: saem de
+`marketing/instagram/render-telas.mjs`, que carrega o `css/app.css` de verdade e o
+markup dos templates do `app.js`; nomes e fotos são do clube de demonstração. O
+texto do push é o literal da Edge Function `notify-waitlist-promotion`.
+
+As seis falas estão exportadas em `FALAS`, no topo do arquivo, e em
+`~/Downloads/convocados-r6/locucao-r6.txt`. Cada uma toca dentro da sua cena e é
+cortada no fim dela — só a **duração** de cada cena é escrita no código (lista
+`CENAS`), o início sai da soma, então esticar uma não quebra as outras. Foi o que
+aconteceu aqui: a cena 3 encolheu de 210 para 150 frames porque a locução dela é
+curta, e o reel fechou em 33s em vez de 35s.
 
 ---
 
