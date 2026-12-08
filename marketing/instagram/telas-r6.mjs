@@ -345,7 +345,7 @@ export const TELAS = [
     id: 'r6-03-fila-4',
     nome: 'Cena 3 · Fila de espera com 4, por ordem de chegada',
     html: jogo({ fila: FILA_4 }),
-    ancora: { seletor: '.waitlist-section', alvo: 'centro' },
+    ancora: { seletor: '.waitlist-section', alvo: 230 },
   },
   {
     id: 'r6-04-fila-3',
@@ -357,7 +357,7 @@ export const TELAS = [
       linha: [...LINHA.filter((p) => p.nome !== 'Thiago Barros'), FILA_4[0]],
       destaque: 'Murilo Pacheco',
     }),
-    ancora: { seletor: '.waitlist-section', alvo: 'centro' },
+    ancora: { seletor: '.waitlist-section', alvo: 230 },
   },
   {
     id: 'r6-05-push',
