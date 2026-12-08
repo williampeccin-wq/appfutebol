@@ -306,13 +306,22 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 
 > Reescrita em 07/12. Sai o carrossel, saem os stories, entra a Fase 0 (seção 3). Dois
 > reels, porque reel é o único formato que alcança quem não segue.
+>
+> **Ajustada em 08/12.** Os dois reels da semana **já saíram**, os dois em 07/12 — o de
+> 89s de manhã e um de 27s à noite, fora do plano. A cota está cumprida: publicar o R5
+> hoje seria o terceiro reel em trinta horas numa conta de 3 seguidores, que é volume sem
+> semente. O R5 vai para quinta 10/12 e o R6 escorrega para a semana 4. **Os dois reels no
+> ar estão sem legenda** — com hashtag despriorizada, reel sem legenda não entra em busca
+> e não tem CTA; colar as duas é a tarefa de maior retorno desta semana, e não custa
+> gravação nenhuma.
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
-| Seg 07/12 | **Reel já publicado** (89s, sem legenda) · *colar a legenda à mão no app* | — | — | **Link na bio** |
-| Seg 07/12 a Qui 10/12 | **Fase 0** — pedido de compartilhamento no grupo da pelada, no Harmonia e nos grupos de quadra | — | — | **Seguir + compartilhar o perfil** |
-| Ter 08/12, 19h | **Reel** R5 (25–35s) | 3 | “Os 5 tipos de jogador que toda pelada tem.” | **Marca o número 3 da sua pelada** |
-| Qui 10/12, 9h | **Reel** R6 (30–40s) | 2 | “Lotou a pelada. E os 4 que ficaram de fora?” | Link na bio |
+| Seg 07/12, 13h40 | **Reel publicado** (89s, sem legenda) · *colar a legenda à mão* | — | — | **Link na bio** |
+| Seg 07/12, 22h08 | **Reel publicado** (27s, sem legenda) · *fora do plano, colar a legenda à mão* | — | — | **Link na bio** |
+| ~~Ter 08/12, 19h~~ | ~~**Reel** R5~~ · **movido para 10/12** — a cota de dois reels da semana já saiu em 07/12 | — | — | — |
+| Seg 08/12 a Qui 10/12 | **Fase 0** — pedido de compartilhamento no grupo da pelada, no Harmonia e nos grupos de quadra | — | — | **Seguir + compartilhar o perfil** |
+| Qui 10/12, 9h | **Reel** R5 (25–35s) | 3 | “Os 5 tipos de jogador que toda pelada tem.” | **Marca o número 3 da sua pelada** |
 | Dom 13/12 | **Bloco de produção** — grava os dois reels da semana 4 | — | — | — |
 | Seg 14/12 | **Gate da Fase 0**: passou de 40 seguidores? | — | — | — |
 
@@ -320,9 +329,10 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
-| Ter 15/12, 19h | **Reel** R7 (40–60s) | 4 | "Por que eu fiz esse app, se já existia um." | Link na bio |
+| Ter 15/12, 19h | **Reel** R6 (30–40s) — veio da semana 3 | 2 | "Lotou a pelada. E os 4 que ficaram de fora?" | Link na bio |
 | Qua 16/12, 19h | **Carrossel** 4 telas — só se a conta passou de 50 seguidores; senão pula | 5 | “Dezembro mata mais pelada que lesão.” | **Salva** |
-| Qui 17/12, 9h | **Reel** R8 (30–45s) | 3 | "O churrasco é sempre do mesmo coitado?" | **Manda pro coitado** |
+| Qui 17/12, 9h | **Reel** R7 (40–60s) — era 15/12 | 4 | "Por que eu fiz esse app, se já existia um." | Link na bio |
+| — | ~~**Reel** R8~~ · **movido para a semana 5** — a grade é de dois reels por semana | 3 | "O churrasco é sempre do mesmo coitado?" | **Manda pro coitado** |
 | Sex 18/12 | **Revisão dos Insights** (seção 9): comparar com a linha de base de 07/12; trocar os horários só se houver volume | — | — | — |
 
 ### Semana 5 — 21 a 27/12 · *semana curta, feriado*
