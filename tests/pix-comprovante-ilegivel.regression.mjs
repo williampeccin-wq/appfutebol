@@ -35,8 +35,8 @@ assert.ok(inicio > 0 && fim > inicio, 'o bloco puro de valor/data precisa existi
 
 const dir = mkdtempSync(join(tmpdir(), 'pix-'));
 const arquivo = join(dir, 'validacao.ts');
-writeFileSync(arquivo, `${fonte.slice(inicio, fim)}\nexport { dateFromE2e, amountReject, resolvePaidDate };\n`);
-const { dateFromE2e, amountReject, resolvePaidDate } = await import(pathToFileURL(arquivo).href);
+writeFileSync(arquivo, `${fonte.slice(inicio, fim)}\nexport { dateFromE2e, amountReject, resolvePaidDate, normalizeE2e };\n`);
+const { dateFromE2e, amountReject, resolvePaidDate, normalizeE2e } = await import(pathToFileURL(arquivo).href);
 
 let n = 0;
 const eq = (real, esperado, msg) => { assert.deepEqual(real, esperado, msg); n += 1; };
@@ -117,3 +117,14 @@ for (const motivo of ['amount_unreadable', 'date_unreadable']) {
 }
 
 console.log(`OK — ${n} asserções. Comprovante ilegível é recusa própria e o E2E cobre a data.`);
+
+// ------------------------------------------------- Chave Pix não é E2E (09/12)
+//
+// DVD, Harmonia: a visão devolveu a Chave Pix aleatória do recebedor (UUID) como
+// e2e_id. Ela já estava em pix_receipts desde setembro, lida do mesmo jeito, e
+// todo comprovante para aquele recebedor caía em "já foi usado antes".
+assert.equal(normalizeE2e('2820edc5-a29a-4012-9b13-8227491fe5e4'), '', 'Chave Pix com hífens não é E2E');
+assert.equal(normalizeE2e('2820EDC5A29A40129B138227491FE5E4'), '', 'Chave Pix sem hífens não é E2E');
+assert.equal(normalizeE2e(' e1823612020261209 1153s19b42820f0 '), 'E18236120202612091153S19B42820F0', 'E2E de verdade passa, limpo');
+assert.equal(dateFromE2e(normalizeE2e('E18236120202612091153s19b42820f0')), '2026-12-09');
+console.log('ok — Chave Pix não vira E2E');

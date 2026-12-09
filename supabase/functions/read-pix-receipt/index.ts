@@ -98,6 +98,20 @@ function resolvePaidDate(ocrDate: string, e2e: string, monthBrt: string): { date
   return { date, reject: "" };
 }
 
+// Identificador lido → E2E utilizável, ou "" para tratar como ausente.
+//
+// A Chave Pix aleatória é um UUID (8-4-4-4-12 hex) e aparece no comprovante
+// logo acima do "ID da transação". Em 09/12/2026 (DVD, Harmonia) a visão
+// devolveu a chave do recebedor como e2e_id: ela já tinha entrado em
+// pix_receipts num pagamento de setembro, lida do mesmo jeito, e todo
+// comprovante para aquele recebedor passou a cair em "já foi usado antes".
+// Chave Pix não identifica pagamento nenhum — nunca é E2E.
+function normalizeE2e(raw: string): string {
+  const v = String(raw || "").replace(/\s+/g, "").toUpperCase();
+  if (/^[0-9A-F]{8}-?[0-9A-F]{4}-?[0-9A-F]{4}-?[0-9A-F]{4}-?[0-9A-F]{12}$/.test(v)) return "";
+  return v;
+}
+
 const PROMPT = [
   "Esta imagem é um comprovante de pagamento PIX brasileiro (print de app de banco).",
   "Extraia com precisão:",
@@ -107,6 +121,8 @@ const PROMPT = [
   "- e2e_id: o identificador único da transação PIX. Procure por rótulos como",
   "  \"ID da transação\", \"Identificador\", \"Código de autenticação\", \"Identificação\",",
   "  \"Controle\" ou \"E2E\" — costuma ter ~32 caracteres começando com E. \"\" se não aparecer.",
+  "  NÃO é a \"Chave Pix\" do recebedor (e-mail, telefone, CPF ou código no formato",
+  "  xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx): essa é o endereço de quem recebe, não a transação.",
   "- bank: instituição de origem (ex.: Nubank, Itaú). \"\" se não aparecer.",
   "Se a imagem NÃO for um comprovante de pagamento, is_receipt=false e o resto vazio/0.",
   "",
@@ -263,7 +279,7 @@ Deno.serve(async (req) => {
       beneficiary_name: String(parsed.beneficiary_name || ""),
       amount: Number(parsed.amount) || 0,
       date: String(parsed.date || ""),
-      e2e_id: String(parsed.e2e_id || "").replace(/\s+/g, "").toUpperCase(),
+      e2e_id: normalizeE2e(String(parsed.e2e_id || "")),
       bank: String(parsed.bank || ""),
     };
   } catch (error) {
