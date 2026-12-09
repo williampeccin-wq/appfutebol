@@ -181,6 +181,14 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
   06/12/2026, corrigido na migration `20261206120000`, aplicada nos dois projetos).
   Mexeu no trigger, rode `supabase/tests/promove-fila.pglite.mjs` (instruções no
   topo do arquivo).
+- **Comprovante "já foi usado antes" sem estar pago.** O `read-pix-receipt` deduplica
+  pelo `e2e_id` que a visão lê, e a Chave Pix aleatória do recebedor (UUID) fica logo
+  acima do "ID da transação" no print. Quando a visão devolvia a chave, ela entrava em
+  `pix_receipts` como se fosse pagamento e todo comprovante seguinte para aquele
+  recebedor caía em `duplicate_e2e` (DVD, Harmonia, 09/12/2026). Desde então
+  `normalizeE2e` descarta UUID (vira revisão do admin) e o prompt exclui a Chave Pix.
+  Diagnóstico: `select * from pix_receipts where e2e_id !~ '^E[0-9]{8}'`. A linha de
+  setembro do DVD com a chave ficou no banco; é inofensiva agora.
 
 ## Pendências conhecidas
 
