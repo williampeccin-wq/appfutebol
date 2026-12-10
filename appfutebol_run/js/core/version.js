@@ -1,1 +1,1 @@
-export const APP_VERSION = 'v1.204.1-incluir-jogador-fora';
+export const APP_VERSION = 'v1.205.0-churrasco-nota-recente';

@@ -14,7 +14,7 @@ import {
   listPlayers,
   isoToDisplay,
 } from './players.service.js';
-import { getCachedRatings, duoRatingAverages } from '../../services/ratings.service.js';
+import { getCachedRatings, latestDuoRatings } from '../../services/ratings.service.js';
 import { isVotingEnabled } from '../../core/flags.js';
 import { isMensalidadeExempt } from '../../domain/authz.js';
 import { isMensOkEffective } from '../../domain/rules.engine.js';
@@ -615,44 +615,51 @@ export function renderCarneScreen(snapshot, currentPlayer, projectedPlayers = nu
   `;
 }
 
-// Ranking dos churrascos do CICLO atual do rodízio (N duplas = N semanas).
+// Ranking dos churrascos: cada dupla do rodízio ATUAL com a nota do seu último
+// churrasco (10/12/2026). Ex-dupla não aparece — o voto dela continua no banco —
+// e dupla que ainda não teve churrasco votado fica no fim, sem posição.
 // Vive na aba Carne (lar natural do rodízio de duplas).
 function renderChurrascoRanking(snapshot) {
   if (!isVotingEnabled()) return '';
-  const churras = getCachedRatings().filter((r) => r.kind === 'churrasco');
-  if (!churras.length) {
+  const pairs = (snapshot.carne || []).find((e) => e.type === 'carne_rotation')?.pairs || [];
+  const keys = [...new Set(pairs
+    .filter((p) => p?.player1_id && p?.player2_id)
+    .map((p) => [String(p.player1_id), String(p.player2_id)].sort().join('|')))];
+  const notas = latestDuoRatings(getCachedRatings());
+  if (!keys.length || !keys.some((k) => notas[k])) {
     return `
       <section class="card">
         <div class="card-title">Ranking dos churrascos 🥩</div>
-        <div class="empty-inline">Ainda não há notas de churrasco.</div>
+        <div class="empty-inline">${keys.length
+          ? 'Nenhuma dupla do rodízio tem nota ainda. A votação abre às 23h do dia do jogo.'
+          : 'Monte o rodízio de duplas para o ranking aparecer.'}</div>
       </section>`;
   }
-  const n = ((snapshot.carne || []).find((e) => e.type === 'carne_rotation')?.pairs || []).length;
-  // Jogos com churrasco, mais recentes primeiro → recorta o ciclo atual (N jogos).
-  const lastByGame = {};
-  for (const r of churras) {
-    const g = String(r.game_key);
-    if (!lastByGame[g] || String(r.created_at) > String(lastByGame[g])) lastByGame[g] = r.created_at;
-  }
-  const recentGames = Object.keys(lastByGame).sort((a, b) => String(lastByGame[b]).localeCompare(String(lastByGame[a])));
-  const cycleGames = n ? recentGames.slice(0, n) : recentGames;
-  const duos = duoRatingAverages(churras, cycleGames);
   const name = (id) => (isCarneGroupId(id)
     ? CARNE_GROUP_NAME
     : (snapshot.players || []).find((p) => String(p.id) === String(id))?.name || 'Jogador');
-  const list = Object.entries(duos)
-    .map(([key, agg]) => { const [a, b] = String(key).split('|'); return { names: `${name(a)} e ${name(b)}`, avg: agg.avg, votes: agg.votes }; })
-    .sort((x, y) => y.avg - x.avg);
+  const nomes = (key) => { const [a, b] = key.split('|'); return `${name(a)} e ${name(b)}`; };
+  const diaMes = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+  const comNota = keys.filter((k) => notas[k])
+    .map((k) => ({ names: nomes(k), ...notas[k] }))
+    .sort((x, y) => (y.avg - x.avg) || y.gameKey.localeCompare(x.gameKey));
+  const semNota = keys.filter((k) => !notas[k]).map((k) => ({ names: nomes(k) }));
   return `
     <section class="card">
       <div class="card-title">Ranking dos churrascos 🥩</div>
-      <p class="footer-note">Média da dupla no ciclo atual do rodízio${n ? ` (${n} duplas)` : ''}.</p>
+      <p class="footer-note">Nota do último churrasco de cada dupla do rodízio.</p>
       <div class="churrasco-rank-list">
-        ${list.map((d, i) => `
+        ${comNota.map((d, i) => `
           <div class="churrasco-rank-row">
             <span class="churrasco-rank-pos">${i + 1}</span>
             <span class="churrasco-rank-name">${escapeHtml(d.names)}</span>
-            <span class="churrasco-rank-avg">${d.avg.toFixed(1)} <small>${d.votes} voto${d.votes === 1 ? '' : 's'}</small></span>
+            <span class="churrasco-rank-avg">${d.avg.toFixed(1)} <small>${diaMes(d.date)} · ${d.votes} voto${d.votes === 1 ? '' : 's'}</small></span>
+          </div>`).join('')}
+        ${semNota.map((d) => `
+          <div class="churrasco-rank-row is-sem-nota">
+            <span class="churrasco-rank-pos">–</span>
+            <span class="churrasco-rank-name">${escapeHtml(d.names)}</span>
+            <span class="churrasco-rank-avg"><small>ainda sem nota</small></span>
           </div>`).join('')}
       </div>
     </section>

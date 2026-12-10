@@ -190,9 +190,36 @@ export function rollingRatingWindow(meses = 12, hojeIso = null) {
   return { start: iso, end: hoje };
 }
 
-// Média por dupla (churrasco). gameKeys = jogos do ciclo (ou vazio = tudo).
-export function duoRatingAverages(rows, gameKeys = null) {
-  return aggregateByTarget(rows, 'churrasco', { gameKeys });
+// Nota do ÚLTIMO churrasco de cada dupla: a média dos votos do jogo mais recente
+// em que ela foi a dupla avaliada. Volta `{ [chave]: { avg, votes, gameKey, date } }`.
+//
+// Por que não a média do ciclo (10/12/2026): o corte do ciclo ordenava os jogos
+// por `created_at`, que a `ratings_public` não devolve. Sem ele a ordem era a do
+// PostgREST, e "os N mais recentes" virava os N MAIS ANTIGOS — no Harmonia o
+// cartão mostrava os churrascos de 17/06 a 07/10 e nenhum dos 9 seguintes.
+// "Mais recente" é decidido pela data do jogo, lida do game_key: o formato
+// `game_AAAA-MM-DD_HHMM` ordena cronologicamente como texto. Voto em chave sem
+// data ('default', formatos antigos) não entra.
+export function latestDuoRatings(rows) {
+  const porDupla = {};
+  for (const r of (rows || [])) {
+    if (r.kind !== 'churrasco') continue;
+    const gameKey = String(r.game_key);
+    const date = dateOfGameKey(gameKey);
+    if (!date) continue;
+    const id = String(r.target_id);
+    const atual = porDupla[id];
+    if (!atual || gameKey > atual.gameKey) porDupla[id] = { gameKey, date, sum: 0, n: 0 };
+    if (porDupla[id].gameKey !== gameKey) continue;
+    porDupla[id].sum += Number(r.score) || 0;
+    porDupla[id].n += 1;
+  }
+  const out = {};
+  for (const id in porDupla) {
+    const { gameKey, date, sum, n } = porDupla[id];
+    out[id] = { avg: sum / n, votes: n, gameKey, date };
+  }
+  return out;
 }
 
 // Data do jogo a que um voto pertence, lida do PRÓPRIO game_key

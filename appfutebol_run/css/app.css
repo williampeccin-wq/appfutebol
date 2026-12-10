@@ -7175,6 +7175,9 @@ body.vote-open { overflow: hidden; }
 .churrasco-rank-name { flex: 1 1 auto; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .churrasco-rank-avg { flex: 0 0 auto; font-weight: 700; color: var(--hfc-gold-200, #ffd980); }
 .churrasco-rank-avg small { font-weight: 600; color: var(--hfc-text-muted, #9fb0cc); margin-left: 4px; }
+/* Dupla do rodízio sem churrasco votado: fica no fim, sem posição nem dourado. */
+.churrasco-rank-row.is-sem-nota .churrasco-rank-pos { background: transparent; color: var(--hfc-text-muted, #9fb0cc); }
+.churrasco-rank-row.is-sem-nota .churrasco-rank-name { color: var(--hfc-text-muted, #9fb0cc); }
 
 /* Áurea no avatar do jogador melhor votado (aparece em todo lugar). */
 .avatar.avatar-aura {
