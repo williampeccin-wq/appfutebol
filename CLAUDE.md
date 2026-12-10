@@ -168,6 +168,11 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
   — o campo é `undefined` em toda linha e o sort fica estável na ordem em que o
   PostgREST devolveu. Para recortar nota por período, use `dateOfGameKey`, que lê a
   data do próprio `game_key`.
+  Já mordeu: o ranking dos churrascos recortava "os N jogos mais recentes" por
+  `created_at` e mostrava os N mais **antigos** (Harmonia, 22/10 a 10/12/2026). Desde a
+  v1.219.0 (Harmonia v1.205.0) cada dupla do rodízio atual mostra a nota do seu
+  último churrasco (`latestDuoRatings`); ex-dupla não aparece. Teste:
+  `tests/churrasco-nota-recente.regression.mjs`.
 - **Confirmação sem `game_key` é de qualquer jogo.** `snapshot.confirmations`
   guarda os jogos passados também. Toda pergunta "fulano está confirmado?" passa
   por `scopedConfirmationsForApp(snapshot)` (ou `scopedConfirmations` no
@@ -202,15 +207,6 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
 - **Resultado lançado tarde trava a votação de jogador.** Não está decidido entre
   (a) avisar o admin quando o jogo termina sem resultado e (b) abrir a votação
   sozinha um tempo depois do jogo, mesmo sem resultado.
-- **O ranking dos churrascos não recorta o ciclo.** `renderChurrascoRanking`
-  (`players.view.js`) fatia "os N jogos mais recentes" ordenando por `created_at`,
-  que não vem na leitura (armadilha acima). Enquanto houver menos jogos votados do
-  que duplas no rodízio ninguém percebe: o cartão mostra tudo desde o primeiro voto,
-  embora o texto prometa "ciclo atual do rodízio". Passando disso, o corte fica com
-  os jogos **mais antigos** e os churrascos novos param de entrar — no Harmonia isso
-  começou em 22/10/2026, com 18 jogos votados para 16 duplas. **Decidido em
-  09/10/2026, ainda não aplicado:** recortar por data do jogo (`dateOfGameKey`) a
-  partir do `start_date` do `carne_rotation`.
 - **Migration também não sobe com o push, e o Claude não aplica.** O MCP do
   Supabase está em `read_only=true`: serve para consultar e conferir (compare o
   `md5` do `prosrc` com o arquivo), mas quem cola a migration no SQL Editor dos
