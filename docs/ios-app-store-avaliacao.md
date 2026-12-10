@@ -147,6 +147,16 @@ O Harmonia é outra branch, outro Supabase e outro domínio. **Recomendo levar �
 4. **Harmonia fora da App Store:** confirmar.
 5. **Conteúdo de usuário:** qual o mínimo aceitável de denúncia e bloqueio (ocultar uma nota? bloquear um membro? avisar o admin?).
 
+### Decidido em 10/12/2026
+
+| # | Decisão |
+|---|---|
+| 1 | **Matrícula na Apple já** (Developer Program como organização, D-U-N-S 630024079). O código iOS começa depois que o Play aprovar o acesso de produção. |
+| 2 | **Primeira versão sem compra dentro do app.** O Pro continua mudando à mão em `clubs.plan`. No iOS, cadeado e upsell não mostram preço, botão de assinar nem link para pagar. O trilho de cobrança (IAP, pagamento alternativo ou link) fica para quando o Pro tiver preço, e será decidido uma vez para as duas lojas. |
+| 3 | **Build no Mac do William, testes no iPhone dele.** O VPS da Hostinger (Ubuntu 22.04, x86_64) não roda Xcode e já está ocupado com os robôs. Xcode Cloud fica como opção futura para gerar o TestFlight sem o Mac ligado. |
+| 4 | **Harmonia fora da App Store.** Segue no PWA do iPhone até migrar para o Convocados. |
+| 5 | **Mínimo de conteúdo de usuário:** (a) *denunciar* no perfil de um membro (foto imprópria, nome ofensivo, outro), avisando o admin do clube por push e numa lista na tela de admin, com uma linha numa tabela `reports` (RLS por clube, `club_id` na gravação); (b) *ocultar* o membro só para quem denunciou (foto e nome viram genéricos naquele aparelho); (c) o admin resolve com o que já existe (remover foto, tirar do clube); (d) contato de suporte nos Termos e na ficha da loja. Fora de propósito: denunciar nota (é anônima e agregada) e filtro automático de foto. Vale também para o Android. |
+
 ## Fontes consultadas
 
 - Apple: mudanças do iOS no Brasil (acordo com o CADE, 18/06/2026): https://www.apple.com/pt/newsroom/2026/06/apple-announces-changes-to-ios-in-brazil/
