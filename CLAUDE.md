@@ -215,6 +215,23 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
   `supabase/functions/*`, faça o deploy à mão nos **dois** projetos Supabase: o do
   Harmonia sai da branch `production` e o do Convocados sai do `main`.
 
+## Push de aniversário (25/11/2026, v1.218.0 no Convocados e v1.204.0 no Harmonia)
+
+Às 8h de Brasília, no dia do aniversário, todo integrante do clube recebe o nome
+do(s) aniversariante(s); o próprio aniversariante recebe os parabéns. Vale para quem
+joga e para quem é só do churrasco, e fica de fora quem está `deleted`, `left_team`,
+`pending` ou com `active === false`. É Free e o admin desliga em Config →
+Notificações (`settings.notifications.aniversario`).
+
+- A Edge Function `send-birthday-push` é **o mesmo arquivo nas duas branches**: ela
+  detecta o banco sem `clubs`/`club_id` (Harmonia) e roda no blob único. Mexeu, deploy
+  nos dois projetos com o mesmo código.
+- O cron `birthday-push-daily` (`0 11 * * *`) foi criado copiando o comando do cron
+  do lembrete de mensalidade e trocando o nome da função, para não colar segredo
+  (`supabase/CRON_birthday_push.sql`). O `CRON_SECRET` é do projeto, não da função.
+- A trava contra repetir no mesmo dia é o próprio `push_log` (`kind = 'aniversario'`).
+  Primeiro envio real: 11/12/2026, 20 pushes no Harmonia e 6 no Convocados.
+
 ## Quem vota no quê
 
 | Votação | Quem pode votar | Janela |
