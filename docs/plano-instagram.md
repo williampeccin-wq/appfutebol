@@ -86,38 +86,80 @@ pilar 1 terminando em "manda pro mano que organiza a sua".
 
 ## 3. Cadência semanal
 
-Realista para uma pessoa: **3 peças de feed + stories em 4 dias**, com **um bloco
-único de produção por semana**.
+> **Revisão de 07/12.** O que está aqui substitui a cadência anterior (3 peças de feed +
+> stories em quatro dias). O motivo está na revisão no alto da seção 4: a conta não tem
+> semente, e metade do esforço anterior ia para formatos que não alcançam quem não segue.
 
-| Dia | Peça | Horário | Pilar típico |
-|---|---|---|---|
-| **Terça** | **Reel** (descoberta) | 19h | 1 ou 3 |
-| **Quarta** | **Carrossel** (profundidade, salvamento) | 12h *ou* 19h | 2 ou 5 |
-| **Quinta** | **Reel** (produto ou prova) | 9h | 2 ou 4 |
-| Ter/Qua/Qui/Dom | **Stories**, 2 a 4 cards | fim de tarde | qualquer |
-| **Domingo** | **Bloco de produção** — 90 min: grava os 2 reels, monta o carrossel, agenda os três | — | — |
+### Fase 0 — a semente (08 a 14/12) · **antes de produzir mais peça**
 
-**Por que três e não cinco.** A recomendação que Mosseri dá é modesta: "alguns posts de
-feed por semana e 1–2 stories por dia" ([Nordlys](https://nordlys.io/en/blog/ako-casto-postovat-na-instagram)).
-Os "3 a 5 posts por semana" vêm da análise da Buffer de 9,6 milhões de posts, **não do
+Sair de **3 para 60–150 seguidores** vindos da rede real. Não é vaidade: é o conjunto
+inicial de onde o Instagram descobre quem se parece com eles, e é o que faz “envios por
+alcance” ter como existir. A 3 seguidores, nenhum sinal de ranqueamento tem denominador.
+
+| Onde | O que pedir | Por que primeiro |
+|---|---|---|
+| **O seu grupo de pelada** | Seguir **e** compartilhar o perfil em outro grupo de pelada | São os que já viram o app funcionando |
+| **O Harmonia FC** | O mesmo | Clube real que já usa o app — é também a primeira prova social possível |
+| **Grupos de quadra, trabalho, bairro** | Compartilhar o perfil | É onde está o admin que não te conhece |
+
+O pedido é **compartilhar o perfil**, nunca “curtir meu post”: perfil compartilhado vira
+seguidor, curtida avulsa não vira nada. Texto pronto, em três formatos, em
+[`marketing/instagram/texto-amigos.md`](../marketing/instagram/texto-amigos.md).
+
+**Gate em 14/12:** se a conta não passou de ~40 seguidores, o furo não é o Instagram — é
+que o pedido não chegou nas pessoas. Repita por mensagem individual **antes** de produzir
+mais peça.
+
+### A grade, por faixa de seguidor
+
+A mistura muda com o tamanho da conta, porque a distribuição muda:
+
+| Faixa | Reel | Carrossel | Post único | Stories |
+|---|---|---|---|---|
+| **até 50** · *hoje* | **2 por semana** | nenhum | nenhum | não |
+| 50 a 200 | 2 por semana | 1 por semana | eventual | 2 dias |
+| 200+ | 2 por semana | 1 por semana | eventual | 4 dias · **reel de teste volta** |
+
+| Dia | Peça | Horário |
+|---|---|---|
+| **Terça** | **Reel** — descoberta (pilar 1 ou 3) | 19h |
+| **Quinta** | **Reel** — produto ou resenha (pilar 2 ou 3) | 9h |
+| **Quarta** | Carrossel — **só a partir de 50 seguidores** | 19h |
+| **Domingo** | **Bloco de produção**, 90 min: grava os dois reels e agenda | — |
+
+**Duração do reel: 20 a 45 segundos.** A faixa de melhor alcance medida pela
+Socialinsider é 30–60s (5,60% — seção 1), e o plano original adotou ela. Para conta
+fria vale errar para o lado curto: menos segundo é menos chance de abandono antes do
+gancho pegar. **O reel de 07/12 tem 89 segundos**, o dobro do teto da faixa. Não é
+motivo para apagar — é motivo para o próximo ser metade disso. A única exceção é o **R7**,
+a peça de rosto: confiança precisa de tempo, e 40–60s segue dentro da faixa medida.
+
+**Legenda não é opcional em reel.** O reel de 07/12 subiu **sem legenda nenhuma**. Com
+hashtag despriorizada (seção 1), a legenda é o único texto que o Instagram tem para
+indexar e o único lugar onde o espectador descobre o que fazer depois. Reel sem legenda
+é reel sem CTA e fora da busca.
+
+**Por que duas e não três.** A recomendação que Mosseri dá é modesta: “alguns posts de
+feed por semana e 1–2 stories por dia” ([Nordlys](https://nordlys.io/en/blog/ako-casto-postovat-na-instagram)).
+Os “3 a 5 posts por semana” vêm da análise da Buffer de 9,6 milhões de posts, **não do
 Mosseri** ([Buffer](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram)).
-Três é o piso dessa faixa, é o que cabe num bloco de 90 min e é o que **não quebra na
-semana em que o app der problema** — e vai dar. Consistência de 8 semanas a 3 por
-semana vale mais que 2 semanas a 5 e um mês de silêncio.
+Duas peças bem feitas no formato que alcança valem mais que três em formatos que não
+alcançam — foi exatamente o que as duas primeiras semanas mediram. E duas cabem no bloco
+de 90 min **na semana em que o app der problema**, que vai dar.
 
-**Por que terça, quarta e quinta.** Na base da Buffer, **quarta é o melhor dia**,
-seguida de quinta e terça; **sexta e sábado são os dois piores**, em todas as faixas de
-horário. A janela de 18h–23h é a melhor em todo dia de semana exceto quinta, cuja melhor
-fatia é 9h ([Buffer](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram)).
-Bate com o público: o organizador é adulto que trabalha e mexe no celular à noite. A
-Sprout Social dá janelas diferentes e concorda só na quarta
+**Por que terça e quinta.** Na base da Buffer, **quarta é o melhor dia**, seguida de
+quinta e terça; **sexta e sábado são os dois piores**, em todas as faixas de horário. A
+janela de 18h–23h é a melhor em todo dia de semana exceto quinta, cuja melhor fatia é 9h
+([Buffer](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram)).
+A quarta fica reservada ao carrossel, que volta na faixa de 50+. A Sprout Social dá
+janelas diferentes e concorda só na quarta
 ([Sprout Social](https://sproutsocial.com/insights/data/instagram-best-times-to-post/)) —
-então **esses horários são hipótese inicial.** Na semana 4, troque pelos horários dos
-seus próprios Insights (seção 9).
+então **esses horários são hipótese**. Com 13 contas alcançadas em duas semanas, os
+Insights ainda não têm volume para desempatar: só vale trocar depois da semente.
 
-**Sábado e domingo são dia de pelada, não de post.** No sábado e domingo o admin está
-no campo — é dia de **stories de bastidor gravados no campo**, matéria-prima da semana
-seguinte, e não de peça de feed.
+**Sábado e domingo são dia de pelada, não de post.** No sábado e domingo o admin está no
+campo — é dia de **gravar matéria-prima no campo**, que é o que alimenta os reels da
+semana seguinte, e não de publicar.
 
 ### Reels de teste (trial reels) — como usar
 
@@ -128,11 +170,12 @@ verdade se performar ([Plumefy](https://plumefy.com/blog/instagram-trial-reels-g
 dias achou 2,3× mais alcance de não seguidores e 0,6× o engajamento — amostra de uma
 conta, não evidência ([CreatorHouse](https://creatorhouse.app/blog/trial-reels-14-day-test-2026)).
 
-> ⚠️ **O recurso exige 200 seguidores — e a @convocados.app começou do zero.**
+> ⚠️ **O recurso exige 200 seguidores — a conta tem 3** (lido em 07/12/2026).
 > Confirmado no próprio app em 23/11/2026, em *Configurações → Tipo de perfil e
-> ferramentas → Tenha acesso a mais ferramentas*: "Reels de teste — quando você alcançar
-> 200 seguidores". **Enquanto o número não cair, todo reel de teste deste plano está
-> indisponível**, e as linhas das semanas 3 e 7 ficam pendentes.
+> ferramentas → Tenha acesso a mais ferramentas*: “Reels de teste — quando você alcançar
+> 200 seguidores”. **Enquanto o número não cair, todo reel de teste deste plano está
+> indisponível**, e as linhas das semanas 3 e 7 ficam pendentes. A Fase 0 (seção 3) é o
+> caminho mais curto para destravar isso.
 >
 > **O substituto, até lá:** publique o gancho alternativo como **reel normal**, na terça,
 > e compare o **alcance de não seguidores** com o da terça anterior. É mais sujo — o
@@ -166,41 +209,52 @@ apagar nada — conta inelegível para recomendação perde o recurso
 
 ## 4. Calendário editorial — 8 semanas
 
-> ### ⏸️ Produção de vídeo parada — revisão de 23/11/2026
+> ### ▶️ Vídeo destravado e grade invertida — revisão de 07/12/2026
 >
-> **O que aconteceu.** Os oito roteiros da seção 5 pressupõem alguém gravando: rosto na
-> câmera em três deles, narração em todos. Isso não é viável para quem toca o projeto, e
-> a descoberta veio no primeiro dia de calendário, não antes.
+> **O que destravou.** O primeiro reel subiu em **07/12** (89 segundos, sem legenda). A
+> trava de produção de vídeo da revisão de 23/11 **caiu**, e caiu inteira: é um reel de
+> **rosto na câmera**, que era justamente o que aquela revisão dava como inviável. Isso
+> destrava os oito roteiros da seção 5, o **R7** inclusive, que não tinha substituto. Os reels voltam ao calendário e passam a ser o formato
+> principal — não por preferência, mas pelo que os números abaixo mostraram.
 >
-> **O que NÃO mudou.** Post único, carrossel e stories seguem exatamente como estavam —
-> são produzidos inteiros aqui e publicados pelo Upload-Post sem gravação nenhuma. As
-> peças de 23/11 e 25/11 já estão agendadas.
+> **O que os números disseram.** Sete peças de feed publicadas entre 23/11 e 03/12.
+> Lido dos Insights em 07/12, janela de 28 dias:
 >
-> **O que mudou.** Todo reel saiu do calendário **sem data de volta**. Semanas 1 e 2 foram
-> reescritas abaixo preservando os ganchos e trocando o formato. As semanas 3 a 8 ficam
-> como estão, porque dependem da decisão que ainda não foi tomada.
+> | Número | Valor |
+> |---|---|
+> | Seguidores | **3** |
+> | Contas únicas alcançadas | 13 |
+> | Visualizações | 28 |
+> | Curtidas | 5 |
+> | Comentários · salvamentos · envios | **0 · 0 · 0** |
+> | Compartilhamento de feed (repost) | 1 |
+> | Contas que engajaram | 2 |
+> | **Toques no link da bio** | **0** |
 >
-> #### As três saídas, e o que cada uma custa
+> Alcance por dia: 23/11 → 3 · 24/11 → 5 · 25/11 → 3 · 01/12 → 1 · 03/12 → 1 · todo o
+> resto → **0**. Alcance por tipo: 3 de seguidor, 5 de não seguidor. Visualização por
+> formato: 18 em post único, 10 em carrossel.
 >
-> | Saída | O que exige | O que custa |
-> |---|---|---|
-> | **Voz nativa do editor de Reels** | Escrever o texto no app e aplicar a voz automática. Zero gravação | Nada de credibilidade: o público lê aquela voz como convenção de criador, não como fraude |
-> | **Sem voz** — texto na tela + faixa em alta | Só escolher o áudio no editor | Perde a indexação do áudio falado (seção 5). Formato nativo e muito usado |
-> | **Voz sintética de fora** (`say` do macOS, outras) | Nada | **Não recomendada.** Soa como conta de spam, e contradiz no primeiro segundo a promessa de que aqui tem gente |
+> **O diagnóstico: o plano errou a ordem, não o conteúdo.** A tese da seção 1 — o
+> conteúdo tem que ser mandável — segue de pé, mas ela pressupõe **alguém para mandar**.
+> Post de feed e story são entregues primeiro a quem segue. Com 3 seguidores não existe
+> semente de onde o algoritmo parta, e foi isso que aconteceu: 7 peças alcançaram 13
+> contas. As peças não foram mal recebidas — elas não foram **entregues**.
 >
-> #### O que destrava quase tudo
+> Três consequências, todas já aplicadas abaixo:
 >
-> Uma **gravação de tela do app no celular**, de uns 60 segundos: abrir a convocação,
-> tocar em confirmar, ver a vaga mudar, mostrar a fila de espera. Não é atuar, é usar o
-> app. Desse único clipe saem as cenas de produto do **R2, R3 e R6** — três dos oito
-> roteiros. O que continua precisando de câmera na mão é o pilar 3 (cenas de campo) e o
-> R7, que é a peça de rosto e não tem substituto.
+> 1. **Semente antes de volume.** A seção 3 ganha uma **Fase 0**: sair de 3 para 60–150
+>    seguidores pela rede real, esta semana. Texto pronto em
+>    [`marketing/instagram/texto-amigos.md`](../marketing/instagram/texto-amigos.md).
+> 2. **Story a 3 seguidores é trabalho jogado fora.** Story não alcança quem não segue.
+>    Os quatro dias de story saem da cadência até a conta passar de 50.
+> 3. **Reel na frente, carrossel atrás.** O carrossel ganha em salvamento — com público.
+>    Aqui deu 10 visualizações e **0 salvamento**, com o CTA “salva pra quando for
+>    escolher”. O reel é o único formato com caminho próprio para quem não segue.
 >
-> #### Enquanto não houver decisão
->
-> A grade é de carrossel e card. Funciona, converte quem chega, mas **não descobre público
-> novo na mesma velocidade** — ver o custo anotado na semana 2. A compensação de curto
-> prazo é a ativação da rede pessoal, não mais volume de post.
+> **O que NÃO mudou:** os pilares (seção 2), os oito roteiros (5), a política de resposta
+> (7) e as regras de preço (10). Nada ali foi desmentido pelo dado — não houve dado
+> suficiente para desmentir.
 
 Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha ·
 **4** transparência · **5** dica de admin.
@@ -248,24 +302,48 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 > sua divulgação pessoal. **Isso torna a ativação da rede (abaixo) não um complemento, e
 > sim o motor da fase.**
 
-### Semana 3 — 07 a 13/12
+### Semana 3 — 07 a 13/12 · **a semana da semente**
+
+> Reescrita em 07/12. Sai o carrossel, saem os stories, entra a Fase 0 (seção 3). Dois
+> reels, porque reel é o único formato que alcança quem não segue.
+>
+> **Ajustada em 08/12.** Os dois reels da semana **já saíram**, os dois em 07/12 — o de
+> 89s de manhã e um de 27s à noite, fora do plano. A cota está cumprida: publicar o R5
+> hoje seria o terceiro reel em trinta horas numa conta de 3 seguidores, que é volume sem
+> semente. O R5 vai para quinta 10/12 e o R6 escorrega para a semana 4. **Os dois reels no
+> ar estão sem legenda** — com hashtag despriorizada, reel sem legenda não entra em busca
+> e não tem CTA; colar as duas é a tarefa de maior retorno desta semana, e não custa
+> gravação nenhuma.
+>
+> **Agendado em 08/12.** O R5 foi gravado e está **agendado para quinta 10/12, 9h**
+> (`PeladaTipos5.mp4`, 22s, 1080×1920), com legenda, no Upload-Post — a mídia já está na
+> fila do agendador, então o arquivo local não precisa ficar onde está. Os cinco tipos
+> ficaram: o que confirma e não vem, o goleiro que reclama da defesa, **o que nunca pagou a
+> mensalidade** (é esse o número 3 do CTA), o que chega no segundo tempo e o coitado que faz
+> o churrasco toda semana. Dois detalhes para o próximo render: o ouro e o navy usados na
+> peça (`#F5B82E` / `#1B365D`) não são os da marca (`#f0a500` / `#1a3a6e`), e a faixa
+> “25–35s” do roteiro original virou 22s — dentro do teto da seção 5, mas vale saber que a
+> peça ficou mais curta do que o plano previa.
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
-| Ter 08/12, 19h | **Reel** R5 (25–35s) | 3 | "Os 5 tipos de jogador que toda pelada tem." | **Marca o número 3 da sua pelada** |
-| Qua 09/12, 19h | **Carrossel** 5 telas — "Como acabar com o caloteiro do grupo (3 jeitos, e nenhum é brigar)" | 5 | "Ninguém gosta de cobrar amigo." | **Salva** |
-| Qui 10/12, 9h | **Reel** R6 (30–40s) | 2 | "Lotou a pelada. E os 4 que ficaram de fora?" | Link na bio |
-| — | **1º reel de teste**: gancho alternativo do R5 — *só com 200+ seguidores; senão vai como reel normal na terça (seção 3)* | 3 | — | — |
-| Ter/Qui/Dom | Stories: sequência **C** (prova social: primeiros clubes) | 4 | — | **Toque no link** |
+| Seg 07/12, 13h40 | **Reel publicado** (89s, sem legenda) · *colar a legenda à mão* | — | — | **Link na bio** |
+| Seg 07/12, 22h08 | **Reel publicado** (27s, sem legenda) · *fora do plano, colar a legenda à mão* | — | — | **Link na bio** |
+| ~~Ter 08/12, 19h~~ | ~~**Reel** R5~~ · **movido para 10/12** — a cota de dois reels da semana já saiu em 07/12 | — | — | — |
+| Seg 08/12 a Qui 10/12 | **Fase 0** — pedido de compartilhamento no grupo da pelada, no Harmonia e nos grupos de quadra | — | — | **Seguir + compartilhar o perfil** |
+| Qui 10/12, 9h | **Reel** R5 — **agendado** (22s, legenda escrita) | 3 | “Toda pelada do Brasil tem esses 5.” | **Marca o número 3 da sua pelada** |
+| Dom 13/12 | **Bloco de produção** — grava os dois reels da semana 4 | — | — | — |
+| Seg 14/12 | **Gate da Fase 0**: passou de 40 seguidores? | — | — | — |
 
 ### Semana 4 — 14 a 20/12 · *primeira revisão de números*
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
-| Ter 15/12, 19h | **Reel** R7 (40–60s) | 4 | "Por que eu fiz esse app, se já existia um." | Link na bio |
-| Qua 16/12, 19h | **Carrossel** 4 telas — "A pelada de fim de ano: como fechar o ano sem perder ninguém" | 5 | "Dezembro mata mais pelada que lesão." | **Salva** |
-| Qui 17/12, 9h | **Reel** R8 (30–45s) | 3 | "O churrasco é sempre do mesmo coitado?" | **Manda pro coitado** |
-| Sex 18/12 | **Revisão dos Insights** (seção 9): trocar os horários pelos seus, eleger os 2 ganchos campeões | — | — | — |
+| Ter 15/12, 19h | **Reel** R6 — **agendado** (33s, com locução e legenda) | 2 | "Lotou a pelada. E os 4 que ficaram de fora?" | Link na bio |
+| Qua 16/12, 19h | **Carrossel** 4 telas — só se a conta passou de 50 seguidores; senão pula | 5 | “Dezembro mata mais pelada que lesão.” | **Salva** |
+| Qui 17/12, 9h | **Reel** R7 (40–60s) — era 15/12 | 4 | "Por que eu fiz esse app, se já existia um." | Link na bio |
+| — | ~~**Reel** R8~~ · **movido para a semana 5** — a grade é de dois reels por semana | 3 | "O churrasco é sempre do mesmo coitado?" | **Manda pro coitado** |
+| Sex 18/12 | **Revisão dos Insights** (seção 9): comparar com a linha de base de 07/12; trocar os horários só se houver volume | — | — | — |
 
 ### Semana 5 — 21 a 27/12 · *semana curta, feriado*
 
@@ -313,10 +391,15 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 
 ## 5. Roteiros de reels
 
-**Regras que valem para os oito.**
+**Regras que valem para os doze.**
 
-- **30 a 60 segundos** — é a faixa com melhor taxa de alcance na base da Socialinsider
-  (5,60%) ([Socialinsider](https://www.socialinsider.io/blog/instagram-reels-statistics/)).
+- **20 a 45 segundos enquanto a conta estiver fria.** A faixa de melhor alcance medida é
+  30–60s (5,60% na base da Socialinsider,
+  [Socialinsider](https://www.socialinsider.io/blog/instagram-reels-statistics/)), mas o
+  teto mais baixo da seção 3 vale até 50 seguidores, e **ele manda**. Dois roteiros foram
+  escritos acima dele: o **R7** (40–60s), que fica como exceção porque é a peça de
+  confiança e não cabe em menos, e o **R4** (40–50s), que deve ser fechado em **45s** na
+  edição — a última batida dele é só o CTA.
 - **Vertical 9:16, celular na mão, sem tripé.** Se precisar de equipe, está errado.
 - **Fala a palavra-chave em voz alta** no primeiro segundo ("pelada", "mensalidade",
   "organizar") — o áudio é indexado.
@@ -512,6 +595,22 @@ Isso é de graça no Convocados.
 
 ---
 
+**Montado e agendado em 08/12.** A composição é `R6FilaEspera` no projeto
+Remotion (`src/R6FilaEspera.tsx`), **33s** em 1080×1920, seis cenas na ordem acima,
+com locução. As telas do app não são mockup: saem de
+`marketing/instagram/render-telas.mjs`, que carrega o `css/app.css` de verdade e o
+markup dos templates do `app.js`; nomes e fotos são do clube de demonstração. O
+texto do push é o literal da Edge Function `notify-waitlist-promotion`.
+
+As seis falas estão exportadas em `FALAS`, no topo do arquivo, e em
+`~/Downloads/convocados-r6/locucao-r6.txt`. Cada uma toca dentro da sua cena e é
+cortada no fim dela — só a **duração** de cada cena é escrita no código (lista
+`CENAS`), o início sai da soma, então esticar uma não quebra as outras. Foi o que
+aconteceu aqui: a cena 3 encolheu de 210 para 150 frames porque a locução dela é
+curta, e o reel fechou em 33s em vez de 35s.
+
+---
+
 ### R7 — "Por que eu fiz" · pilar 4 · 40–60s · *confiança*
 
 **Gancho (0–3s):** você sentado na beira do campo, de chuteira, suado.
@@ -565,6 +664,196 @@ Pelada não é só o jogo. O Convocados organiza o resto também.
 
 👉 Link na bio.
 🔥 Manda pro coitado que fez o churrasco das últimas cinco.
+
+#pelada #churrasco #futebolamador #resenha
+```
+
+---
+
+### A série do admin — R9 a R12
+
+**Por que estas quatro são diferentes das oito de cima.** R1 a R8 falam com o jogador: a
+dor é do grupo. R9 a R12 falam com **quem administra** — é ele que decide, que apanha e
+que instala. São peças de alta intenção e alcance frio baixo: rendem pouca visualização e
+muita **conversa no comentário**, que é onde um admin se reconhece. Não troque uma delas
+por uma de alcance esperando os dois efeitos.
+
+Duas cruzam com peças que já existem, e nenhuma substitui:
+
+| Nova | Cruza com | O que muda |
+|---|---|---|
+| R11 — O caixa | R2 — O comprovante | R2 é o **jogador** mandando o print; R11 é o **admin** olhando o caixa que aquele print encheu |
+| R12 — De quem é a vez | R8 — O churrasco | R8 é a piada do coitado da grelha; R12 é o **rodízio montado uma vez**, e o app lembrando por você |
+
+**Nunca grave as quatro na mesma semana.** São do mesmo registro e cansam. O encaixe é
+uma por semana, alternando com uma peça de alcance frio (R5, R8) na outra data.
+
+---
+
+### R9 — "Abre sozinha" · pilar 1 · 30–40s · *admin*
+
+**Gancho (0–3s):** o relógio do celular virando 21:00 numa segunda. Voz: *"Toda segunda,
+nove da noite, alguém tem que abrir a lista da pelada."*
+**Texto na tela:** `21h00 DE SEGUNDA`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–3s) | Relógio do celular virando 21:00 | `21h00 DE SEGUNDA` |
+| 2 (3–10s) | Grupo do WhatsApp: "abriu?", "abre aí", "tô esperando" | *"Se esse alguém esquece, o grupo cobra. Se abre atrasado, reclamam. Se abre cedo, lota antes de todo mundo ver."* |
+| 3 (10–16s) | Tela do app: novo jogo — data, hora, máximo de jogadores | *"No Convocados você marca o jogo uma vez: data, hora e quantas vagas."* `14 VAGAS` |
+| 4 (16–24s) | Marcando "Abrir inscrições automaticamente no horário" e escolhendo segunda, 21h | *"E deixa marcado a hora que abre."* `ABRE SOZINHA · SEG 21:00` |
+| 5 (24–33s) | Celular largado na mesa; a notificação chega sozinha: "Inscrições abertas ⚽" | *"Na segunda, nove da noite, o app abre e avisa o grupo. Você pode estar dormindo."* |
+| 6 (33–40s) | Rosto, câmera na mão | *"Marcar o jogo e agendar a abertura são de graça. Manda pro cara que abre a lista da sua pelada."* |
+
+**Áudio:** voz original; música instrumental baixa (−18 dB).
+**Variante que vale gravar depois:** o clube que usa **presença automática** — o jogo abre
+e os fixos **já entram confirmados**; quem não vai é que avisa. A notificação muda para
+*"Jogo aberto ⚽ — quem é fixo já está no jogo. Não vai? Avise no app."* É outro reel, não
+uma cena a mais: misturar os dois modos num vídeo só confunde quem nunca viu o app.
+**Por que dá para dizer "de graça":** marcar o jogo, confirmar, a fila de espera e
+**agendar a abertura** são Free por desenho — é a régua "diversão no Free, controle no
+Pro" do `CLAUDE.md`. Não estique isso para o resto.
+**Legenda:**
+```
+Abrir a lista da pelada toda segunda às 21h é tarefa de alguém — e esse alguém sempre esquece. No Convocados você agenda a abertura e o app avisa o grupo sozinho.
+
+Marcar o jogo, agendar a abertura e a fila de espera são de graça.
+
+👉 Link na bio.
+📲 Manda pro cara que abre a lista da sua pelada. É pra ele que eu fiz.
+
+#pelada #futebolamador #appdepelada #organizarpelada
+```
+
+---
+
+### R10 — "Quem tá devendo joga?" · pilar 1 + 2 · 35–45s · **a peça de comentário**
+
+**Gancho (0–4s):** rosto, direto na câmera, sem introdução. Voz: *"Na sua pelada, quem tá
+devendo a mensalidade joga?"*
+**Texto na tela:** `QUEM TÁ DEVENDO JOGA?`
+
+Esta é a única das quatro desenhada para **comentário**, não para envio. A pergunta divide
+qualquer grupo de pelada, e é a resposta do comentário que carrega o vídeo.
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Rosto, direto na câmera | `QUEM TÁ DEVENDO JOGA?` |
+| 2 (4–10s) | Grupo do WhatsApp, a cobrança constrangida rolando | *"Porque alguém tem que falar. E quem fala vira o chato da pelada."* |
+| 3 (10–17s) | Tela: "Regra para inadimplentes", as três opções lado a lado | *"O Convocados não decide isso por você. Ele te dá três."* `SEM BLOQUEIO · PARCIAL · TOTAL` |
+| 4 (17–28s) | Zoom em cada opção, uma por vez | *"Sem bloqueio: só fica marcado quem tá devendo. Parcial: quem tá devendo não entra, mas quem já tava confirmado fica. Total: não entra e sai da lista — a vaga vai pra fila."* |
+| 5 (28–36s) | Toque em "Quem está em dia tem preferência na fila de espera" | *"E tem o meio-termo: ninguém é barrado, mas quando abre vaga, quem tá em dia entra na frente."* |
+| 6 (36–44s) | Rosto | *"Só vale depois do vencimento, e o admin sempre pode pôr quem ele quiser. Qual dessas é a da sua pelada? Comenta — e manda pro grupo, que isso aí vai dar pano."* |
+
+**Áudio:** **só voz.** É uma pergunta, não um clipe.
+**Atenção de gravação:** não mostre nome de inadimplente real — nem borrado, nem de
+relance na rolagem. Use o clube de teste. Isto é dado pessoal e financeiro de terceiro, a
+pior combinação possível de vazar.
+**O que não dizer:** que o app "cobra" ou "bloqueia o devedor". Ele aplica a regra que o
+clube escolheu, **só depois do vencimento**, e o administrador nunca é bloqueado. Quem for
+isento — goleiro que não paga, perfil só do churrasco — nunca entra na conta.
+**Resposta pronta para o comentário que vai aparecer** ("isso é ruim, vai afastar gente"):
+*"Por isso são três opções e o padrão é a mais leve — sem bloqueio. Tem clube que só quer
+ver quem tá devendo, e tem clube que precisa da vaga. A regra é do grupo, não minha."*
+**Legenda:**
+```
+Mensalidade atrasada na pelada: quem tá devendo joga? No Convocados a regra é sua — sem bloqueio, bloqueio parcial ou total — e só passa a valer depois do vencimento.
+
+Tem também o meio-termo: ninguém barrado, mas quem está em dia entra na frente quando abre vaga.
+
+👉 Link na bio.
+💬 Comenta qual é a regra da sua pelada. Essa discussão existe em todo grupo.
+
+#pelada #mensalidade #futebolamador #organizarpelada
+```
+
+---
+
+### R11 — "O caixa" · pilar 2 · 35–45s · **o diferencial, lado admin**
+
+**Gancho (0–4s):** um caderninho ou o bloco de notas do celular com contas de pelada
+rabiscadas. Voz: *"Quanto tem no caixa da sua pelada agora?"*
+**Texto na tela:** `QUANTO TEM NO CAIXA?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Caderninho/bloco de notas com contas rabiscadas | `QUANTO TEM NO CAIXA?` |
+| 2 (4–10s) | Rolagem no grupo: prints de comprovante soltos entre mensagens | *"Se a resposta é 'tenho que somar', isso não é um caixa. É um palpite."* |
+| 3 (10–17s) | Tela Financeiro: saldo em caixa, entradas e saídas do mês, em atraso | *"Saldo, o que entrou, o que saiu e quem tá em atraso. Uma tela."* `SALDO EM CAIXA` |
+| 4 (17–23s) | Novo lançamento: despesa — aluguel da quadra | *"Aluguel da quadra, bola nova, água: você lança e sai do saldo."* |
+| 5 (23–33s) | **Sem corte.** Comprovante compartilhado do app do banco direto para o Convocados; o status vira Pago | *"E a entrada se lança sozinha. O jogador compartilha o comprovante do banco aqui dentro, e o app lê: valor, quem recebeu, data."* `BAIXA AUTOMÁTICA` |
+| 6 (33–39s) | Zoom no identificador da transação no comprovante | *"E confere o identificador do PIX. O mesmo comprovante não passa duas vezes."* `MESMO PRINT, 2× = NÃO` |
+| 7 (39–45s) | Rosto | *"Isso é do Pro — e hoje tá liberado pra quem está começando com a gente. Manda pro tesoureiro do seu grupo."* |
+
+**Áudio:** **só voz**, sem música. É a peça de credibilidade, igual à R2.
+**A cena 6 é a razão de existir deste reel.** "O app lê o comprovante" qualquer um promete;
+"o mesmo print não passa duas vezes" é específico, verificável e ninguém mais diz. Se
+precisar cortar o vídeo, corte a 4, nunca a 6.
+**Atenção de gravação:**
+- Comprovante de **teste**, sempre. Valor e nome de terceiro cobertos, inclusive na
+  pré-visualização do app do banco.
+- O caminho "compartilhar direto do banco" é **Android**. No iPhone o caminho é copiar no
+  banco e tocar em **"Colar comprovante"** no app — se gravar com iPhone, grave o Colar,
+  não invente a folha de compartilhamento.
+- Pode dizer, e é verdade: **a imagem do comprovante não fica guardada.**
+**O que não dizer, em nenhuma hipótese:** que o PIX com IA é grátis, ou de graça, ou grátis
+para sempre. É o gancho do Pro. A frase é a da seção 10, literal: *"hoje tá liberado pra
+quem está começando com a gente"*.
+**Legenda:**
+```
+Controle financeiro de pelada: saldo em caixa, o que entrou, o que saiu e quem tá em atraso, numa tela só. No Convocados o jogador manda o comprovante do PIX e a entrada se lança sozinha.
+
+O app confere valor, beneficiário, data e o identificador da transação — o mesmo comprovante não passa duas vezes.
+
+O financeiro completo faz parte do Pro, R$39,90/mês pelo clube todo, e hoje tá liberado pra quem está começando com a gente.
+
+👉 Link na bio.
+📲 Manda pro tesoureiro do seu grupo. Ele soma isso na mão hoje.
+
+#pelada #mensalidade #futebolamador #appdepelada
+```
+
+---
+
+### R12 — "De quem é a vez" · pilar 3 + 1 · 35–45s · *admin*
+
+**Gancho (0–4s):** grelha apagada, carne na bancada, ninguém por perto. Voz: *"De quem é o
+churrasco da semana que vem?"*
+**Texto na tela:** `DE QUEM É A VEZ?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Grelha apagada, carne na bancada | `DE QUEM É A VEZ?` |
+| 2 (4–11s) | Grupo: "acho que é do Marcão", "não, eu fiz mês passado", "foi o Léo" | *"Toda semana essa conversa. E sempre tem um que jura que já fez."* |
+| 3 (11–19s) | Tela: montando o rodízio, as duplas em sequência | *"Você monta as duplas uma vez e diz em que semana começa."* `RODÍZIO DO CHURRASCO` |
+| 4 (19–25s) | Tela do jogo, com a dupla da vez em destaque | *"Pronto. O app diz de quem é a vez, toda semana, sem ninguém puxar assunto."* |
+| 5 (25–31s) | Número ímpar de integrantes, e o "Grupo" entrando como par | *"Sobrou um sem dupla? O grupo inteiro vira o par dele."* `SOBROU UM = O GRUPO` |
+| 6 (31–38s) | Tela da nota do churrasco | *"E no dia seguinte todo mundo dá nota. Anônimo. Prepara o coração."* |
+| 7 (38–45s) | Volta pra grelha, rindo | *"Manda no grupo e vê quem reclama primeiro. É esse que tá devendo churrasco."* |
+
+**Áudio:** música de tendência, animada — mesma pegada da R8.
+**Atenção de gravação:**
+- A palavra na tela é **Churrasco**. "Carnê" é nome interno e **não aparece para o
+  usuário** — mas aparece no código e na branch do Harmonia, então confira o print antes
+  de publicar. Um frame escrito "carnê" num reel do Convocados é erro de produto, não de
+  edição.
+- **Não filme o ranking das duplas** prometendo "ciclo atual do rodízio". O recorte do
+  ranking tem uma pendência conhecida (está nas Pendências do `CLAUDE.md`) e o cartão pode
+  mostrar mais jogos do que o texto promete. Filme o rodízio e a nota, que estão certos.
+- **Não prometa que a média acompanha a dupla.** Trocar um integrante cria uma dupla nova,
+  e ela recomeça do zero no ranking. É o comportamento real; dizer o contrário vira
+  reclamação.
+**Vale dizer, e diferencia:** no churrasco **qualquer integrante do clube vota**, tenha
+confirmado o jogo ou não — quem foi só comer vota igual. A janela é das 23h do dia do jogo
+às 12h do dia seguinte.
+**Legenda:**
+```
+Rodízio do churrasco da pelada: você monta as duplas uma vez e o app diz de quem é a vez, toda semana. Acabou o "eu já fiz mês passado".
+
+Número ímpar? Quem sobrar tem o grupo inteiro como dupla. E no dia seguinte todo mundo dá nota, anônimo.
+
+👉 Link na bio.
+🔥 Manda no grupo e vê quem reclama primeiro.
 
 #pelada #churrasco #futebolamador #resenha
 ```
@@ -772,13 +1061,28 @@ visualização não entram na planilha** — são vaidade para este objetivo. Um
 | **Instalações ok, clube não nasce** | O problema é o onboarding, não o marketing | Esse número é o que importa de verdade. Vira tarefa de produto: onde o admin para no primeiro jogo? |
 | **Tudo parado 3 semanas** | Cadência ou pilar errado | Não aumente volume. Troque a **mistura**: dobre o pilar 1 por 2 semanas e meça |
 
-### Dois marcos
+### A linha de base — 07/12/2026
 
-- **18/12 (semana 4):** trocar os horários do plano pelos seus Insights; eleger os 2
-  ganchos campeões e remixar na semana 5.
-- **15/01 (semana 8):** decidir o ciclo seguinte com 8 semanas de dado próprio. Se o
-  pilar 1 dominar os envios, ele pode virar 40% da grade; se não, mude a mistura, não a
-  frequência.
+Compare com isto, não com benchmark. Duas primeiras semanas, 7 peças de feed:
+
+| Métrica | 07/12/2026 |
+|---|---|
+| Seguidores | 3 |
+| Contas alcançadas (28 dias) | 13 |
+| Envios | 0 |
+| Salvamentos | 0 |
+| **Toques no link** | **0** |
+| Instalações vindas do Instagram | 0 — consequência direta da linha acima |
+
+**Zero toque no link em duas semanas significa que o funil da seção anterior ainda não
+começou.** Não há o que diagnosticar na etapa 3 enquanto a etapa 1 está em 13. É por isso
+que a Fase 0 vem antes de qualquer ajuste de gancho, CTA ou horário.
+
+**Na faixa de até 50 seguidores a métrica-chefe muda:** é **seguidor vindo da rede real**,
+contado à mão, não toque no link. Toque no link volta a ser a chefe quando houver público
+a quem o link possa ser mostrado.
+
+### Dois marcos
 
 **Benchmark externo só como referência frouxa:** a Socialinsider aponta ~0,50% de
 engajamento médio em carrossel e ~0,48% em reel no 3º trimestre de 2026

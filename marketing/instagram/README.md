@@ -63,6 +63,36 @@ de título e apoio) e rode o render. Os ganchos dos R1–R8 estão na seção 5 
   Threads, não. Legenda errada no ar só se corrige à mão, no app. Mais uma razão para
   o pente passar antes do agendamento, não depois.
 
+## Gerar os prints de tela do app
+
+Para os reels que mostram o app por dentro. Não são mockups: o markup sai dos
+templates de `appfutebol_run/js/core/app.js` e a folha de estilo é a do app
+(`css/app.css`), carregada inteira. Só os dados são fictícios — nomes e fotos do
+clube de demonstração, que não são de pessoa real.
+
+```bash
+node marketing/instagram/render-telas.mjs
+```
+
+```bash
+node marketing/instagram/render-telas.mjs r6-03-fila-4
+```
+
+Saem em `saida/`, 1440×3249 (tela de celular, 3×), prontos para entrar na timeline
+do Remotion. As telas ficam em `telas-r6.mjs`.
+
+- **Mexeu numa tela no `app.js`? Copie o template para o `telas-*.mjs`.** Nada
+  avisa: o print continua gerando, só que de uma tela que não existe mais.
+- **O Chrome não abre janela com menos de 500 px CSS.** Pedir 390 faz ele desenhar
+  em 500 e capturar só os 390 da esquerda — foi assim que o quinto ícone da barra de
+  baixo sumiu do primeiro lote. Por isso a janela é de 500, o app fica nos 480 do
+  `max-width` e o `sips` recorta as faixas.
+- **Telefone fica de fora.** A linha do confirmado mostra o telefone no app
+  (`app.js:6359`); nos prints, não. É dado de pessoa, mesmo fictícia, e num print
+  que vai para o Instagram não tem o que fazer ali.
+- **Tela "rolada" não usa `window.scrollTo`**: o headless ignora na captura. O
+  enquadramento vem de `ancora`, que sobe o `#app` até o elemento cair onde se quer.
+
 ## Quem faz o quê
 
 | Etapa | Quem |
