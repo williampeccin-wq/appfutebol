@@ -88,5 +88,6 @@ for pkg, por_dia in sorted(linhas.items()):
         soma_i += i; soma_d += u
         print(f"  {d}  {i:8d}  {u:11d}  {a:6d}")
     ult = por_dia[datas[-1]]
-    print(f"  soma {len(datas)}d: +{soma_i} / -{soma_d} · total de usuários que já instalaram: {n(ult, 'Total User Installs')} · último dia no relatório: {datas[-1]}")
+    # "Total User Installs" vem sempre 0 (o Google parou de preencher); o que vale é "ativos"
+    print(f"  soma {len(datas)}d: +{soma_i} / -{soma_d} · aparelhos ativos no último dia: {n(ult, 'Active Device Installs')} · último dia no relatório: {datas[-1]}")
 PY
