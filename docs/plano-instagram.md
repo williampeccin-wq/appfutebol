@@ -341,7 +341,8 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 |---|---|---|---|---|
 | Ter 15/12, 19h | **Reel** R6 — **agendado** (33s, com locução e legenda) | 2 | "Lotou a pelada. E os 4 que ficaram de fora?" | Link na bio |
 | Qua 16/12, 19h | **Carrossel** 4 telas — só se a conta passou de 50 seguidores; senão pula | 5 | “Dezembro mata mais pelada que lesão.” | **Salva** |
-| Qui 17/12, 9h | **Reel** R7 (40–60s) — era 15/12 | 4 | "Por que eu fiz esse app, se já existia um." | Link na bio |
+| ~~Qui 17/12, 9h~~ | ~~**Reel** R7~~ · **movido para 22/12** — o vídeo ficou pronto em 15/12, e a cota do mês só volta ao cheio em 21/12 | 4 | — | — |
+| Ter 22/12, 19h | **Reel** R7 — **agendado** (`ManifestoApp.mp4`, 31,7s, com áudio e legenda) | 4 | "Cansado de aplicativo enrolado?" | Link na bio |
 | — | ~~**Reel** R8~~ · **movido para a semana 5** — a grade é de dois reels por semana | 3 | "O churrasco é sempre do mesmo coitado?" | **Manda pro coitado** |
 | Sex 18/12 | **Revisão dos Insights** (seção 9): comparar com a linha de base de 07/12; trocar os horários só se houver volume | — | — | — |
 
