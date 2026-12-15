@@ -642,6 +642,60 @@ Aqui: preço escrito, sorteio de times de graça pra sempre, e eu respondendo to
 
 ---
 
+### R7b — "A carta" · pilar 4 · 30–40s · *confiança, sem rosto e sem voz*
+
+**Mesma tese do R7, outro formato.** Existe porque o R7 pede câmera, tempo e
+disposição de aparecer, e nem sempre os três coincidem. Aqui não há rosto nem
+locução: é texto na tela, trilha baixa, montado no Remotion com os prints que já
+existem. Quando sobrar tempo para gravar, o R7 continua de pé — um não substitui
+o outro, são a mesma peça em dois orçamentos.
+
+**Por que funciona sem rosto.** O formato vira o argumento. A primeira linha
+assume a limitação, e assumir prova a tese melhor do que um vídeo bem produzido
+provaria: um app feito por uma pessoa só tem um vídeo feito por uma pessoa só.
+
+**Não usar voz sintética nesta peça.** Nos outros reels a locução gerada é
+narração de produto e não incomoda. Aqui o conteúdo é "sou uma pessoa de
+verdade" — dizer isso com voz gerada é a única peça do plano em que a ferramenta
+contradiz a mensagem. Sem voz é melhor que com voz falsa.
+
+**Gancho (0–4s):** fundo navy, escudo pequeno, texto entrando.
+**Texto:** `ESSE VÍDEO É SÓ TEXTO.` / `NÃO TENHO EQUIPE PRA FAZER OUTRA COISA.`
+
+| Cena | Imagem | Texto na tela |
+|---|---|---|
+| 1 (0–4s) | Fundo navy, escudo pequeno | `ESSE VÍDEO É SÓ TEXTO.` · `NÃO TENHO EQUIPE PRA FAZER OUTRA COISA.` |
+| 2 (4–11s) | Texto entrando linha a linha | `Eu jogo pelada toda semana.` · `E eu era o cara que organizava: a planilha, a cobrança, o churrasco.` · `Usei o que tinha.` |
+| 3 (11–20s) | Três cartões entrando, um por vez | `O preço não estava na tela.` · `O que era de graça virou pago.` · `Ninguém respondia o que eu perguntava.` |
+| 4 (20–28s) | Preço grande, em ouro | `R$ 39,90/mês pelo clube todo.` · `O sorteio de times é de graça e sempre vai ser.` · `Preço combinado é preço mantido.` |
+| 5 (28–34s) | Prints do app passando | `O resto é o app: presença, fila de espera, mensalidade, campeonato, churrasco.` |
+| 6 (34–40s) | Escudo + CTA | `Tá na Play desde 21 de novembro.` · `Pergunta o que quiser nos comentários.` · `Eu respondo. Eu, não um robô.` |
+
+**Áudio:** só trilha, baixa. Nada de locução — nem gravada, nem gerada.
+**Atenção:** não citar o concorrente pelo nome, como no R7. As três frases da
+cena 4 são as da régua de preço (§10), palavra por palavra.
+**Upgrade barato, se um dia sobrarem quinze minutos:** filmar **só as mãos** — o
+celular na mesa, você mexendo no app, a chuteira do lado. Não precisa de luz nem
+de enquadrar rosto, e dá a textura que texto puro não dá. Entra no lugar das
+cenas 2 e 5, sem reescrever nada.
+**Montagem:** `R7bCarta.tsx` no projeto Remotion, 1200 frames a 30fps.
+**Legenda:**
+```
+Eu jogo pelada e eu era o cara que organizava: a planilha, a cobrança, o churrasco.
+
+Fiz o Convocados porque o que eu usava escondia o preço, cobrou pelo que era de graça e não respondia ninguém.
+
+Aqui o preço está escrito: R$ 39,90/mês pelo clube todo. O sorteio de times é de graça e sempre vai ser. Preço combinado é preço mantido.
+
+Esse vídeo é só texto porque eu não tenho equipe pra fazer outra coisa. É um cara só.
+
+👉 Link na bio. Pergunta o que quiser aqui 👇
+
+#pelada #futebolamador #appdepelada #feitonobrasil
+```
+
+---
+
 ### R8 — "O churrasco" · pilar 3 + 2 · 30–45s
 
 **Gancho (0–3s):** grelha acesa, carne. Voz: *"É sempre o mesmo coitado que faz o
