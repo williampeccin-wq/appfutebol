@@ -78,11 +78,26 @@ node marketing/instagram/render-telas.mjs
 node marketing/instagram/render-telas.mjs r6-03-fila-4
 ```
 
+```bash
+node marketing/instagram/render-telas.mjs --telas=telas-r8.mjs
+```
+
 Saem em `saida/`, 1440×3249 (tela de celular, 3×), prontos para entrar na timeline
-do Remotion. As telas ficam em `telas-r6.mjs`.
+do Remotion.
+
+| Arquivo | Telas |
+|---|---|
+| `telas-comum.mjs` | casca (cabeçalho, barra de baixo), elenco e fotos do clube de demonstração |
+| `telas-r6.mjs` | R6, a fila de espera — é o padrão quando não se passa `--telas` |
+| `telas-r8.mjs` | R8, o churrasco: rodízio, votação da nota e ranking do ciclo |
 
 - **Mexeu numa tela no `app.js`? Copie o template para o `telas-*.mjs`.** Nada
-  avisa: o print continua gerando, só que de uma tela que não existe mais.
+  avisa: o print continua gerando, só que de uma tela que não existe mais. O
+  comentário no topo de cada arquivo diz de que função veio cada pedaço.
+- **O churrasco mora no `players.view.js`, não no `app.js`.** O rodízio, o
+  ranking e o resumo são de `modules/players/players.view.js`; só a votação é do
+  `core/app.js`. Classe e chave de aba dizem `carne`; todo texto visível diz
+  churrasco.
 - **O Chrome não abre janela com menos de 500 px CSS.** Pedir 390 faz ele desenhar
   em 500 e capturar só os 390 da esquerda — foi assim que o quinto ícone da barra de
   baixo sumiu do primeiro lote. Por isso a janela é de 500, o app fica nos 480 do

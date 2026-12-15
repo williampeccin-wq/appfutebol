@@ -720,6 +720,11 @@ Esse vídeo é só texto porque eu não tenho equipe pra fazer outra coisa. É u
 **Gancho (0–3s):** grelha acesa, carne. Voz: *"É sempre o mesmo coitado que faz o
 churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 
+> **As telas do app já estão geradas** (15/12), em `marketing/instagram/saida/`
+> e copiadas para o `public/` do projeto Remotion: `tela-r8-01-rodizio.png`
+> (cena 3), `tela-r8-02-nota.png` e `tela-r8-03-ranking.png` (cena 4). Gerar de
+> novo: `node marketing/instagram/render-telas.mjs --telas=telas-r8.mjs`.
+
 | Cena | Imagem | Fala / texto na tela |
 |---|---|---|
 | 1 (0–4s) | Grelha, carne, fumaça | `É SEMPRE O MESMO, NÉ?` |

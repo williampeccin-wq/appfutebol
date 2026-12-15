@@ -3,6 +3,7 @@
 //
 //   node marketing/instagram/render-telas.mjs            # todas
 //   node marketing/instagram/render-telas.mjs r6-03-fila-4
+//   node marketing/instagram/render-telas.mjs --telas=telas-r8.mjs
 //
 // Sai em marketing/instagram/saida/<id>.png (ignorado pelo git — é derivado).
 // Usa o Chrome instalado em modo headless; nenhuma dependência de npm.
@@ -25,7 +26,11 @@ import { promisify } from 'node:util';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { TELAS } from './telas-r6.mjs';
+// Qual conjunto de telas renderizar: --telas=telas-r8.mjs. Sem a opção, o R6,
+// que foi o primeiro e já está referenciado em outros lugares.
+const ARQ_TELAS = (process.argv.find((a) => a.startsWith('--telas=')) || '').slice(8)
+  || 'telas-r6.mjs';
+const { TELAS } = await import(`./${ARQ_TELAS}`);
 
 const run = promisify(execFile);
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -131,7 +136,7 @@ ${ancora ? `<script>
 </body></html>`;
 
 async function main() {
-  const pedidas = process.argv.slice(2);
+  const pedidas = process.argv.slice(2).filter((a) => !a.startsWith('--'));
   const fila = pedidas.length ? TELAS.filter((t) => pedidas.includes(t.id)) : TELAS;
 
   if (!fila.length) {
