@@ -613,6 +613,24 @@ curta, e o reel fechou em 33s em vez de 35s.
 
 ### R7 — "Por que eu fiz" · pilar 4 · 40–60s · *confiança*
 
+> **Produzido em 15/12 como `ManifestoApp.mp4`** (31,7s, 1080×1920, com áudio),
+> fora do Remotion. Não é o roteiro abaixo filmado: é um vídeo de anúncio com
+> atores e cenas geradas, mesma tese e mesmos três incômodos, sem rosto do
+> William. Os cartões são `Preço escrito na tela`, `Sorteio grátis pra sempre` e
+> `Gente de verdade`, e o fecho traz escudo, assinatura, `Baixe grátis · Google
+> Play`, domínio e arroba. Passa na régua do §10: "grátis pra sempre" aparece
+> colado no **sorteio**, que é um dos itens que podem ser prometidos para
+> sempre, e não solto sobre o app.
+>
+> **Atenção à camisa da seleção.** Aos ~6s o ator usa camisa da CBF, com escudo
+> e as cinco estrelas. É uniforme licenciado aparecendo em anúncio de produto —
+> risco de marca, não de régua. Se for reaproveitar o vídeo, vale trocar esse
+> plano.
+>
+> As duas outras versões continuam de pé e sem conflito: o roteiro abaixo (rosto
+> na câmera, para quando houver equipamento e tempo) e o **R7b** (texto na tela,
+> montado em `R7bCarta.tsx`, 40s, renderizado mas não publicado).
+
 **Gancho (0–3s):** você sentado na beira do campo, de chuteira, suado.
 Voz: *"Já existia um app de pelada. Eu fiz outro. Vou te contar por quê."*
 **Texto:** `POR QUE EU FIZ OUTRO APP DE PELADA`
