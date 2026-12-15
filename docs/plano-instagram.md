@@ -331,7 +331,7 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 | Seg 07/12, 22h08 | **Reel publicado** (27s, sem legenda) · *fora do plano, colar a legenda à mão* | — | — | **Link na bio** |
 | ~~Ter 08/12, 19h~~ | ~~**Reel** R5~~ · **movido para 10/12** — a cota de dois reels da semana já saiu em 07/12 | — | — | — |
 | Seg 08/12 a Qui 10/12 | **Fase 0** — pedido de compartilhamento no grupo da pelada, no Harmonia e nos grupos de quadra | — | — | **Seguir + compartilhar o perfil** |
-| Qui 10/12, 9h | **Reel** R5 — **agendado** (22s, legenda escrita) | 3 | “Toda pelada do Brasil tem esses 5.” | **Marca o número 3 da sua pelada** |
+| Qui 10/12, 9h | **Reel** R5 — **publicado** 9h em ponto, [reel](https://www.instagram.com/reel/DgxGpoQBvcU/) | 3 | “Toda pelada do Brasil tem esses 5.” | **Marca o número 3 da sua pelada** |
 | Dom 13/12 | **Bloco de produção** — grava os dois reels da semana 4 | — | — | — |
 | Seg 14/12 | **Gate da Fase 0**: passou de 40 seguidores? | — | — | — |
 
