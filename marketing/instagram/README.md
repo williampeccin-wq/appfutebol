@@ -158,6 +158,12 @@ node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs --voz=pt-BR-Fr
 As falas e o teto de cada cena ficam num `locucao-<reel>.mjs`, que é a **mesma**
 lista da tabela do roteiro no plano. Os MP3 saem em `saida/locucao-<reel>/`.
 
+**Energia: +25Hz de tom e +8% de velocidade, e esse é o padrão da casa.** Ficam no
+`locucao-<reel>.mjs` como `TOM_PADRAO` e `VELOCIDADE_PADRAO`; dá para variar na
+linha de comando com `--tom=` e `--base=`. Comece uma peça nova por esses
+números — foram ouvidos e aprovados no R8, em 15/12, depois de a primeira versão
+ser reprovada com "parece de velório".
+
 - **Não troque pelo `say` do macOS.** As vozes de sistema são compactas e soam
   robóticas: reprovadas em 15/12 para locução de reel, depois de um lote gerado e
   ouvido. As "enhanced" nem estão instaladas, e ainda assim não chegariam perto
@@ -175,6 +181,17 @@ lista da tabela do roteiro no plano. Os MP3 saem em `saida/locucao-<reel>/`.
   Remotion é um só para todos, e já tem `f1`…`f6` (R6), `r1`…`r7`, `v1`…`v6` e
   `voz1`…`voz5` de peças antigas. Sem o prefixo, gerar a locução de um reel novo
   apaga a de outro.
+- **A voz neural lê plano, e plano soa fúnebre.** No tom natural a locução sai
+  correta e sem vida — serve para tutorial, não para anúncio. Subir tom e
+  velocidade é o que dá energia; passar de +40Hz vira desenho animado. É a
+  primeira coisa a conferir quando uma peça "está certa mas não empolga".
+- **A fala tem de dizer o nome do produto e a assinatura.** O cartão do fim não
+  basta: quem assiste de ouvido precisa sair sabendo como o app se chama.
+  "Convocados: convoca, joga, resenha" entra na boca do locutor, não só na tela.
+- **Fala vende o que a tela resolve, não descreve a tela.** "Fica escrito de quem
+  é a vez" foi reprovado por isso: narra a interface. "O aplicativo mostra de
+  quem é a vez, e acabou a discussão" nomeia a dor — a briga do churrasco nunca
+  foi não saber, foi discutir.
 - **Peça que promete gente de verdade não leva voz gerada.** O R7b diz "sou uma
   pessoa de verdade, pode confiar"; dizer isso com voz sintética é o único lugar do
   plano em que a ferramenta contradiz a mensagem. Está anotado no `R7bCarta.tsx`.
