@@ -13,9 +13,10 @@
 
 export const NOME = 'r8';
 
-// Voz do sistema (`say -v '?'` lista as de pt_BR). A Luciana é a única que
-// coube nos tetos do R6 sem acelerar; as outras servem, é questão de gosto.
-export const VOZ = 'Luciana';
+// Voz neural do edge-tts. As de pt-BR são três: AntonioNeural (masculina),
+// FranciscaNeural e ThalitaMultilingualNeural. Masculina aqui porque a peça é a
+// piada do coitado da grelha; trocar é um `--voz=` na linha de comando.
+export const VOZ = 'pt-BR-AntonioNeural';
 
 export const FALAS = [
   {

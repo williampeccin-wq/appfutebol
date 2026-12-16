@@ -143,34 +143,38 @@ gente ([`docs/marca-comunicacao.md`](../../docs/marca-comunicacao.md)).
 
 ## Locução
 
-A voz dos reels sai daqui, com a voz de sistema do macOS (`say`) — sem conta, sem
-chave e sem custo. `say -v '?'` lista as nove de pt_BR.
+A voz dos reels sai daqui, com o **`edge-tts`** — as vozes neurais da Microsoft,
+sem chave e sem custo. Três em pt-BR: `pt-BR-AntonioNeural`,
+`pt-BR-FranciscaNeural` e `pt-BR-ThalitaMultilingualNeural`.
 
 ```bash
 node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs
 ```
 
 ```bash
-node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs --voz=Reed
+node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs --voz=pt-BR-FranciscaNeural
 ```
 
 As falas e o teto de cada cena ficam num `locucao-<reel>.mjs`, que é a **mesma**
-lista da tabela do roteiro no plano. Os MP3 saem em `saida/locucao-<reel>/`, mono,
-24 kHz, 48 kbps.
+lista da tabela do roteiro no plano. Os MP3 saem em `saida/locucao-<reel>/`.
 
+- **Não troque pelo `say` do macOS.** As vozes de sistema são compactas e soam
+  robóticas: reprovadas em 15/12 para locução de reel, depois de um lote gerado e
+  ouvido. As "enhanced" nem estão instaladas, e ainda assim não chegariam perto
+  das neurais. Fica escrito para ninguém "simplificar" de volta — o `say` é
+  nativo e tentador, e a diferença só aparece no ouvido, não no script.
+- **O texto sai da máquina.** O edge-tts sintetiza no servidor da Microsoft. Para
+  legenda de anúncio tanto faz, mas não mande por ali nada que não possa sair, e
+  sem internet não roda. Essa é a única dependência externa do diretório.
 - **O teto é teto.** No Remotion cada locução toca dentro da sua cena e é cortada
-  no fim dela: o que passa some, não vaza para a seguinte. O gerador mede o que o
-  `say` produziu e, se passou, refaz na velocidade que a sobra pede. Se nem a
-  215 ppm couber, ele avisa em vez de entregar uma fala decapitada — aí ou a frase
+  no fim dela: o que passa some, não vaza para a seguinte. O gerador mede o que
+  saiu e, se passou, refaz na velocidade que a sobra pede (`--rate`). Se nem a
+  +40% couber, ele avisa em vez de entregar uma fala decapitada — aí ou a frase
   encurta, ou a cena estica no `dur` da lista `CENAS` do `.tsx`.
 - **O nome leva o reel junto: `r8-f1.mp3`, não `f1.mp3`.** O `public/` do projeto
   Remotion é um só para todos, e já tem `f1`…`f6` (R6), `r1`…`r7`, `v1`…`v6` e
   `voz1`…`voz5` de peças antigas. Sem o prefixo, gerar a locução de um reel novo
   apaga a de outro.
-- **O `say` entrega AIFF, e o ffmpeg do Remotion não lê AIFF.** O build embutido
-  não tem demuxer de AIFF; por isso o `say` grava WAV (`--file-format=WAVE`) e só
-  então vira mp3. E o `afconvert`, que é nativo, **decodifica** mp3 mas não
-  codifica — não dá para dispensar o ffmpeg.
 - **Peça que promete gente de verdade não leva voz gerada.** O R7b diz "sou uma
   pessoa de verdade, pode confiar"; dizer isso com voz sintética é o único lugar do
   plano em que a ferramenta contradiz a mensagem. Está anotado no `R7bCarta.tsx`.

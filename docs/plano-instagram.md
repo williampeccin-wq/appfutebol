@@ -725,17 +725,18 @@ churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 > (cena 3), `tela-r8-02-nota.png` e `tela-r8-03-ranking.png` (cena 4). Gerar de
 > novo: `node marketing/instagram/render-telas.mjs --telas=telas-r8.mjs`.
 >
-> **A locução também está gerada** (15/12), na voz Luciana do sistema, em
-> `marketing/instagram/saida/locucao-r8/` e já copiada para o `public/` do
+> **A locução também está gerada** (15/12), na voz neural `pt-BR-AntonioNeural`,
+> em `marketing/instagram/saida/locucao-r8/` e já copiada para o `public/` do
 > Remotion como `r8-f1.mp3` … `r8-f5.mp3` — uma por cena, na ordem da tabela
-> abaixo. As cinco cabem nos tetos sem acelerar (3,55s / 3,82s / 5,33s / 4,87s /
-> 5,69s). As falas vivem em `marketing/instagram/locucao-r8.mjs`: mexeu na tabela
-> abaixo, mexa lá, senão a voz diz uma coisa e o texto na tela promete outra.
-> Gerar de novo, ou trocar de voz:
-> `node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs --voz=Reed`.
+> abaixo. Durações: 3,89s / 5,30s / 5,98s / 5,71s / 6,46s, todas dentro do teto
+> (só a 1 precisou de +5% de velocidade). As falas vivem em
+> `marketing/instagram/locucao-r8.mjs`: mexeu na tabela abaixo, mexa lá, senão a
+> voz diz uma coisa e o texto na tela promete outra. Gerar de novo, ou trocar de
+> voz: `node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs
+> --voz=pt-BR-FranciscaNeural`.
 >
 > Repare na folga: as cenas são mais longas que as falas — a 5 tem 12s para uma
-> fala de 5,69s. É cena de fechamento com música, então a sobra é de propósito,
+> fala de 6,46s. É cena de fechamento com música, então a sobra é de propósito,
 > mas quem montar o `.tsx` decide se encurta a cena ou se deixa respirar.
 
 | Cena | Imagem | Fala / texto na tela |

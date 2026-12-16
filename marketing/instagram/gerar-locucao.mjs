@@ -1,27 +1,35 @@
 #!/usr/bin/env node
-// Gera a locução de um roteiro com a voz do sistema do macOS, ajustando a
-// velocidade de cada fala até ela caber no teto da sua cena.
+// Gera a locução de um roteiro, ajustando a velocidade de cada fala até ela
+// caber no teto da sua cena.
 //
 //   node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs
-//   node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs --voz=Reed
+//   node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs --voz=pt-BR-FranciscaNeural
 //
-// Por que ajustar: no Remotion cada locução toca dentro da sua cena e é cortada
-// no fim dela — fala que passa do teto some, não vaza para a cena seguinte. O
-// script mede o que o `say` produziu e, se passou, refaz mais rápido na medida
-// exata da sobra. Se nem no limite couber, ele avisa em vez de entregar uma
-// fala decapitada: aí ou a frase encurta, ou a cena estica no .tsx.
+// A voz é do `edge-tts`, que são as vozes neurais da Microsoft: três em pt-BR
+// (AntonioNeural, FranciscaNeural, ThalitaMultilingualNeural), sem chave e sem
+// custo. `edge-tts --list-voices | grep pt-BR` confere.
+//
+// Por que não o `say`, que é nativo: as vozes de sistema do macOS são compactas
+// e soam robóticas — reprovadas em 15/12 para locução de reel. As "enhanced" do
+// macOS nem estão instaladas, e ainda assim não chegariam perto destas. Fica o
+// registro para ninguém "simplificar" de volta para o `say`.
+//
+// **O texto sai da máquina.** O edge-tts sintetiza no servidor da Microsoft, não
+// aqui: cada fala é enviada para lá. Para legenda de anúncio tanto faz, mas não
+// mande por aqui nada que não possa sair, e saiba que sem internet não roda.
+//
+// Por que ajustar a velocidade: no Remotion cada locução toca dentro da sua cena
+// e é cortada no fim dela — fala que passa do teto some, não vaza para a cena
+// seguinte. O script mede o que saiu e, se passou, refaz mais rápido na medida
+// exata da sobra. Se nem no limite couber, avisa em vez de entregar uma fala
+// decapitada: aí ou a frase encurta, ou a cena estica no .tsx.
 //
 // Os arquivos saem como `<reel>-f<cena>.mp3` — `r8-f1.mp3`, não `f1.mp3`. O
 // public/ do Remotion é um só para todos os reels, e o R6 já ocupa f1…f6 lá: sem
 // o prefixo, gerar a locução de um reel novo apagaria a do anterior.
-//
-// Armadilha que custou uma tentativa: o `say` entrega AIFF por padrão, e o
-// ffmpeg que vem dentro do Remotion NÃO tem demuxer de AIFF. Por isso o `say`
-// grava WAV aqui (--file-format=WAVE) e só então vira mp3. E o afconvert, que é
-// nativo, decodifica mp3 mas não codifica — não dá para dispensar o ffmpeg.
 
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, rmSync, existsSync } from 'node:fs';
+import { mkdirSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -33,38 +41,19 @@ const opcao = (nome, padrao) => {
 };
 
 const ARQ_FALAS = opcao('falas', 'locucao-r8.mjs');
-// Velocidade inicial, em palavras por minuto. 180 é a cadência de quem narra
-// sem pressa; acima de 215 começa a soar afobado, então é onde o script para.
-const BASE = Number(opcao('base', '180'));
-const MAX = Number(opcao('max', '215'));
+// Acima de +40% a fala fica afobada e a piada morre; é onde o script desiste.
+const MAX = Number(opcao('max', '40'));
 
 const { FALAS, NOME, VOZ } = await import(resolve(AQUI, ARQ_FALAS));
-const voz = opcao('voz', VOZ || 'Luciana');
+const voz = opcao('voz', VOZ || 'pt-BR-AntonioNeural');
 
 const DESTINO = resolve(AQUI, 'saida', `locucao-${NOME}`);
-const TMP = resolve(DESTINO, '_tmp.wav');
 mkdirSync(DESTINO, { recursive: true });
 
-// O ffmpeg: o do sistema, se houver; senão o que vem dentro do projeto Remotion.
-const PROJETO_REMOTION = opcao('remotion', `${process.env.HOME}/Downloads/convocados-video`);
-const temFfmpeg = (() => {
-  try { execFileSync('ffmpeg', ['-version'], { stdio: 'ignore' }); return true; } catch { return false; }
-})();
-if (!temFfmpeg && !existsSync(PROJETO_REMOTION)) {
-  console.error(`✗ Sem ffmpeg no PATH e sem o projeto Remotion em ${PROJETO_REMOTION}.`);
-  console.error('  Aponte outro com --remotion=<pasta> ou instale o ffmpeg.');
-  process.exit(1);
-}
-const paraMp3 = (wav, mp3) => {
-  const args = ['-y', '-loglevel', 'error', '-i', wav, '-ac', '1', '-ar', '24000', '-b:a', '48k', mp3];
-  if (temFfmpeg) execFileSync('ffmpeg', args, { stdio: 'inherit' });
-  else execFileSync('npx', ['remotion', 'ffmpeg', ...args], { cwd: PROJETO_REMOTION, stdio: 'inherit' });
-};
-
-const falar = (texto, rate, saida) => {
-  execFileSync('say', ['-v', voz, '-r', String(rate),
-    '--file-format=WAVE', '--data-format=LEI16@24000', '-o', TMP, texto]);
-  paraMp3(TMP, saida);
+const falar = (texto, pct, saida) => {
+  const rate = `${pct >= 0 ? '+' : ''}${pct}%`;
+  execFileSync('edge-tts', ['--voice', voz, '--rate', rate, '--text', texto,
+    '--write-media', saida], { stdio: ['ignore', 'ignore', 'inherit'] });
 };
 
 const duracao = (arquivo) => {
@@ -78,30 +67,34 @@ console.log(`Locução do ${String(NOME).toUpperCase()} na voz ${voz}, em ${DEST
 const estouraram = [];
 for (const fala of FALAS) {
   const saida = resolve(DESTINO, `${NOME}-f${fala.cena}.mp3`);
-  let rate = BASE;
+  let pct = 0;
   let dur = NaN;
-  let tentativas = 0;
 
-  // Primeiro na cadência normal; depois, se passou, na velocidade que a sobra
-  // pede (com 3% de folga, porque o `say` não é perfeitamente proporcional).
-  while (tentativas < 4) {
-    falar(fala.texto, rate, saida);
+  // Primeiro na cadência natural; depois, se passou, na velocidade que a sobra
+  // pede (com 3% de folga, porque o motor não é perfeitamente proporcional).
+  for (let tentativa = 0; tentativa < 4; tentativa += 1) {
+    falar(fala.texto, pct, saida);
     dur = duracao(saida);
-    tentativas += 1;
     if (!(dur > fala.teto)) break;
-    const pedido = Math.ceil(rate * (dur / fala.teto) * 1.03);
-    if (pedido > MAX) { rate = MAX; if (rate === BASE) break; falar(fala.texto, rate, saida); dur = duracao(saida); break; }
-    rate = pedido;
+    const pedido = Math.ceil(((dur / fala.teto) * (100 + pct) - 100) + 3);
+    if (pedido > MAX) {
+      if (pct === MAX) break;
+      pct = MAX;
+      falar(fala.texto, pct, saida);
+      dur = duracao(saida);
+      break;
+    }
+    pct = pedido;
   }
 
   const cabe = dur <= fala.teto;
   if (!cabe) estouraram.push(fala);
   console.log(
-    `  ${cabe ? "✓" : "✗"} ${NOME}-f${fala.cena}.mp3  ${dur.toFixed(2)}s / teto ${fala.teto.toFixed(2)}s`
-    + `  ·  ${rate} ppm${rate !== BASE ? ' (acelerada)' : ''}  ·  cena ${fala.cena} — ${fala.nome}`,
+    `  ${cabe ? '✓' : '✗'} ${NOME}-f${fala.cena}.mp3  ${dur.toFixed(2)}s / teto ${fala.teto.toFixed(2)}s`
+    + `  ·  ${pct === 0 ? 'cadência natural' : `+${pct}% de velocidade`}`
+    + `  ·  cena ${fala.cena} — ${fala.nome}`,
   );
 }
-rmSync(TMP, { force: true });
 
 if (estouraram.length) {
   console.log('\nNão couberam nem no limite de velocidade:');
@@ -113,5 +106,5 @@ if (estouraram.length) {
   console.log('na lista CENAS (30 frames = 1 segundo). Mudar só o `dur` basta.');
   process.exitCode = 1;
 } else {
-  console.log('\nTodas cabem. Copie para o public/ do projeto Remotion e vire COM_VOZ para true.');
+  console.log('\nTodas cabem. Copie para o public/ do projeto Remotion e ligue a voz no .tsx.');
 }
