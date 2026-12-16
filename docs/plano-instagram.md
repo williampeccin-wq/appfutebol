@@ -738,6 +738,18 @@ churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 > Repare na folga: as cenas são mais longas que as falas — a 5 tem 12s para uma
 > fala de 6,46s. É cena de fechamento com música, então a sobra é de propósito,
 > mas quem montar o `.tsx` decide se encurta a cena ou se deixa respirar.
+>
+> **O reel está montado e renderizado** (15/12): composição `R8Churrasco` em
+> `~/Downloads/convocados-video/src/R8Churrasco.tsx`, 38,02s, 1080×1920, em
+> `out/R8Churrasco.mp4`. As cinco cenas seguem as janelas da tabela abaixo
+> (120/210/210/240/360 frames a 30 fps), e as durações saem de `CENAS` no topo
+> do arquivo — esticar uma cena é mudar um número lá, o resto se acerta sozinho.
+>
+> **Sem footage.** O roteiro pede grelha, fumaça e roda de gente nas cenas 1, 2
+> e 5; esse material não existe, então essas três são gráficas: churrasqueira
+> desenhada em CSS na 1, a conta "1 compra · 1 assa · 12 comem" na 2 e o
+> fechamento de marca na 5. Se um dia o vídeo de verdade existir, troca-se o
+> miolo dessas três — as durações e a locução continuam valendo.
 
 | Cena | Imagem | Fala / texto na tela |
 |---|---|---|
