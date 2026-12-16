@@ -750,6 +750,11 @@ churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 > e a 3 tem 7s para 6,60s. Continua cabendo, mas não sobra mais para esticar
 > frase — mexeu numa fala, rode o gerador e confira o teto antes de renderizar.
 >
+> **Agendado para quinta, 17/12, às 19h** (job `1fafc64046854625866149ea172e3450`
+> no Upload-Post, perfil `default`, como Reel compartilhado no feed). Cai entre o
+> R6, que saiu em 15/12, e o ManifestoApp, marcado para 22/12 — a cadência
+> ter-qua-qui do plano, sem dois reels no mesmo dia.
+>
 > **O reel está montado e renderizado** (15/12): composição `R8Churrasco` em
 > `~/Downloads/convocados-video/src/R8Churrasco.tsx`, 38,02s, 1080×1920, em
 > `out/R8Churrasco.mp4`. As cinco cenas seguem as janelas da tabela abaixo
@@ -791,7 +796,7 @@ churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 **Áudio:** música de tendência, animada.
 **Legenda:**
 ```
-Rodízio do churrasco escrito, de quem é a vez da próxima — e o grupo dando nota depois (anônimo, então prepara o coração).
+O app mostra de quem é a vez do churrasco, e acabou a discussão. Depois o grupo dá nota — anônima, então prepara o coração.
 
 Pelada não é só o jogo. O Convocados organiza o resto também.
 
