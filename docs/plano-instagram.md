@@ -725,19 +725,30 @@ churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 > (cena 3), `tela-r8-02-nota.png` e `tela-r8-03-ranking.png` (cena 4). Gerar de
 > novo: `node marketing/instagram/render-telas.mjs --telas=telas-r8.mjs`.
 >
-> **A locução também está gerada** (15/12), na voz neural `pt-BR-AntonioNeural`,
+> **A locução foi reescrita em 15/12** depois de ouvida: a primeira versão
+> "parecia de velório" e descrevia a tela em vez de vender o que ela resolve.
+> Três coisas mudaram, e valem para os próximos roteiros. **A voz neural lê
+> plano**: sem subir tom e velocidade (`TOM_PADRAO` e `VELOCIDADE_PADRAO` no
+> arquivo de falas, hoje +25Hz e +8%) o anúncio sai fúnebre. **O locutor tem de
+> dizer o nome do produto e a assinatura** — "Convocados: convoca, joga,
+> resenha" agora está na boca dele, não só no cartão do fim. E **"fica escrito
+> de quem é a vez" saiu**: descrevia a interface; "o aplicativo mostra de quem é
+> a vez, e acabou a discussão" diz o que o cliente ganha. A briga do churrasco
+> nunca foi não saber, foi discutir.
+>
+> **A locução está gerada** (15/12), na voz neural `pt-BR-AntonioNeural`,
 > em `marketing/instagram/saida/locucao-r8/` e já copiada para o `public/` do
 > Remotion como `r8-f1.mp3` … `r8-f5.mp3` — uma por cena, na ordem da tabela
-> abaixo. Durações: 3,89s / 5,30s / 5,98s / 5,71s / 6,46s, todas dentro do teto
-> (só a 1 precisou de +5% de velocidade). As falas vivem em
+> abaixo. Durações: 3,79s / 5,28s / 6,60s / 6,26s / 9,91s, todas dentro do teto.
+> As falas vivem em
 > `marketing/instagram/locucao-r8.mjs`: mexeu na tabela abaixo, mexa lá, senão a
 > voz diz uma coisa e o texto na tela promete outra. Gerar de novo, ou trocar de
 > voz: `node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs
 > --voz=pt-BR-FranciscaNeural`.
 >
-> Repare na folga: as cenas são mais longas que as falas — a 5 tem 12s para uma
-> fala de 6,46s. É cena de fechamento com música, então a sobra é de propósito,
-> mas quem montar o `.tsx` decide se encurta a cena ou se deixa respirar.
+> A folga encolheu com as falas novas: a cena 5 tem 12s para uma fala de 9,91s,
+> e a 3 tem 7s para 6,60s. Continua cabendo, mas não sobra mais para esticar
+> frase — mexeu numa fala, rode o gerador e confira o teto antes de renderizar.
 >
 > **O reel está montado e renderizado** (15/12): composição `R8Churrasco` em
 > `~/Downloads/convocados-video/src/R8Churrasco.tsx`, 38,02s, 1080×1920, em
@@ -765,10 +776,10 @@ churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 | Cena | Imagem | Fala / texto na tela |
 |---|---|---|
 | 1 (0–4s) | Grelha, carne, fumaça | `É SEMPRE O MESMO, NÉ?` |
-| 2 (4–11s) | Roda de gente comendo, uma pessoa só na grelha | *"Um compra, um assa, e doze comem. Toda semana."* |
-| 3 (11–18s) | Tela do app: aba Churrasco com o rodízio | *"O Convocados tem o rodízio do churrasco. Fica escrito de quem é a vez."* `CHURRASCO` |
-| 4 (18–26s) | Tela da nota do churrasco | *"E depois o grupo dá nota. Anônimo — então vai ter nota baixa."* `NOTA DO CHURRASCO` |
-| 5 (26–38s) | Volta pra grelha, rindo | *"Pelada não é só jogo. Manda pro coitado que fez o churrasco das últimas cinco."* |
+| 2 (4–11s) | Roda de gente comendo, uma pessoa só na grelha | *"Um compra, um assa… e doze comem. Toda santa semana."* |
+| 3 (11–18s) | Tela do app: aba Churrasco com o rodízio | *"No Convocados tem rodízio. O aplicativo mostra de quem é a vez, e acabou a discussão."* `CHURRASCO` |
+| 4 (18–26s) | Tela da nota do churrasco | *"E depois o grupo dá nota. Anônima, hein? Então prepara o coração."* `NOTA DO CHURRASCO` |
+| 5 (26–38s) | Volta pra grelha, rindo | *"Pelada não é só jogo. Convocados: convoca, joga, resenha. Manda pro coitado que fez o churrasco das últimas cinco."* |
 
 **Áudio:** música de tendência, animada.
 **Legenda:**

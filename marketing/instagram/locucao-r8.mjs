@@ -18,6 +18,16 @@ export const NOME = 'r8';
 // piada do coitado da grelha; trocar é um `--voz=` na linha de comando.
 export const VOZ = 'pt-BR-AntonioNeural';
 
+// A leitura padrão da voz neural é plana — "parece de velório" foi o veredito de
+// 15/12 sobre a primeira versão desta peça. Tom e velocidade acima do natural
+// são o que dão energia de anúncio. Passar de +40Hz vira desenho animado.
+export const TOM_PADRAO = 25;
+export const VELOCIDADE_PADRAO = 8;
+
+// As falas são escritas para serem DITAS, não lidas. Frase curta, verbo na
+// frente e o nome do produto na boca do locutor — numa peça de 38 segundos,
+// quem assiste sem som até entende, mas quem ouve tem que sair sabendo como o
+// app se chama e o que ele faz.
 export const FALAS = [
   {
     cena: 1,
@@ -29,24 +39,27 @@ export const FALAS = [
     cena: 2,
     nome: 'um assa, doze comem',
     teto: 7.0,
-    texto: 'Um compra, um assa, e doze comem. Toda semana.',
+    texto: 'Um compra, um assa… e doze comem. Toda santa semana.',
   },
   {
+    // "Fica escrito de quem é a vez" saiu: descreve a tela em vez de vender o
+    // que ela resolve. A briga do churrasco não é não saber, é discutir.
     cena: 3,
     nome: 'o rodízio',
     teto: 7.0,
-    texto: 'O Convocados tem o rodízio do churrasco. Fica escrito de quem é a vez.',
+    texto: 'No Convocados tem rodízio. O aplicativo mostra de quem é a vez, e acabou a discussão.',
   },
   {
     cena: 4,
     nome: 'a nota',
     teto: 8.0,
-    texto: 'E depois o grupo dá nota. Anônimo — então vai ter nota baixa.',
+    texto: 'E depois o grupo dá nota. Anônima, hein? Então prepara o coração.',
   },
   {
+    // A assinatura da marca tem de ser DITA, não só aparecer no cartão do fim.
     cena: 5,
     nome: 'fechamento',
     teto: 12.0,
-    texto: 'Pelada não é só jogo. Manda pro coitado que fez o churrasco das últimas cinco.',
+    texto: 'Pelada não é só jogo. Convocados: convoca, joga, resenha. Manda pro coitado que fez o churrasco das últimas cinco.',
   },
 ];

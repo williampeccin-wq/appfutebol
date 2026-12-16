@@ -44,16 +44,25 @@ const ARQ_FALAS = opcao('falas', 'locucao-r8.mjs');
 // Acima de +40% a fala fica afobada e a piada morre; é onde o script desiste.
 const MAX = Number(opcao('max', '40'));
 
-const { FALAS, NOME, VOZ } = await import(resolve(AQUI, ARQ_FALAS));
+const { FALAS, NOME, VOZ, TOM_PADRAO, VELOCIDADE_PADRAO } = await import(resolve(AQUI, ARQ_FALAS));
 const voz = opcao('voz', VOZ || 'pt-BR-AntonioNeural');
+
+// Energia da leitura. A voz neural lê plano por padrão — para anúncio isso soa
+// de velório. Subir o tom e a velocidade um pouco é o que a deixa animada;
+// passar de +40Hz vira desenho animado. `base` é o ponto de partida da
+// velocidade, que o ajuste de teto pode aumentar depois.
+const TOM = opcao('tom', String(TOM_PADRAO ?? 25));
+const BASE = Number(opcao('base', String(VELOCIDADE_PADRAO ?? 8)));
+
 
 const DESTINO = resolve(AQUI, 'saida', `locucao-${NOME}`);
 mkdirSync(DESTINO, { recursive: true });
 
 const falar = (texto, pct, saida) => {
   const rate = `${pct >= 0 ? '+' : ''}${pct}%`;
-  execFileSync('edge-tts', ['--voice', voz, '--rate', rate, '--text', texto,
-    '--write-media', saida], { stdio: ['ignore', 'ignore', 'inherit'] });
+  const pitch = `${Number(TOM) >= 0 ? '+' : ''}${Number(TOM)}Hz`;
+  execFileSync('edge-tts', ['--voice', voz, '--rate', rate, '--pitch', pitch,
+    '--text', texto, '--write-media', saida], { stdio: ['ignore', 'ignore', 'inherit'] });
 };
 
 const duracao = (arquivo) => {
@@ -62,12 +71,12 @@ const duracao = (arquivo) => {
   return m ? Number(m[1]) : NaN;
 };
 
-console.log(`Locução do ${String(NOME).toUpperCase()} na voz ${voz}, em ${DESTINO}\n`);
+console.log(`Locução do ${String(NOME).toUpperCase()} na voz ${voz} (tom ${TOM}Hz, base +${BASE}%), em ${DESTINO}\n`);
 
 const estouraram = [];
 for (const fala of FALAS) {
   const saida = resolve(DESTINO, `${NOME}-f${fala.cena}.mp3`);
-  let pct = 0;
+  let pct = BASE;
   let dur = NaN;
 
   // Primeiro na cadência natural; depois, se passou, na velocidade que a sobra
@@ -91,7 +100,7 @@ for (const fala of FALAS) {
   if (!cabe) estouraram.push(fala);
   console.log(
     `  ${cabe ? '✓' : '✗'} ${NOME}-f${fala.cena}.mp3  ${dur.toFixed(2)}s / teto ${fala.teto.toFixed(2)}s`
-    + `  ·  ${pct === 0 ? 'cadência natural' : `+${pct}% de velocidade`}`
+    + `  ·  +${pct}% de velocidade`
     + `  ·  cena ${fala.cena} — ${fala.nome}`,
   );
 }
