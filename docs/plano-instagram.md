@@ -766,12 +766,19 @@ churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 > números e a chamada — o que precisa ser lido. Texto sobre vídeo leva véu
 > escuro por baixo, senão o branco some na brasa.
 >
-> **Pendente de decisão: o escudo da CBF no `churras3_brinde`.** A camisa verde
-> do centro traz o brasão da CBF com as cinco estrelas, à mostra em boa parte do
-> clipe — só fica coberto pelas garrafas entre ~2,0s e 2,8s, janela curta demais
-> para cortar em cima. É marca registrada de terceiro num vídeo promocional; o
-> mesmo apareceu no `ManifestoApp`. Decidir entre publicar assim ou regerar o
-> clipe no Flow pedindo camisa de time genérico.
+> **O clipe do brinde foi regerado em 15/12 por causa do escudo da CBF.** A
+> primeira versão trazia a camisa da seleção com o brasão e as cinco estrelas, à
+> mostra quase o clipe inteiro — marca registrada de terceiro em vídeo de
+> divulgação. A troca custou uma geração e nada mais: mesmo nome de arquivo,
+> mesma duração, nenhuma linha de código mexida.
+>
+> **O que funcionou no prompt, para a próxima vez:** pedir **camiseta lisa de cor
+> sólida**, nomeando as cores, e fechar com uma lista de "não incluir" (camisa de
+> futebol, uniforme, escudo, brasão, estrelas, bandeira, marca, logotipo, texto
+> na roupa). Pedir "camisa de time genérica" não resolve — o modelo inventa um
+> escudo do mesmo jeito, e inventar escudo de time é o que ele faz de melhor.
+> Vale conferir ampliado o peito das camisas de todo clipe com gente antes de
+> montar: os outros dois do R8 passaram limpos, com avental e camisas lisas.
 
 | Cena | Imagem | Fala / texto na tela |
 |---|---|---|
