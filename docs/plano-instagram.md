@@ -745,11 +745,22 @@ churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 > (120/210/210/240/360 frames a 30 fps), e as durações saem de `CENAS` no topo
 > do arquivo — esticar uma cena é mudar um número lá, o resto se acerta sozinho.
 >
-> **Sem footage.** O roteiro pede grelha, fumaça e roda de gente nas cenas 1, 2
-> e 5; esse material não existe, então essas três são gráficas: churrasqueira
-> desenhada em CSS na 1, a conta "1 compra · 1 assa · 12 comem" na 2 e o
-> fechamento de marca na 5. Se um dia o vídeo de verdade existir, troca-se o
-> miolo dessas três — as durações e a locução continuam valendo.
+> **Com footage do Google Flow** (15/12). Três clipes em `public/`, um por cena
+> de imagem, nenhum repetido: `churras1_grelha.mp4` (grelha e fumaça, cena 1),
+> `churras2_galera.mp4` (a galera comendo e um sofrendo na grelha, cena 2) e
+> `churras3_brinde.mp4` (resenha e brinde final, cena 5). 720×1280 a 24 fps,
+> ~4s cada; sobem para 1080×1920 por `cover` e entram **mudos**, porque o áudio
+> próprio brigaria com a locução. Como cada clipe cobre 4s e as cenas 2 e 5 são
+> mais longas, o vídeo abre a cena e dá lugar ao gráfico, que é onde ficam os
+> números e a chamada — o que precisa ser lido. Texto sobre vídeo leva véu
+> escuro por baixo, senão o branco some na brasa.
+>
+> **Pendente de decisão: o escudo da CBF no `churras3_brinde`.** A camisa verde
+> do centro traz o brasão da CBF com as cinco estrelas, à mostra em boa parte do
+> clipe — só fica coberto pelas garrafas entre ~2,0s e 2,8s, janela curta demais
+> para cortar em cima. É marca registrada de terceiro num vídeo promocional; o
+> mesmo apareceu no `ManifestoApp`. Decidir entre publicar assim ou regerar o
+> clipe no Flow pedindo camisa de time genérico.
 
 | Cena | Imagem | Fala / texto na tela |
 |---|---|---|
