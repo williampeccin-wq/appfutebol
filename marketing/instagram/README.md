@@ -114,6 +114,7 @@ do Remotion.
 |---|---|
 | Calendário, gancho, legenda, hashtag, texto alternativo | Claude |
 | Gerar as artes | Claude |
+| Gerar os prints de tela e a locução | Claude |
 | **Publicar o post** | **precisa do seu ok, a cada vez** |
 | Ler comentários e DMs | Claude |
 | Redigir as respostas | Claude |
@@ -140,8 +141,43 @@ gente ([`docs/marca-comunicacao.md`](../../docs/marca-comunicacao.md)).
 4. **Tarefa recorrente** (segunda prepara a semana, manhã redige respostas, sexta lê os
    números) — montar depois que o pipe de publicação estiver de pé.
 
+## Locução
+
+A voz dos reels sai daqui, com a voz de sistema do macOS (`say`) — sem conta, sem
+chave e sem custo. `say -v '?'` lista as nove de pt_BR.
+
+```bash
+node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs
+```
+
+```bash
+node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs --voz=Reed
+```
+
+As falas e o teto de cada cena ficam num `locucao-<reel>.mjs`, que é a **mesma**
+lista da tabela do roteiro no plano. Os MP3 saem em `saida/locucao-<reel>/`, mono,
+24 kHz, 48 kbps.
+
+- **O teto é teto.** No Remotion cada locução toca dentro da sua cena e é cortada
+  no fim dela: o que passa some, não vaza para a seguinte. O gerador mede o que o
+  `say` produziu e, se passou, refaz na velocidade que a sobra pede. Se nem a
+  215 ppm couber, ele avisa em vez de entregar uma fala decapitada — aí ou a frase
+  encurta, ou a cena estica no `dur` da lista `CENAS` do `.tsx`.
+- **O nome leva o reel junto: `r8-f1.mp3`, não `f1.mp3`.** O `public/` do projeto
+  Remotion é um só para todos, e já tem `f1`…`f6` (R6), `r1`…`r7`, `v1`…`v6` e
+  `voz1`…`voz5` de peças antigas. Sem o prefixo, gerar a locução de um reel novo
+  apaga a de outro.
+- **O `say` entrega AIFF, e o ffmpeg do Remotion não lê AIFF.** O build embutido
+  não tem demuxer de AIFF; por isso o `say` grava WAV (`--file-format=WAVE`) e só
+  então vira mp3. E o `afconvert`, que é nativo, **decodifica** mp3 mas não
+  codifica — não dá para dispensar o ffmpeg.
+- **Peça que promete gente de verdade não leva voz gerada.** O R7b diz "sou uma
+  pessoa de verdade, pode confiar"; dizer isso com voz sintética é o único lugar do
+  plano em que a ferramenta contradiz a mensagem. Está anotado no `R7bCarta.tsx`.
+
 ## Vídeo
 
-Os reels são gravados no celular; não há geração de vídeo aqui. O que este diretório
-entrega para um reel é a **capa** (`04-capa-reel`). Roteiro, cena a cena e legenda
-estão na seção 5 do plano.
+O reel é montado em Remotion, fora do repositório, em `~/Downloads/convocados-video`
+(um `.tsx` por peça, `npx remotion render`). Este diretório entrega o que entra
+nele: a **capa** (`04-capa-reel`), os **prints de tela** e a **locução**. Roteiro,
+cena a cena e legenda estão na seção 5 do plano.
