@@ -1,1 +1,1 @@
-export const APP_VERSION = 'v1.205.0-churrasco-nota-recente';
+export const APP_VERSION = 'v1.206.0-carne-adiar';

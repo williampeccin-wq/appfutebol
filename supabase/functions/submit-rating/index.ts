@@ -69,10 +69,22 @@ function diffDays(aIso: string, bIso: string): number {
 function duoKeyOf(a: unknown, b: unknown): string {
   return [String(a), String(b)].sort().join("|");
 }
+// Data que o admin adiou ("Adiar uma semana"): fica em carne_rotation.skips.
+function churrascoAdiado(data: Record<string, unknown>, gameDate: string): boolean {
+  const iso = String(gameDate || "").slice(0, 10);
+  const carne = Array.isArray(data.carne) ? data.carne as Array<Record<string, unknown>> : [];
+  const rodizio = carne.find((e) => e?.type === "carne_rotation") as Record<string, unknown> | undefined;
+  const skips = Array.isArray(rodizio?.skips) ? rodizio!.skips as unknown[] : [];
+  return !!iso && skips.some((s) => String(s || "").slice(0, 10) === iso);
+}
 function churrascoDuoKey(data: Record<string, unknown>, gameDate: string): string | null {
   const iso = String(gameDate || "").slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(iso)) return null;
   const carne = Array.isArray(data.carne) ? data.carne as Array<Record<string, unknown>> : [];
+
+  // Semana adiada: ninguem faz churrasco, nao ha dupla. Vence a escala datada,
+  // igual ao cliente (getChurrascoDuo em domain/carne.js).
+  if (churrascoAdiado(data, iso)) return null;
 
   const escala = carne.find((e) =>
     e?.type === "carne_schedule" && String(e?.date || "").slice(0, 10) === iso);
@@ -235,6 +247,11 @@ Deno.serve(async (req) => {
     // determinar a dupla (sem escala e sem rodizio no blob), aceita: recusar um
     // voto legitimo por divergencia de calculo e pior do que deixar passar um
     // alvo que ninguem consegue forjar sem ser jogador autenticado do clube.
+    // Semana adiada: nao houve churrasco, entao nao ha o que votar. Sem esta
+    // recusa o voto passaria, porque duoEsperado nulo quer dizer "aceita".
+    if (churrascoAdiado(data, String(game.game_date || ""))) {
+      return json({ ok: false, error: "voting_closed" }, 403);
+    }
     duoEsperado = churrascoDuoKey(data, String(game.game_date || ""));
   }
 
