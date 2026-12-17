@@ -1,6 +1,6 @@
 import { assertRuntimeEnvironmentAllowed } from '../domain/environment.guard.js';
 import { auditPresenceProjection } from '../domain/presence.audit.js';
-import { getChurrascoDuo as calcChurrascoDuo, carneDiffDays as _carneDiffDays, CARNE_GROUP_NAME, isCarneGroupId, carneGroupMember } from '../domain/carne.js';
+import { getChurrascoDuo as calcChurrascoDuo, carneDiffDays as _carneDiffDays, CARNE_GROUP_NAME, isCarneGroupId, carneGroupMember, carneSkips, pruneCarneSkips, pendingCarneSkip, postponeCarneWeek, undoCarnePostpone } from '../domain/carne.js';
 assertRuntimeEnvironmentAllowed();
 window.HarmoniaPresenceAudit = () => auditPresenceProjection(getState());
 window.__HARMONIA_BUILD__ = 'v1.82.0-aura';
@@ -1145,6 +1145,7 @@ function getCarneRotation(snapshot) {
     return {
       start_date: String(existing.start_date).slice(0, 10),
       pairs: existing.pairs.map((p) => ({ player1_id: String(p.player1_id), player2_id: String(p.player2_id) })),
+      skips: carneSkips(existing),
       persisted: true,
     };
   }
@@ -1199,9 +1200,12 @@ function persistCarneRotation(snapshot, rotation) {
   const pairs = (Array.isArray(rotation.pairs) ? rotation.pairs : [])
     .map((p) => ({ player1_id: asId(p?.player1_id), player2_id: asId(p?.player2_id) }))
     .filter((p) => p.player1_id && p.player2_id);
+  const startDate = String(rotation.start_date || '').slice(0, 10);
+  // Datas adiadas ("Adiar uma semana"): nenhuma dupla responde por elas.
+  const skips = pruneCarneSkips(rotation.skips, startDate, carneTodayIso());
   snapshot.carne = [
     ...others,
-    { id: 'carne_rotation', type: 'carne_rotation', start_date: String(rotation.start_date || '').slice(0, 10), pairs },
+    { id: 'carne_rotation', type: 'carne_rotation', start_date: startDate, pairs, ...(skips.length ? { skips } : {}) },
   ];
 }
 
@@ -1212,8 +1216,9 @@ function persistCarneRotation(snapshot, rotation) {
 function buildCarneUpcoming(persisted) {
   const pairs = Array.isArray(persisted?.pairs) ? persisted.pairs : [];
   const startIso = String(persisted?.start_date || '').slice(0, 10);
+  const skips = carneSkips(persisted);
   if (!pairs.length || !startIso) {
-    return { start_date: startIso, pairs: pairs.map((p) => ({ player1_id: p.player1_id, player2_id: p.player2_id })) };
+    return { start_date: startIso, skips, pairs: pairs.map((p) => ({ player1_id: p.player1_id, player2_id: p.player2_id })) };
   }
   const total = pairs.length;
   const diffDays = carneDiffDays(carneTodayIso(), startIso);
@@ -1226,7 +1231,7 @@ function buildCarneUpcoming(persisted) {
     const p = pairs[(currentIndex + i) % total];
     rotated.push({ player1_id: p.player1_id, player2_id: p.player2_id });
   }
-  return { start_date: nextDate, pairs: rotated };
+  return { start_date: nextDate, skips, pairs: rotated };
 }
 
 // Visão "próximas semanas" do rodízio, recalculada do estado a cada render
@@ -1755,6 +1760,34 @@ document.addEventListener("click", async (e) => {
     if (!view.start_date) view.start_date = carneTodayIso();
     view.pairs.push({ player1_id: p1, player2_id: p2 });
     commitCarneRotation(view);
+    return;
+  }
+
+  // "Adiar uma semana": a quarta da dupla do topo fica sem churrasco e todo o
+  // rodízio anda 7 dias. Bloqueado com votação do churrasco aberta, porque a
+  // dupla daquela quarta seria recalculada no meio da votação.
+  if (action === "carne-rotation-postpone" || action === "carne-rotation-undo-postpone") {
+    if (!requireAdmin(snapshot, 'Apenas administrador pode adiar o churrasco')) return;
+    if (getGameWithOpenVoteWindow(snapshot, getCarneWindow)) {
+      showToast('A votação do churrasco está aberta. Adie depois que ela fechar, às 12h.', 'error');
+      return;
+    }
+    const view = carneEditingView();
+    if (!view.pairs.length || !view.start_date) return;
+    if (action === "carne-rotation-postpone") {
+      const ok = await showConfirmModal({
+        title: 'Adiar o churrasco',
+        message: `Não vai ter churrasco em <strong>${formatDate(view.start_date)}</strong>. Todas as duplas andam uma semana, e a votação dessa data não abre.`,
+        confirmText: 'Adiar',
+        cancelText: 'Cancelar',
+      });
+      if (!ok) return;
+      commitCarneRotation(postponeCarneWeek(view));
+      showToast('Churrasco adiado uma semana.', 'success');
+    } else {
+      commitCarneRotation(undoCarnePostpone(view, carneTodayIso()));
+      showToast('Adiamento desfeito.', 'success');
+    }
     return;
   }
 
@@ -5379,6 +5412,7 @@ function renderTab(snapshot, activeTab, currentPlayer) {
         // Carnê/rodízio é recurso Pro — clube Free vê o cadeado + upsell.
         if (!isPro()) return renderProLock({ title: 'Churrasco & rodízio de duplas', benefit: 'Organize o churrasco com rodízio automático de duplas, datado e sem confusão. Disponível no Pro.' });
         const carneRotation = carneEditingView();
+        carneRotation.adiado = pendingCarneSkip(carneRotation, carneTodayIso());
         const carneDates = (carneRotation.pairs || []).map((_, i) => (carneRotation.start_date ? carneAddDays(carneRotation.start_date, i * 7) : ''));
         return renderCarneScreen(snapshot, currentPlayer, buildPlayersView(snapshot), editingPlayerId, carneRotation, carneDates, false, editingCarnePairIndex);
       }
@@ -5480,6 +5514,7 @@ function renderHome(snapshot, currentPlayer) {
   const storedNotifications = Array.isArray(workingSnapshot.notifications) ? workingSnapshot.notifications : [];
   const playersByIdForCarneNotification = new Map(workingSnapshot.players.map((player) => [String(player.id), player]));
   const nextCarneEntry = carneCalendarForHome[0];
+  const carneAdiadoHome = pendingCarneSkip(carneRotationForHome, carneTodayIso());
   // O "Grupo" não está em players: resolve pelo sentinela antes de cair no '-'.
   const carneMemberRecord = (id) => (isCarneGroupId(id)
     ? carneGroupMember()
@@ -5620,7 +5655,9 @@ function renderHome(snapshot, currentPlayer) {
   const homeNoticeItems = [
     carneNotification ? {
       icon: '🥩',
-      title: 'Dupla do churrasco',
+      // Semana adiada: o aviso diz para quando foi, senão a dupla aparece com a
+      // data nova e ninguém entende por que não tem churrasco nesta quarta.
+      title: carneAdiadoHome ? 'Churrasco adiado para ' + carneNotification.date : 'Dupla do churrasco',
       text: String(carneNotification.player1 || '-') + ', ' + String(carneNotification.player2 || '-'),
       html: '<div class="notification-content-carne">'
         + '<div class="home-carne-avatars">'

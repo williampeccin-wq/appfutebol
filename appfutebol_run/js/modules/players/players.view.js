@@ -597,11 +597,18 @@ function renderCarneSchedule(currentPlayer, orderedPlayers, rotation, dates, dir
     ? pairs.map((pair, index) => pairRow(pair, index)).join('')
     : `<div class="empty-inline">${admin ? 'Nenhuma dupla no rodízio ainda. Adicione abaixo.' : 'Nenhuma dupla no rodízio ainda.'}</div>`;
 
+  // Semana adiada que ainda vem pela frente (ver postponeCarneWeek).
+  const adiado = String(rotation?.adiado || '');
+  const adiadoNote = adiado
+    ? `<p class="carne-rotation-adiado">Sem churrasco em <strong>${formatScheduleDate(adiado)}</strong>: o rodízio foi adiado uma semana.</p>`
+    : '';
+
   if (!admin) {
     return `
       <section class="card carne-rotation-card">
         <div class="card-title">Calendário do churrasco</div>
         <p class="footer-note">Rodízio semanal automático. A dupla do topo é a próxima responsável.</p>
+        ${adiadoNote}
         <div class="carne-rotation-list">${listHtml}</div>
       </section>
     `;
@@ -618,6 +625,15 @@ function renderCarneSchedule(currentPlayer, orderedPlayers, rotation, dates, dir
         Próxima quarta (data da dupla do topo)
         <input id="carne-rotation-start" class="input" type="tel" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" data-date-mask value="${isoToDisplay(rotation?.start_date || '')}" />
       </label>
+
+      ${pairs.length && rotation?.start_date ? `
+      <div class="carne-rotation-adiar">
+        ${adiadoNote}
+        <div class="carne-rotation-adiar-actions">
+          <button class="btn btn-secondary" type="button" data-action="carne-rotation-postpone">Adiar uma semana</button>
+          ${adiado ? '<button class="btn btn-secondary" type="button" data-action="carne-rotation-undo-postpone">Desfazer adiamento</button>' : ''}
+        </div>
+      </div>` : ''}
 
       <div class="carne-rotation-list">${listHtml}</div>
 
