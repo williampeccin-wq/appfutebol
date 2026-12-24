@@ -1,1 +1,1 @@
-export const APP_VERSION = 'v1.222.0-presenca-e-telefone';
+export const APP_VERSION = 'v1.223.0-jogo-e-sorteio';

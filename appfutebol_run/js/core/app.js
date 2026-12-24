@@ -52,6 +52,8 @@ let championshipLineup = null;
 // O card "Lançar resultado" é um <details>: o re-render o fechava a cada ajuste,
 // obrigando o admin a reabrir e rolar até ele por jogador.
 let championshipResultCardOpen = false;
+// "Último jogo" recolhido no Jogo da semana: mesmo motivo do card acima.
+let ultimoJogoAberto = false;
 let selfProfileOpen = false;      // painel de perfil aberto (modo visualização)
 let selfProfileEditOpen = false;  // dentro do painel, formulário de edição aberto
 let selfDeleteOpen = false;       // dentro do painel, zona de exclusão de conta aberta
@@ -285,8 +287,19 @@ function repairManualSnapshot(snapshot) {
   return reconciled.state;
 }
 
+// true = pode gravar. Só pergunta quando a hora cai entre meia-noite e 6h.
+async function confirmarHorarioDeMadrugada(horario) {
+  if (!horarioDeMadrugada(horario)) return true;
+  return showConfirmModal({
+    title: 'Jogo de madrugada?',
+    message: `O horário está como ${escapeHtml(horario)}, de madrugada. Se o jogo é à tarde ou à noite, corrija: 2 da tarde é 14:00.`,
+    confirmText: 'É de madrugada mesmo',
+    cancelText: 'Corrigir horário',
+  });
+}
+
 function makeGameKeyFromForm(date, time) {
-  const safeDate = String(date || '').replace(/[^0-9-]/g, '') || new Date().toISOString().slice(0, 10);
+  const safeDate = String(date || '').replace(/[^0-9-]/g, '') || diaLocalIso();
   const safeTime = String(time || '').replace(/[^0-9]/g, '') || '0000';
   return `game_${safeDate}_${safeTime}`;
 }
@@ -3057,6 +3070,8 @@ import { validateAndRepairState } from "../domain/state.guard.js";
 import { getMensalidadeMode, MENSALIDADE_MODES, isMensOkEffective, reconcileMensalidadeMonthTurn, cedeVezNaFilaPorMensalidade, jogoJaComecou } from "../domain/rules.engine.js";
 import { APP_VERSION } from "./version.js";
 import { renderAcaoPresenca } from '../modules/game/presenca.view.js';
+import { renderSemJogoVigente } from '../modules/game/proximo-jogo.view.js';
+import { situacaoDoJogo, rotuloDoDia, horarioDeMadrugada, diaLocalIso } from '../domain/proximo-jogo.js';
 import { getState, patchState, replaceState, subscribe } from './state.js';
 import { getState as loadPersistedState, saveState as savePersistedState, getStorageMeta, hasPendingRemoteWrites, aguardarGravacoes } from '../domain/storage.adapter.js';
 import { saveLocalState } from '../services/storage.local.js';
@@ -3219,23 +3234,24 @@ function computeDefaultAutoOpen(gameDate) {
 // Controle de "Avisos no celular" (push). Markup com seletores por CLASSE para
 // poder existir em dois lugares: na home (onboarding, até a 1ª ativação) e
 // dentro da edição do perfil (gestão permanente).
-// variant 'destaque' = card de onboarding no TOPO da home: botão grande, para
-// não passar despercebido. O card do perfil segue discreto (gestão, não convite).
+// variant 'linha' = onboarding na home, uma linha ABAIXO da presença, para
+// não disputar com o botão de confirmar (o convite era o primeiro card, no
+// mesmo dourado). O card do perfil é o de gestão, com texto de apoio.
 function renderPushOptinInner(variant) {
-  const destaque = variant === 'destaque';
-  const btnClass = destaque ? 'home-v2-primary push-toggle-btn' : 'btn btn-secondary btn-sm push-toggle-btn';
+  const guia = `<a class="push-guide-link" href="/guia-notificacoes" target="_blank" rel="noopener"
+       style="display:none;">${variant === 'linha' ? 'Como liberar' : 'Ver como liberar →'}</a>`;
+  const btnClass = `btn btn-secondary ${variant === 'linha' ? '' : 'btn-sm '}push-toggle-btn`;
   return `
     <div class="home-v2-card-head">
       <div>
         <strong>Avisos no celular</strong>
         <span class="push-status-line">Verificando…</span>
       </div>
-      ${destaque ? '' : `<button class="${btnClass}" type="button" style="display:none;"></button>`}
+      <button class="${btnClass}" type="button" style="display:none;"></button>
+      ${variant === 'linha' ? guia : ''}
     </div>
     <p class="footer-note push-optin-hint push-hint" style="display:none;"></p>
-    ${destaque ? `<button class="${btnClass}" type="button" style="display:none;"></button>` : ''}
-    <a class="push-guide-link" href="/guia-notificacoes" target="_blank" rel="noopener"
-       style="display:none;">Ver como liberar →</a>
+    ${variant === 'linha' ? '' : guia}
   `;
 }
 function isPushOnboarded() {
@@ -4717,9 +4733,9 @@ async function bindPushControl(card, currentPlayer) {
 
   const refresh = (s) => {
     if (s.permission === 'denied') {
-      statusLine.textContent = 'Bloqueado nas configurações do navegador';
+      statusLine.textContent = isHomeCard ? 'Bloqueados neste aparelho' : 'Bloqueado nas configurações do navegador';
       showButton('');
-      showHint('Você bloqueou as notificações. Reative nas permissões do site no navegador.');
+      showHint(isHomeCard ? '' : 'Você bloqueou as notificações. Reative nas permissões do site no navegador.');
     } else if (s.subscribed && s.permission === 'granted') {
       setPushOnboarded();
       // Já ativado: na home o card desaparece (gestão migra para o perfil).
@@ -4728,14 +4744,14 @@ async function bindPushControl(card, currentPlayer) {
       showButton('Desativar');
       showHint('Você receberá os avisos do Convocados neste aparelho. Pode desativar aqui quando quiser.');
     } else {
-      statusLine.textContent = 'Desativado';
+      statusLine.textContent = isHomeCard ? 'Saiba quando as inscrições abrirem' : 'Desativado';
       showButton('Ativar');
       // Admin recebe o motivo que mais lhe importa (aprovar quem pede para
       // entrar); os demais, o aviso de inscrições.
       const offHint = authzIsAdmin(currentPlayer)
         ? 'Receba um aviso quando alguém pedir para entrar no grupo e quando as inscrições abrirem.'
         : 'Receba um aviso quando as inscrições abrirem.';
-      showHint(state.iosNeedsInstall ? 'No iPhone, ative com o app aberto pela Tela de Início.' : offHint);
+      showHint(state.iosNeedsInstall ? 'No iPhone, ative com o app aberto pela Tela de Início.' : (isHomeCard ? '' : offHint));
     }
   };
   refresh(state);
@@ -4877,6 +4893,21 @@ function bindAppEvents(currentPlayer) {
     });
   });
 
+  appElement.querySelector('.ultimo-jogo')?.addEventListener('toggle', (event) => {
+    ultimoJogoAberto = !!event.target.open;
+  });
+
+  appElement.querySelector('[data-marcar-jogo]')?.addEventListener('click', () => {
+    if (!requireAdmin(getState(), 'Apenas administrador pode marcar jogos')) return;
+    patchState({ ui: { currentTab: 'config' } });
+    requestAnimationFrame(() => {
+      const formulario = appElement.querySelector('.create-game-details');
+      if (!formulario) return;
+      formulario.open = true;
+      formulario.scrollIntoView({ block: 'start' });
+    });
+  });
+
   const buttons = appElement.querySelectorAll('[data-tab]');
   buttons.forEach((button) => {
     button.addEventListener('click', () => {
@@ -4939,7 +4970,16 @@ function bindAppEvents(currentPlayer) {
     notifyWaitlistPromotion(result);
   });
 
-  appElement.querySelector('#draw-teams-btn')?.addEventListener('click', async () => {
+  appElement.querySelector('#draw-teams-btn')?.addEventListener('click', async (event) => {
+    if ('refazer' in event.currentTarget.dataset) {
+      const seguir = await showConfirmModal({
+        title: 'Refazer sorteio?',
+        message: 'Os times atuais são trocados por outros, e os ajustes feitos à mão se perdem. O sorteio atual fica no histórico.',
+        confirmText: 'Refazer sorteio',
+        cancelText: 'Manter os times',
+      });
+      if (!seguir) return;
+    }
     // Garante que as notas estejam carregadas antes de sortear (senão o
     // balanceamento por nota cai no fallback neutro sem o admin perceber).
     if (isVotingEnabled()) { try { await loadRatingsCache(); } catch (_) { /* segue só por posição */ } }
@@ -4947,7 +4987,14 @@ function bindAppEvents(currentPlayer) {
     showToast(result.message, result.ok ? 'success' : 'error');
   });
 
-  appElement.querySelector('#clear-draw-btn')?.addEventListener('click', () => {
+  appElement.querySelector('#clear-draw-btn')?.addEventListener('click', async () => {
+    const seguir = await showConfirmModal({
+      title: 'Limpar sorteio?',
+      message: 'Os times deste jogo saem da tela de todo mundo. A presença não muda, e o sorteio fica no histórico.',
+      confirmText: 'Limpar sorteio',
+      cancelText: 'Manter os times',
+    });
+    if (!seguir) return;
     const result = clearTeamDraw();
     showToast(result.message, result.ok ? 'success' : 'error');
   });
@@ -5074,9 +5121,9 @@ function bindAppEvents(currentPlayer) {
         || 'este jogador';
       const time = button.dataset.teamLabel || 'time';
       const seguir = await showConfirmModal({
-        title: 'Tirar do time',
-        message: `Tirar ${nome} do ${time}? A presença dele não muda — se ainda estiver confirmado, ele volta para a lista de fora do sorteio.`,
-        confirmText: 'Tirar do time',
+        title: 'Remover do time',
+        message: `Remover ${nome} do ${time}? A presença dele não muda — se ainda estiver confirmado, ele volta para a lista de fora do sorteio.`,
+        confirmText: 'Remover do time',
         cancelText: 'Cancelar',
       });
       if (!seguir) return;
@@ -5102,7 +5149,7 @@ function bindAppEvents(currentPlayer) {
   });
 
   appElement.querySelectorAll('[data-game-config-form="edit-game"]').forEach((gameConfigForm) => {
-    gameConfigForm.addEventListener('submit', (event) => {
+    gameConfigForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const formData = new FormData(gameConfigForm);
@@ -5118,6 +5165,10 @@ function bindAppEvents(currentPlayer) {
         showToast('Informe um limite de jogadores válido.', 'error');
         return;
       }
+
+      const horaAnterior = getCurrentGames(getState()).find((item) => String(getGameKey(item)) === originalGameKey)?.game_time;
+      const horaNova = String(formData.get('game_time') || '');
+      if (horaNova !== horaAnterior && !(await confirmarHorarioDeMadrugada(horaNova))) return;
 
       const currentState = getState();
       const currentGames = getCurrentGames(currentState);
@@ -5172,7 +5223,7 @@ function bindAppEvents(currentPlayer) {
 
   const createGameForm = appElement.querySelector('#create-game-form');
   if (createGameForm) {
-    createGameForm.addEventListener('submit', (event) => {
+    createGameForm.addEventListener('submit', async (event) => {
       event.preventDefault();
 
       const formData = new FormData(createGameForm);
@@ -5194,6 +5245,8 @@ function bindAppEvents(currentPlayer) {
         showToast('Informe um limite de jogadores válido para o novo jogo.', 'error');
         return;
       }
+
+      if (!(await confirmarHorarioDeMadrugada(gameTime))) return;
 
       const currentState = getState();
       const newGameKey = makeGameKeyFromForm(gameDate, gameTime);
@@ -5695,9 +5748,14 @@ function renderHome(snapshot, currentPlayer) {
   const homeGoalkeeperCount = homeGoalkeepers.length + homeRentalGoalkeepers.length;
   const homeRemainingLine = Math.max((maxPlayers || 0) - homeLinePlayers.length, 0);
   const homeStatusText = game && game.open ? 'Aberto' : 'Fechado';
+  const situacao = situacaoDoJogo(game, getCurrentGames(workingSnapshot));
+  const avisosNoCelular = isPushOnboarded() ? '' : `
+      <section class="home-v2-card push-optin-card is-linha" id="push-optin-card">
+        ${renderPushOptinInner('linha')}
+      </section>`;
   const homeClosedSubline = (game && game.auto_open_at)
     ? `Abre automaticamente: ${formatAutoOpenLabel(game.auto_open_at)}`
-    : ((game && game.game_date) ? 'Abertura das inscrições em breve.' : 'Aguarde o próximo jogo ser marcado.');
+    : 'Abertura das inscrições em breve.';
   const homePresenceText = waitlisted ? 'Na fila' : (confirmed ? 'Confirmado' : (financeBlocked ? 'Inadimplente' : ((game && game.open) ? (presenca.avisouQueNaoVai ? 'Fora' : 'Pendente') : 'Abertura das inscrições em breve')));
   const homeLineAvatars = homeLinePlayers.map((player) => renderAvatarForApp(player, 'home-v2-avatar')).join('');
   const homeGoalkeeperAvatars = [
@@ -5744,16 +5802,11 @@ function renderHome(snapshot, currentPlayer) {
 
   return `
     <section class="home-v2">
-      ${isPushOnboarded() ? '' : `
-      <section class="home-v2-card push-optin-card is-destaque" id="push-optin-card">
-        ${renderPushOptinInner('destaque')}
-      </section>`}
-
-      ${(game && game.open) ? `
+      ${situacao.tipo !== 'vigente' ? `${renderSemJogo(situacao, activePlayer)}${avisosNoCelular}` : game.open ? `
       <section class="home-v2-hero">
         <div class="home-v2-hero-main">
           <div>
-            <div class="home-v2-kicker">Hoje no Convocados</div>
+            <div class="home-v2-kicker">${rotuloDoDia(game)}</div>
             <div class="home-v2-date">${formatDate(game && game.game_date)}</div>
             <div class="home-v2-time">${(game && game.game_time) || '--:--'} · ${homeStatusText}</div>
           </div>
@@ -5780,6 +5833,8 @@ function renderHome(snapshot, currentPlayer) {
           <button class="home-v2-secondary" type="button" data-tab="weekly_game">Ver jogo</button>
         </div>
       </section>
+
+      ${avisosNoCelular}
 
       <section class="home-v2-metrics">
         <div class="home-v2-metric">
@@ -5827,12 +5882,13 @@ function renderHome(snapshot, currentPlayer) {
       ` : `
       <section class="home-v2-card home-v2-closed-card">
         <div class="home-v2-closed-main">
-          <div class="home-v2-kicker">Próximo jogo</div>
-          <div class="home-v2-closed-date">${(game && game.game_date) ? formatDate(game.game_date) + (game.game_time ? ' · ' + game.game_time : '') : 'Nenhum jogo agendado'}</div>
+          <div class="home-v2-kicker">${rotuloDoDia(game)}</div>
+          <div class="home-v2-closed-date">${formatDate(game.game_date)}${game.game_time ? ` · ${game.game_time}` : ''}</div>
           <div class="home-v2-closed-sub">${homeClosedSubline}</div>
         </div>
-        ${(game && game.game_date) ? '<button class="home-v2-secondary" type="button" data-tab="weekly_game">Ver jogo</button>' : ''}
+        <button class="home-v2-secondary" type="button" data-tab="weekly_game">Ver jogo</button>
       </section>
+      ${avisosNoCelular}
       `}
 
       ${renderPendingApprovalsHomeCard(pendingApprovals)}
@@ -5927,10 +5983,36 @@ function renderProfilePanel(activePlayer, game) {
     </section>
   `;
 }
+function renderSemJogo(situacao, currentPlayer) {
+  return renderSemJogoVigente(situacao, {
+    admin: authzIsAdmin(currentPlayer),
+    dataFormatada: formatDate(situacao.jogo?.game_date),
+    abertura: formatAutoOpenLabel(situacao.jogo?.auto_open_at),
+  });
+}
+
 function renderWeeklyGame(snapshot, currentPlayer) {
   const view = buildGameView(snapshot, currentPlayer?.id || null);
   const confirmed = isConfirmed(currentPlayer?.id);
   const activeGame = view.game || getActiveGameFromSnapshot(snapshot);
+  const situacao = situacaoDoJogo(activeGame, getCurrentGames(snapshot));
+  if (situacao.tipo !== 'vigente') {
+    // O jogo que passou continua à mão, recolhido: é por aqui que o admin
+    // acerta quem jogou antes de lançar o resultado.
+    return `
+      <section class="section-stack weekly-game-screen">
+        ${renderSemJogo(situacao, currentPlayer)}
+        ${activeGame?.game_date ? `
+          <details class="ultimo-jogo"${ultimoJogoAberto ? ' open' : ''}>
+            <summary>Último jogo · ${formatDate(activeGame.game_date)}</summary>
+            <div class="section-stack ultimo-jogo-conteudo">
+              ${renderTeamDraw(snapshot, currentPlayer)}
+              ${renderPresenceList(snapshot, currentPlayer)}
+            </div>
+          </details>` : ''}
+      </section>
+    `;
+  }
   const capacity = activeGame?.max_players || 8;
   // Convidados de LINHA ocupam vaga de linha → entram na contagem e nas vagas
   // restantes, igual à lista de presença e à home. Convidado goleiro não: ele
@@ -5946,7 +6028,7 @@ function renderWeeklyGame(snapshot, currentPlayer) {
     <section class="section-stack weekly-game-screen">
       <section class="weekly-summary-grid">
         <div class="weekly-game-card">
-          <div class="hero-label">Próximo jogo</div>
+          <div class="hero-label">${rotuloDoDia(activeGame)}</div>
           <div class="hero-date">${formatDate(activeGame?.game_date)}</div>
           <div class="hero-meta">${activeGame?.game_time || '--:--'} · ${activeGame?.open ? 'Inscrições abertas' : 'Inscrições fechadas'}</div>
           <div class="weekly-progress"><div style="width:${Math.min((confirmedWithGuests / capacity) * 100, 100)}%"></div></div>
@@ -6819,18 +6901,14 @@ function renderTeamDraw(snapshot, currentPlayer) {
                     ⇄
                     <span>Mover</span>
                   </button>
-                  <button
-                    class="team-inline-remove-button"
-                    type="button"
-                    data-action="remove-drawn-player"
-                    data-player-id="${id}"
-                    data-team-label="${title}"
-                    aria-label="Tirar ${escapeHtml(player.name || 'jogador')} do ${escapeHtml(title)}"
-                    title="Tirar do ${escapeHtml(title)}"
-                  >
-                    ✕
-                    <span>Tirar</span>
-                  </button>
+                  <details class="row-menu" name="draw-row-menu">
+                    <summary class="row-menu-trigger" title="Mais ações" aria-label="Mais ações de ${escapeHtml(player.name || 'jogador')}">
+                      <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="12" cy="19" r="1.8"/></svg>
+                    </summary>
+                    <div class="row-menu-items" role="menu">
+                      <button class="row-menu-item is-destructive" type="button" role="menuitem" data-action="remove-drawn-player" data-player-id="${id}" data-team-label="${title}">Remover do ${escapeHtml(title)}</button>
+                    </div>
+                  </details>
                 </div>
               ` : ''}
             </div>
@@ -6874,9 +6952,11 @@ function renderTeamDraw(snapshot, currentPlayer) {
 
       ${canManagePresenceAuthz(currentPlayer) ? `
         <div class="actions" style="margin-top:12px;">
-          <button class="btn btn-secondary" type="button" id="share-draw-btn">📸 Compartilhar escalação</button>
-          <button class="btn btn-secondary" type="button" id="clear-draw-btn">Limpar sorteio</button>
-          <button class="btn btn-primary" type="button" id="draw-teams-btn">Sortear novamente</button>
+          <button class="btn btn-primary" type="button" id="share-draw-btn">Compartilhar escalação</button>
+          <div class="draw-acoes-discretas">
+            <button class="btn btn-discreto" type="button" id="draw-teams-btn" data-refazer>Refazer sorteio</button>
+            <button class="btn btn-discreto" type="button" id="clear-draw-btn">Limpar sorteio</button>
+          </div>
         </div>
       ` : ''}
     </section>
@@ -6918,6 +6998,9 @@ function renderConfig(snapshot, currentPlayer) {
   // precisa digitar a data toda semana. Vazio se o clube é 'avulso' — quem marca
   // jogo sem regra fixa digita mesmo.
   const proximaDataSugerida = proximaDataDeJogo(snapshot, new Date());
+  // Repete a hora do último jogo, menos a de madrugada: um "02:00" digitado
+  // errado uma vez era herdado por todos os jogos seguintes.
+  const horaSugerida = (game.game_time && !horarioDeMadrugada(game.game_time)) ? game.game_time : horarioPadraoDeJogo(snapshot);
   const games = getCurrentGames(snapshot);
   // Lista enxuta: mostra futuros + o ativo + o último passado; os passados mais
   // antigos vão para um expander "Ver jogos anteriores". É SÓ exibição — nada é
@@ -7049,7 +7132,7 @@ function renderConfig(snapshot, currentPlayer) {
 
             <label class="field-label">
               Hora do novo jogo
-              <input class="input" type="time" name="game_time" value="${game.game_time || horarioPadraoDeJogo(snapshot)}" />
+              <input class="input" type="time" name="game_time" value="${horaSugerida}" />
             </label>
 
             <label class="field-label">

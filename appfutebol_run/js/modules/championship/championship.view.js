@@ -1,3 +1,4 @@
+import { diaLocalIso } from '../../domain/proximo-jogo.js';
 import { getChampionshipPoints } from '../../domain/club-profile.js';
 import {
   ACTIVE_CHAMPIONSHIP,
@@ -311,7 +312,7 @@ function renderResultForm(snapshot, currentPlayer, selectedDrawId = null, lineup
   // invisível enquanto a lista só tinha sorteios do mesmo jogo.
   const selectedDraw = (selectedDrawId && draws.find((draw) => String(draw.id) === String(selectedDrawId))) || draws[0];
   const playerById = new Map(players.map((player) => [String(player.id), player]));
-  const selectedDate = selectedDraw.date || (selectedDraw.created_at ? new Date(selectedDraw.created_at).toISOString().slice(0, 10) : new Date().toISOString().slice(0, 10));
+  const selectedDate = selectedDraw.date || (selectedDraw.created_at ? diaLocalIso(selectedDraw.created_at) : diaLocalIso());
   // Escalação: o ajuste do admin vale, mas só enquanto for do MESMO sorteio —
   // trocar de sorteio recomeça do zero (senão o ajuste de um jogo vazaria pro
   // outro, que é a classe de bug que acabamos de consertar aqui).
@@ -349,7 +350,7 @@ function renderResultForm(snapshot, currentPlayer, selectedDrawId = null, lineup
           <span>Sorteio</span>
           <select id="championship-draw-id" class="championship-control-v2">
             ${draws.map((draw) => {
-              const date = draw.date || (draw.created_at ? new Date(draw.created_at).toISOString().slice(0, 10) : '');
+              const date = draw.date || (draw.created_at ? diaLocalIso(draw.created_at) : '');
               const result = manualResults.find((entry) => String(entry.draw_id || '') === String(draw.id || '') || String(entry.date || '') === String(date));
               const total = (draw.team_a?.length || 0) + (draw.team_b?.length || 0);
               const isSel = String(draw.id) === String(selectedDraw.id);

@@ -5773,16 +5773,16 @@ body {
 }
 .home-v2-pending-nudge strong { color: var(--hfc-gold-200, #ffd479); }
 
-/* Convite de notificações no topo da home: mesmo destaque do card de cadastros
-   pendentes, porque é a primeira coisa que o testador precisa ver. */
-.content--home .push-optin-card.is-destaque {
-  border: 1px solid rgba(240, 192, 64, 0.42);
-  background: rgba(240, 165, 0, 0.07);
-}
-.content--home .push-optin-card.is-destaque .push-toggle-btn {
-  margin-top: 12px;
-  width: 100%;
-  justify-content: center;
+/* Convite de notificações na home: uma linha, abaixo da presença. */
+.content--home .push-optin-card.is-linha { padding: 12px 16px; }
+.content--home .push-optin-card.is-linha .home-v2-card-head { margin-bottom: 0; }
+.content--home .push-optin-card.is-linha .push-toggle-btn {
+  flex: 0 0 auto;
+  align-items: center;
+  min-height: 44px;
+  background: var(--hfc-glass-2);
+  color: var(--hfc-text);
+  border: 1px solid var(--hfc-glass-border);
 }
 .push-guide-link {
   display: inline-block;
@@ -5793,6 +5793,7 @@ body {
   text-decoration: none;
 }
 .push-guide-link:hover { text-decoration: underline; }
+.push-optin-card.is-linha .push-guide-link { flex: 0 0 auto; margin-top: 0; line-height: 44px; }
 
 /* Biblioteca de uniformes (Config) + seletor por time (sorteio) */
 .uniforms-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0; }
@@ -5971,6 +5972,43 @@ body {
 }
 .weekly-presence-action .btn { width: 100%; min-height: 48px; }
 
+/* ---------- SEM JOGO VIGENTE (Início e Jogo da semana) ---------- */
+.sem-jogo-card {
+  display: grid;
+  gap: 8px;
+  padding: 24px 16px;
+  background: var(--hfc-glass);
+  border: 1px solid var(--hfc-glass-border);
+  border-radius: var(--hfc-radius-lg);
+  color: var(--hfc-text);
+}
+.sem-jogo-rotulo { color: var(--hfc-text-muted); font-size: 13px; }
+.sem-jogo-titulo { font-size: 20px; font-weight: 800; }
+.sem-jogo-texto { margin: 0; color: var(--hfc-text-muted); font-size: 15px; }
+.sem-jogo-card .btn {
+  min-height: 48px;
+  margin-top: 8px;
+  background: linear-gradient(180deg, var(--hfc-gold-200), var(--hfc-gold));
+  color: var(--hfc-navy-900);
+}
+.ultimo-jogo > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 1px solid var(--hfc-glass-border);
+  border-radius: 16px;
+  color: var(--hfc-text-muted);
+  font-size: 15px;
+  list-style: none;
+  cursor: pointer;
+}
+.ultimo-jogo > summary::-webkit-details-marker { display: none; }
+.ultimo-jogo > summary::after { content: '▾'; }
+.ultimo-jogo[open] > summary::after { content: '▴'; }
+.ultimo-jogo-conteudo { margin-top: 12px; }
+
 /* ---------- JOGO DA SEMANA (Stadium Glass) ---------- */
 .content--weekly_game {
   background: radial-gradient(130% 55% at 50% -6%, var(--hfc-navy-700) 0%, var(--hfc-navy-800) 40%, var(--hfc-navy-900) 100%);
@@ -6084,10 +6122,7 @@ body {
 }
 .content--weekly_game .team-inline-move-button span { display: none; }
 
-/* Sorteio: "Mover" e "Tirar do time" lado a lado no fim da linha. O alvo do
-   Mover sobe para 44px (o mínimo do app); o Tirar é destrutivo, então vai a
-   48px e fica a 8px do vizinho, para ninguém tirar alguém do time com o
-   polegar torto na beira do campo. */
+/* Sorteio: só "Mover" na linha; remover do time fica no menu de três pontos. */
 .team-draw-player-actions {
   display: flex;
   align-items: center;
@@ -6095,37 +6130,27 @@ body {
   flex: 0 0 auto;
 }
 
-.team-inline-remove-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 auto;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1;
-  cursor: pointer;
-}
-
 .content--weekly_game .team-inline-move-button {
   width: 44px;
   height: 44px;
 }
 
-.content--weekly_game .team-inline-remove-button {
-  width: 48px;
-  height: 48px;
-  padding: 0;
-  background: rgba(240, 137, 123, 0.16);
-  border: 1px solid rgba(240, 137, 123, 0.35);
-  color: #f0897b;
-}
+.team-draw-player-actions .row-menu > summary { width: 44px; height: 44px; }
+.team-draw-player-actions .row-menu-item { min-height: 48px; }
+.team-draw-player-actions .row-menu-item.is-destructive { margin-top: 0; padding-top: 10px; border-top: 0; }
 
-.content--weekly_game .team-inline-remove-button:active {
-  transform: translateY(1px);
+/* Refazer e limpar mudam o time de todo mundo: existem, mas sem chamar o dedo. */
+.draw-acoes-discretas { display: flex; gap: 8px; }
+.btn-discreto {
+  flex: 1 1 0;
+  min-height: 48px;
+  padding: 0 8px;
+  background: none;
+  color: var(--hfc-text-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
-
-.content--weekly_game .team-inline-remove-button span { display: none; }
 
 /* Jogo da semana: linhas de jogador (presença/fora) em vidro — corrige nome
    claro sobre card branco (contraste) */
