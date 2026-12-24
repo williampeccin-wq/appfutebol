@@ -5,6 +5,7 @@ function __isValidStateForWrite(state) {
   return state && typeof state === "object" && Array.isArray(state.players);
 }
 import { validateAndRepairState, sanitizeUi } from '../domain/state.guard.js';
+import { temContatoOculto } from '../domain/contato-privado.js';
 
 const STORAGE_KEY = 'harmonia_browser_state';
 const LEGACY_STORAGE_KEY = 'harmonia_data';
@@ -85,11 +86,13 @@ function normalizePlayer(player) {
   const nextPlayer = { ...player };
   const normalizedPhone = normalizePhone(nextPlayer.phone);
 
-  if (!normalizedPhone) {
+  if (temContatoOculto(nextPlayer)) {
+    delete nextPlayer.phone;
+  } else if (!normalizedPhone) {
     return null;
+  } else {
+    nextPlayer.phone = normalizedPhone;
   }
-
-  nextPlayer.phone = normalizedPhone;
 
   // Segurança: credenciais não ficam no estado (login real é Supabase Auth).
   delete nextPlayer.password;
@@ -125,7 +128,8 @@ function dedupePlayers(players, tombstones = { ids: [], phones: [] }) {
       continue;
     }
 
-    const phone = normalized.phone;
+    // Sem telefone (contato oculto), cada jogador é o próprio grupo.
+    const phone = normalized.phone || `oculto:${normalized.id}`;
     const currentGroup = groups.get(phone) || [];
     currentGroup.push(normalized);
     groups.set(phone, currentGroup);
@@ -147,7 +151,7 @@ function dedupePlayers(players, tombstones = { ids: [], phones: [] }) {
         phone: seedPlayer.phone,
       };
     } else {
-      canonical = { ...preferred, phone };
+      canonical = { ...preferred };
     }
     delete canonical.password;
     delete canonical.password_hash;

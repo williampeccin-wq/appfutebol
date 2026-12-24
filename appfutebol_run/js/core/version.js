@@ -1,1 +1,1 @@
-export const APP_VERSION = 'v1.221.0-churrasco-adiar';
+export const APP_VERSION = 'v1.222.0-presenca-e-telefone';

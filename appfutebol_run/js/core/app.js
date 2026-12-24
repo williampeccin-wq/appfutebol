@@ -3056,6 +3056,7 @@ import { classifyGameConfirmations } from "../domain/confirmations.js";
 import { validateAndRepairState } from "../domain/state.guard.js";
 import { getMensalidadeMode, MENSALIDADE_MODES, isMensOkEffective, reconcileMensalidadeMonthTurn, cedeVezNaFilaPorMensalidade, jogoJaComecou } from "../domain/rules.engine.js";
 import { APP_VERSION } from "./version.js";
+import { renderAcaoPresenca } from '../modules/game/presenca.view.js';
 import { getState, patchState, replaceState, subscribe } from './state.js';
 import { getState as loadPersistedState, saveState as savePersistedState, getStorageMeta, hasPendingRemoteWrites, aguardarGravacoes } from '../domain/storage.adapter.js';
 import { saveLocalState } from '../services/storage.local.js';
@@ -4897,7 +4898,39 @@ function bindAppEvents(currentPlayer) {
   });
 
   appElement.querySelector('#confirm-btn')?.addEventListener('click', () => {
-    const antes = getState(); // o sorteio de antes do cancelamento, para saber se ela estava escalada
+    const result = toggleConfirmation(currentPlayer.id);
+    if (result?.message) showToast(result.message, result.ok ? 'success' : 'error');
+    notifyWaitlistPromotion(result);
+  });
+
+  appElement.querySelector('[data-presenca-sair]')?.addEventListener('click', async (event) => {
+    const estadoNaTela = event.currentTarget.dataset.presencaSair;
+    const jogoNaTela = getGameKey(getActiveGameFromSnapshot(getState()));
+    const daFila = estadoNaTela === 'fila';
+    const temFila = !isGoalkeeperPlayer(currentPlayer) && getWaitlistView(getState()).length > 0;
+    const seguir = await showConfirmModal({
+      title: daFila ? 'Sair da fila?' : 'Não vai mais poder ir?',
+      message: daFila
+        ? 'Você perde o seu lugar na fila. Se voltar depois, entra no fim.'
+        : (temFila
+          ? 'Sua vaga passa para o primeiro da fila. Se mudar de ideia, você entra no fim dela.'
+          : 'Você sai da lista do jogo. Se mudar de ideia, dá para confirmar de novo enquanto houver vaga.'),
+      confirmText: daFila ? 'Sair da fila' : 'Sair do jogo',
+      cancelText: daFila ? 'Continuar na fila' : 'Continuar dentro',
+    });
+    if (!seguir) return;
+
+    // Com a pergunta aberta o sync segue rodando: o admin pode ter tirado a
+    // pessoa, ou a fila andado. O toggle inverte o que encontrar, então sem
+    // conferir ele CONFIRMARIA quem acabou de pedir para sair.
+    const antes = getState(); // também é o sorteio de antes, para saber se ela estava escalada
+    const agora = estadoDaPresenca(antes, currentPlayer).estado;
+    if (agora !== estadoNaTela || getGameKey(getActiveGameFromSnapshot(antes)) !== jogoNaTela) {
+      showToast('Sua situação no jogo mudou. Confira antes de sair.', 'error');
+      render(antes);
+      return;
+    }
+
     const result = toggleConfirmation(currentPlayer.id);
     if (result?.ok && result.message?.includes('cancelad')) {
       notifyDrawDropout(antes, currentPlayer.id, result);
@@ -5457,6 +5490,41 @@ function renderPendingApprovalsHomeCard(pendingApprovals) {
   `;
 }
 
+// Em que pé está a presença de quem está logado, no jogo vigente. Fonte única
+// do bloco de ação do Início e do Jogo da semana (modules/game/presenca.view).
+function estadoDaPresenca(snapshot, currentPlayer) {
+  const player = (snapshot.players || []).find((item) => String(item.id) === String(currentPlayer?.id)) || currentPlayer;
+  const view = buildGameView(snapshot, player?.id || null);
+  const game = view.game;
+  const base = { posicao: null, rotulo: '', avisouQueNaoVai: false };
+
+  if (!player || !game) return { ...base, estado: 'nenhum' };
+  // Depois do horário do jogo o botão sai: o toggleConfirmation recusaria.
+  if (jogoJaComecou(game)) return { ...base, estado: 'comecou' };
+  if (view.isConfirmed) return { ...base, estado: 'dentro' };
+  if (view.isWaitlisted) return { ...base, estado: 'fila', posicao: view.waitlistPosition || null };
+
+  const guard = canManagePresence(player, game);
+  const reasons = Array.isArray(guard?.decision?.reasons) ? guard.decision.reasons : [];
+  // Bloqueio por inadimplência (modo parcial/total, após o vencimento): só vale
+  // como aviso quando as inscrições estão abertas.
+  if (game.open && reasons.includes('mensalidade_pendente')) return { ...base, estado: 'bloqueado' };
+  if (!guard.ok && guard.decision?.reasonBlocked !== 'game_full') return { ...base, estado: 'nenhum' };
+
+  // Jogo de presença automática (aberto com os fixos já dentro): quem avisou
+  // que não vai não está "pendente", está fora — e volta enquanto houver vaga.
+  const avisouQueNaoVai = game.presence_mode === 'opt_out'
+    && (snapshot.confirmations || []).some((entry) =>
+      String(entry?.game_key || '') === String(getGameKey(game)) && String(entry?.player_id || '') === String(player.id));
+  const temVaga = view.canConfirm || hasCapacity();
+  return {
+    ...base,
+    estado: 'confirmar',
+    avisouQueNaoVai,
+    rotulo: !temVaga ? 'Entrar na fila' : (avisouQueNaoVai ? 'Voltar pro jogo' : 'Confirmar presença'),
+  };
+}
+
 function renderHome(snapshot, currentPlayer) {
   const workingSnapshot = snapshot;
   const activePlayer = workingSnapshot.players.find((player) => String(player.id) === String(currentPlayer.id)) || currentPlayer;
@@ -5494,9 +5562,7 @@ function renderHome(snapshot, currentPlayer) {
   // está confirmado/na fila — aí o botão troca para "Bloqueado · Inadimplente".
   const presenceReasons = Array.isArray(presenceGuard?.decision?.reasons) ? presenceGuard.decision.reasons : [];
   const financeBlocked = !!(game && game.open) && !confirmed && !waitlisted && presenceReasons.includes('mensalidade_pendente');
-  const canRenderPresenceAction = confirmed || waitlisted || presenceGuard.ok || presenceGuard.decision?.reasonBlocked === 'game_full';
-  // Depois do horário do jogo o botão sai: o toggleConfirmation recusaria.
-  const jogoComecou = jogoJaComecou(game);
+  const presenca = estadoDaPresenca(workingSnapshot, activePlayer);
   const statusNote = waitlisted
     ? `Você está na fila de espera${waitlistPosition ? ` na posição ${waitlistPosition}` : ''}.`
     : !confirmed && !capacityOk
@@ -5632,17 +5698,7 @@ function renderHome(snapshot, currentPlayer) {
   const homeClosedSubline = (game && game.auto_open_at)
     ? `Abre automaticamente: ${formatAutoOpenLabel(game.auto_open_at)}`
     : ((game && game.game_date) ? 'Abertura das inscrições em breve.' : 'Aguarde o próximo jogo ser marcado.');
-  // Jogo de presença automática (aberto com os fixos já dentro): a pergunta se
-  // inverte. Quem está dentro não "cancela", avisa que não vai; e quem avisou
-  // não está "pendente", está fora — e pode voltar enquanto houver vaga.
-  const jogoDeFixos = !!game && game.presence_mode === 'opt_out';
-  const avisouQueNaoVai = jogoDeFixos && !confirmed && !waitlisted
-    && (workingSnapshot.confirmations || []).some((entry) =>
-      String(entry?.game_key || '') === String(getGameKey(game)) && String(entry?.player_id || '') === String(activePlayer.id));
-  const homePresenceText = waitlisted ? 'Na fila' : (confirmed ? 'Confirmado' : (financeBlocked ? 'Inadimplente' : ((game && game.open) ? (avisouQueNaoVai ? 'Fora' : 'Pendente') : 'Abertura das inscrições em breve')));
-  const homeActionText = confirmed
-    ? (jogoDeFixos ? 'Não vou' : 'Cancelar presença')
-    : (waitlisted ? 'Sair da fila' : (!capacityOk ? 'Entrar na fila' : (avisouQueNaoVai ? 'Voltar pro jogo' : 'Confirmar presença')));
+  const homePresenceText = waitlisted ? 'Na fila' : (confirmed ? 'Confirmado' : (financeBlocked ? 'Inadimplente' : ((game && game.open) ? (presenca.avisouQueNaoVai ? 'Fora' : 'Pendente') : 'Abertura das inscrições em breve')));
   const homeLineAvatars = homeLinePlayers.map((player) => renderAvatarForApp(player, 'home-v2-avatar')).join('');
   const homeGoalkeeperAvatars = [
     ...homeGoalkeepers.map((player) => renderAvatarForApp(player, 'home-v2-avatar')),
@@ -5720,13 +5776,9 @@ function renderHome(snapshot, currentPlayer) {
         </div>
 
         <div class="home-v2-actions">
-          ${jogoComecou ? '' : financeBlocked
-            ? '<button class="home-v2-primary is-blocked" type="button" disabled title="Mensalidade pendente e vencimento já passou. Regularize para confirmar.">Bloqueado · Inadimplente</button>'
-            : (canRenderPresenceAction ? '<button class="home-v2-primary" type="button" id="confirm-btn">' + homeActionText + '</button>' : '')}
+          ${renderAcaoPresenca(presenca, { classeBotao: 'home-v2-primary' })}
           <button class="home-v2-secondary" type="button" data-tab="weekly_game">Ver jogo</button>
         </div>
-        ${jogoComecou ? '<p class="footer-note">O jogo já começou: a presença não muda mais pelo app. Se precisar, fale com o admin.</p>' : ''}
-        ${!jogoComecou && financeBlocked ? '<p class="home-v2-blocked-note">Mensalidade pendente e o vencimento já passou. Regularize com o administrador para confirmar presença.</p>' : ''}
       </section>
 
       <section class="home-v2-metrics">
@@ -5888,6 +5940,7 @@ function renderWeeklyGame(snapshot, currentPlayer) {
   const confirmedWithGuests = view.confirmedCount + guestCount;
   const remaining = Math.max(capacity - confirmedWithGuests, 0);
   const canAct = currentPlayer && currentPlayer.plays_football !== false;
+  const acaoPresenca = canAct ? renderAcaoPresenca(estadoDaPresenca(snapshot, currentPlayer)).trim() : '';
 
   return `
     <section class="section-stack weekly-game-screen">
@@ -5901,6 +5954,7 @@ function renderWeeklyGame(snapshot, currentPlayer) {
             <strong>${confirmedWithGuests} / ${capacity}</strong> confirmados
             <span>${remaining} vaga${remaining === 1 ? '' : 's'} restante${remaining === 1 ? '' : 's'}</span>
           </div>
+          ${acaoPresenca ? `<div class="weekly-presence-action">${acaoPresenca}</div>` : ''}
         </div>
       </section>
 
@@ -6399,7 +6453,7 @@ function renderPresenceList(snapshot, currentPlayer) {
         ${renderAvatarForApp(player)}
         <div>
           <div class="row-title">${escapeHtml(player.name)}</div>
-          <div class="row-subtitle">${getPositionLabel(player.position)} · ${formatPhone(player.phone)}</div>
+          <div class="row-subtitle">${getPositionLabel(player.position)}${adminMode ? ` · ${formatPhone(player.phone)}` : ''}</div>
         </div>
       </div>
       <div class="weekly-player-meta">
@@ -6458,7 +6512,7 @@ function renderPresenceList(snapshot, currentPlayer) {
         ${renderAvatarForApp(player)}
         <div>
           <div class="row-title">${escapeHtml(player.name)}</div>
-          <div class="row-subtitle">Goleiro · ${formatPhone(player.phone)}</div>
+          <div class="row-subtitle">Goleiro${adminMode ? ` · ${formatPhone(player.phone)}` : ''}</div>
         </div>
       </div>
       <div class="weekly-player-meta">

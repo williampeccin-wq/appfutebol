@@ -784,10 +784,13 @@ input.input[type="datetime-local"],
   flex-wrap: wrap;
 }
 
+/* Acima do menu inferior (56 px + área segura): colado na base, o aviso cobria
+   os últimos ícones. */
 .toast {
   position: fixed;
-  bottom: 20px;
+  bottom: calc(72px + env(safe-area-inset-bottom, 0px));
   right: 20px;
+  max-width: calc(100vw - 40px);
   background: #111;
   color: #fff;
   padding: 10px 14px;
@@ -5929,6 +5932,44 @@ body {
   color: var(--hfc-text);
   border: 1px solid var(--hfc-glass-border);
 }
+
+/* ---------- PRESENÇA (Início e Jogo da semana) ---------- */
+.presenca-estado {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.presenca-estado.is-dentro { background: rgba(25, 195, 125, 0.16); color: var(--hfc-grass); }
+.presenca-estado.is-fila { background: rgba(240, 165, 0, 0.16); color: var(--hfc-gold-200); }
+/* Link, não botão: sair do jogo não pode ter o peso de entrar. */
+.presenca-sair {
+  min-height: 48px;
+  padding: 0 8px;
+  border: 0;
+  background: none;
+  color: var(--hfc-text-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.presenca-nota { flex: 1 1 100%; margin: 0; }
+.home-v2-actions .presenca-estado { flex: 1 1 auto; }
+/* No Início o "Ver jogo" fica ao lado do estado, e o link desce para a linha de baixo. */
+.home-v2-actions .presenca-sair,
+.home-v2-actions .presenca-nota { order: 1; flex-basis: 100%; }
+.weekly-presence-action {
+  display: grid;
+  gap: 8px;
+  margin-top: 16px;
+}
+.weekly-presence-action .btn { width: 100%; min-height: 48px; }
 
 /* ---------- JOGO DA SEMANA (Stadium Glass) ---------- */
 .content--weekly_game {

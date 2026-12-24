@@ -249,6 +249,7 @@ export function validateState(state) {
 
   for (const player of players) {
     const phone = normalizePhone(player?.phone);
+    if (player?.contato_oculto === true) continue; // cortado de propósito, não é defeito
     if (!phone) {
       issues.push({ type: 'player_missing_phone', playerId: player?.id || null });
       continue;

@@ -1,6 +1,7 @@
 import { SUPABASE_CONFIG } from '../config/supabase.config.js';
 import { assertCriticalOperationAllowed } from './environment.guard.js';
 import { validateAndRepairState } from '../domain/state.guard.js';
+import { ocultarContatos, temContatoOculto } from '../domain/contato-privado.js';
 
 let lastRemoteUpdatedAt = null;
 // Baseline SEPARADO dos objetos compartilhados (game_state + app_meta).
@@ -659,13 +660,24 @@ async function requestNoContent(config, url, options = {}) {
   };
 }
 
+// Leitura do clube inteiro: sai da view, que só entrega telefone ao admin. A
+// tabela, para jogador comum, responde apenas a própria linha. Enquanto a
+// migration 20261224120000 não estiver no banco a view dá 404 e a leitura volta
+// para a tabela. NÃO guardar esse 404: com o app aberto na hora em que a
+// migration entra, a lista encolheria para uma pessoa só.
+async function requestPlayersDoClube(config, query) {
+  const daView = await requestJson(config, tableUrl(config, 'players_visiveis', query), { method: 'GET' });
+  if (daView.ok || daView.status !== 404) return daView;
+  return requestJson(config, tableUrl(config, SPLIT_TABLES.players, query), { method: 'GET' });
+}
+
 async function loadSplitState(config) {
   const clubKey = await resolveClubKey(config);
   // Info do clube (código de convite p/ a área admin) — fire-and-forget, não
   // atrasa a carga do estado; o cache fica quente antes do admin abrir o Config.
   loadClubInfo(config, clubKey);
   const [playersResult, gameResult, metaResult] = await Promise.all([
-    requestJson(config, tableUrl(config, SPLIT_TABLES.players, 'select=id,auth_user_id,is_admin,data,updated_at&order=data->>name.asc'), { method: 'GET' }),
+    requestPlayersDoClube(config, 'select=id,auth_user_id,is_admin,data,updated_at&order=data->>name.asc'),
     requestJson(config, tableUrl(config, SPLIT_TABLES.game, `key=eq.${encodeURIComponent(clubKey)}&select=key,data,updated_at&limit=1`), { method: 'GET' }),
     requestJson(config, tableUrl(config, SPLIT_TABLES.meta, `key=eq.${encodeURIComponent(clubKey)}&select=key,data,updated_at&limit=1`), { method: 'GET' }),
   ]);
@@ -681,7 +693,7 @@ async function loadSplitState(config) {
     };
   }
 
-  const players = Array.isArray(playersResult.data)
+  const players = ocultarContatos(Array.isArray(playersResult.data)
     ? playersResult.data
         .map((row) => ({
           ...(row.data || {}),
@@ -690,7 +702,7 @@ async function loadSplitState(config) {
           is_admin: row.is_admin === true,
         }))
         .filter((player) => player.id)
-    : [];
+    : [], getCurrentAuthUserId());
 
   const gameRow = Array.isArray(gameResult.data) ? gameResult.data[0] : null;
   const rawGameData = gameRow?.data || null;
@@ -901,6 +913,12 @@ function buildGranularOperations(config, previousParts, nextParts, now) {
     if (stableStringify(previousPlayers.get(id)) !== stableStringify(player)) {
       if (scope.restricted && String(id) !== scope.playerId) {
         skipped.push(`player:${id}`);
+        continue;
+      }
+      // Linha que chegou sem telefone nunca volta ao servidor: gravá-la
+      // apagaria o contato (e o login) da pessoa.
+      if (temContatoOculto(player)) {
+        skipped.push(`player_contato_oculto:${id}`);
         continue;
       }
       const authUserId = player.auth_user_id || null;
@@ -1380,7 +1398,7 @@ export async function fetchRemoteHeartbeat(activeGameKey = null) {
   if (!isSupabaseConfigured()) return { ok: false, status: null, updatedAt: null };
   const clubKey = await resolveClubKey(config);
   const requests = [
-    requestJson(config, tableUrl(config, SPLIT_TABLES.players, 'select=updated_at&order=updated_at.desc&limit=1'), { method: 'GET' }),
+    requestPlayersDoClube(config, 'select=updated_at&order=updated_at.desc&limit=1'),
     requestJson(config, tableUrl(config, SPLIT_TABLES.game, `key=eq.${encodeURIComponent(clubKey)}&select=updated_at&limit=1`), { method: 'GET' }),
     requestJson(config, tableUrl(config, SPLIT_TABLES.meta, `key=eq.${encodeURIComponent(clubKey)}&select=updated_at&limit=1`), { method: 'GET' }),
   ];

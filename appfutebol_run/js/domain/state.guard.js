@@ -1,5 +1,6 @@
 import { getMensalidadeMode, MENSALIDADE_MODES } from './rules.engine.js';
 import { isCarneGroupId } from './carne.js';
+import { temContatoOculto } from './contato-privado.js';
 
 function normalizePhone(value) {
   return String(value || '').replace(/\D/g, '');
@@ -50,12 +51,15 @@ export function dedupePlayers(players, seedPlayers = [], tombstones = { ids: [],
       warnings.push(`Player removido explicitamente ignorado (${player.id || phone}).`);
       continue;
     }
-    if (!phone) {
+    // Telefone cortado de propósito (só o admin recebe): não é cadastro
+    // quebrado. Agrupa pelo id, já que não há telefone para comparar.
+    const oculto = temContatoOculto(player);
+    if (!phone && !oculto) {
       warnings.push(`Player descartado sem telefone válido (${player.id || 'sem-id'}).`);
       continue;
     }
 
-    const normalized = { ...clone(player), phone };
+    const normalized = oculto ? clone(player) : { ...clone(player), phone };
     // Segurança: credenciais NUNCA ficam no estado. Login real é via Supabase
     // Auth (bcrypt); password/password_hash são resíduos do modelo antigo e são
     // removidos do objeto do jogador (não persistem, não trafegam ao cliente).
@@ -68,7 +72,7 @@ export function dedupePlayers(players, seedPlayers = [], tombstones = { ids: [],
     // migravam para o outro — perda silenciosa de jogador. Agora só funde quem
     // tem o MESMO telefone e o MESMO nome (duplicata real).
     const nameKey = String(player.name || '').trim().toLowerCase();
-    const groupKey = `${phone}|${nameKey}`;
+    const groupKey = oculto ? `|oculto:${player.id}` : `${phone}|${nameKey}`;
     const list = groups.get(groupKey) || [];
     list.push(normalized);
     groups.set(groupKey, list);
@@ -84,7 +88,7 @@ export function dedupePlayers(players, seedPlayers = [], tombstones = { ids: [],
     namesByPhone.set(phone, set);
   }
   for (const [phone, names] of namesByPhone.entries()) {
-    if (names.size > 1) {
+    if (phone && names.size > 1) {
       warnings.push(`Telefone ${phone} compartilhado por ${names.size} nomes distintos — mantidos separados.`);
     }
   }
