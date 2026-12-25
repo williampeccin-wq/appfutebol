@@ -23,9 +23,28 @@ Cada bloco abaixo traz, nesta ordem:
 5. **textura** — grão, estouro de luz, foco raso
 6. **duração** — plano curto, sem corte interno
 
-E todos terminam com a mesma trava: **sem escudo, sem marca, camisa lisa**. Sem isso
-o Veo inventa brasão de clube de verdade — já aconteceu com `c2_bloqueio.mp4`, que
-saiu com escudo da CBF no peito e ficou inutilizável.
+E todos terminam com as duas travas:
+
+- **vertical 9:16, enquadramento de celular** — o Flow do William já está nessa
+  configuração (todo clipe de `public/` é `720x1280`), mas escrever no prompt é de
+  graça e protege contra o dia em que a configuração voltar ao padrão
+- **sem escudo, sem marca, camisa lisa** — sem isso o Veo inventa brasão de clube de
+  verdade; já aconteceu com `c2_bloqueio.mp4`, que saiu com escudo da CBF no peito e
+  ficou inutilizável
+
+## A armadilha do 9:16, que é maior que o formato do arquivo
+
+Pedir vertical não basta: **o enquadramento também tem de ser vertical**. A primeira
+versão destes prompts pedia "plano aberto que cabe a fila inteira" e "plano muito
+aberto que mostra a quadra inteira em volta" — descrições de quadro **deitado**. Em
+9:16 uma fila de dez jogadores lado a lado não cabe: ou eles ficam do tamanho de
+formiga, ou as pontas somem.
+
+A regra, que vale para toda peça daqui em diante: **em vertical, profundidade no
+lugar de largura.** O que estaria lado a lado passa a estar um atrás do outro, a
+câmera olha *para dentro* da cena, e o assunto empilha de cima para baixo. É o mesmo
+aprendizado que a R13 já tinha registrado para tela de computador em 9:16 — lá a
+saída foram três tomadas em vez de um pan.
 
 > Se um clipe sair errado duas vezes, tente o mesmo prompt em inglês: o Veo foi
 > treinado com muito mais descrição de câmera em inglês do que em português.
@@ -35,7 +54,8 @@ saiu com escudo da CBF no peito e ficou inutilizável.
 ## 1. `d5_joelho.mp4` — "tô com dor no joelho"
 
 ```
-Homem de uns 35 anos sentado na beira da quadra de society, massageando o joelho
+Vídeo vertical 9:16, enquadramento de celular. Homem de uns 35 anos sentado na
+beira da quadra de society, massageando o joelho
 com as duas mãos e fazendo careta de dor. Câmera na altura do joelho dele, parada,
 plano médio fechado. Teleobjetiva, fundo completamente desfocado com os refletores
 virando círculos de luz. Noite, luz de refletor de quadra vindo de cima e de trás,
@@ -46,7 +66,8 @@ segundos, sem corte. Camisa de time lisa, sem escudo, sem marca, sem texto.
 ## 2. `d4_compromisso.mp4` — "surgiu um compromisso"
 
 ```
-Homem sentado à mesa de um almoço de família, prato servido na frente, olhando de
+Vídeo vertical 9:16, enquadramento de celular. Homem sentado à mesa de um almoço
+de família, prato servido na frente, olhando de
 lado para o celular na mão embaixo da mesa com cara de culpa. Câmera do outro lado
 da mesa, altura dos olhos, levíssimo movimento de aproximação. Lente normal, foco
 raso no rosto dele, família conversando desfocada ao fundo. Luz de fim de tarde
@@ -57,23 +78,26 @@ corte. Roupa lisa, sem estampa, sem marca, sem texto.
 ## 3. `d3_carro.mp4` — "tô sem carro"
 
 ```
-Carro velho parado numa rua residencial à noite, capô aberto, um homem de pé ao
-lado olhando para o motor sem fazer nada, mãos na cintura. Câmera baixa, atrás do
-carro, parada, plano aberto. Grande-angular, o carro grande no quadro e o homem
-pequeno ao lado. Luz de poste alaranjada vindo de cima, sombra dura no chão
-molhado. Grão visível, um pouco de névoa no ar. Plano único de 4 segundos, sem
-corte. Carro genérico, sem logo de montadora, sem placa legível, sem texto.
+Vídeo vertical 9:16, enquadramento de celular. Carro velho de frente para a
+câmera numa rua residencial à noite, capô aberto levantado, e atrás do capô um
+homem de pé olhando para o motor sem fazer nada, mãos na cintura. Câmera baixa e
+bem de frente, parada, o capô aberto ocupando a parte de baixo do quadro e o homem
+em pé acima dele. Lente normal. Luz de poste alaranjada vindo de cima, sombra dura
+no chão molhado. Grão visível, um pouco de névoa no ar. Plano único de 4 segundos,
+sem corte. Carro genérico, sem logo de montadora, sem placa legível, sem texto.
 ```
 
 ## 4. `d2_numero.mp4` — "achei que não ia dar número"
 
 ```
-Três homens de chuteira parados no meio de uma quadra de society vazia, de braços
-cruzados, olhando para os lados esperando mais gente chegar. Câmera alta e distante,
-parada, plano muito aberto que mostra a quadra inteira vazia em volta deles. Lente
-grande-angular, os três pequenos no centro do quadro. Noite, refletores acesos, a
-quadra brilhando e as arquibancadas no escuro. Grão fino. Plano único de 4 segundos,
-sem corte. Camisas lisas de cores diferentes, sem escudo, sem marca, sem texto.
+Vídeo vertical 9:16, enquadramento de celular. Três homens de chuteira parados no
+meio de uma quadra de society vazia, de braços cruzados, olhando para os lados
+esperando mais gente chegar. Câmera atrás de um dos gols, na altura do peito,
+parada, olhando ao longo do comprimento da quadra: a quadra vazia se estende para
+o fundo do quadro, os três homens pequenos lá no meio dela, e o gol vazio em
+primeiro plano embaixo. Lente normal. Noite, refletores acesos, a quadra brilhando
+e as arquibancadas no escuro. Grão fino. Plano único de 4 segundos, sem corte.
+Camisas lisas de cores diferentes, sem escudo, sem marca, sem texto.
 ```
 
 ## 5. `d1_nove.mp4` — "confirmou, não foi, e não avisou ninguém"
@@ -82,13 +106,14 @@ sem corte. Camisas lisas de cores diferentes, sem escudo, sem marca, sem texto.
 > a imagem precisa doer.
 
 ```
-Time de futebol society perfilado para a foto antes do jogo, mas com um buraco
-visível na fila: um espaço vazio no meio da linha, do tamanho de uma pessoa. Os
-jogadores olham para o lado do espaço vazio. Câmera de frente, altura do peito,
-parada, plano aberto que cabe a fila inteira. Lente normal. Noite, refletor de
-quadra de frente, sombras compridas no gramado sintético. Grão de filme. Plano
-único de 4 segundos, sem corte. Camisas lisas iguais, sem escudo, sem número, sem
-marca, sem texto.
+Vídeo vertical 9:16, enquadramento de celular. Jogadores de futebol society
+perfilados de braços dados para a foto antes do jogo, filmados **de uma ponta da
+fila**, em diagonal, de modo que a fila se afasta para o fundo do quadro. No meio
+dela há um buraco: um espaço vazio do tamanho de uma pessoa, e os jogadores ao
+lado olham para esse espaço. Câmera na altura do peito, parada, bem na ponta da
+fila. Lente normal, foco no espaço vazio. Noite, refletor de quadra, sombras
+compridas no gramado sintético. Grão de filme. Plano único de 4 segundos, sem
+corte. Camisas lisas iguais, sem escudo, sem número, sem marca, sem texto.
 ```
 
 ---
