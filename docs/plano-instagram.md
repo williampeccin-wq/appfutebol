@@ -921,7 +921,7 @@ rabiscadas. Voz: *"Quanto tem no caixa da sua pelada agora?"*
 | 4 (17–23s) | Novo lançamento: despesa — aluguel da quadra | *"Aluguel da quadra, bola nova, água: você lança e sai do saldo."* |
 | 5 (23–33s) | **Sem corte.** Comprovante compartilhado do app do banco direto para o Convocados; o status vira Pago | *"E a entrada se lança sozinha. O jogador compartilha o comprovante do banco aqui dentro, e o app lê: valor, quem recebeu, data."* `BAIXA AUTOMÁTICA` |
 | 6 (33–39s) | Zoom no identificador da transação no comprovante | *"E confere o identificador do PIX. O mesmo comprovante não passa duas vezes."* `MESMO PRINT, 2× = NÃO` |
-| 7 (39–45s) | Rosto | *"Isso é do Pro — e hoje tá liberado pra quem está começando com a gente. Manda pro tesoureiro do seu grupo."* |
+| 7 (39–45s) | Rosto | *"Manda pro tesoureiro do seu grupo."* · rodapé `Alguns recursos fazem parte do plano Pro.` |
 
 **Áudio:** **só voz**, sem música. É a peça de credibilidade, igual à R2.
 > **A cena 4 mudou na gravação, e para melhor.** A fala dizia "marca pago e já
@@ -954,7 +954,7 @@ Controle financeiro de pelada: saldo em caixa, o que entrou, o que saiu e quem t
 
 O app confere valor, beneficiário, data e o identificador da transação — o mesmo comprovante não passa duas vezes.
 
-O financeiro completo faz parte do Pro, R$39,90/mês pelo clube todo, e hoje tá liberado pra quem está começando com a gente.
+Convocar, sortear e a fila de espera são de graça, e sempre vão ser. Alguns recursos fazem parte do plano Pro.
 
 👉 Link na bio.
 📲 Manda pro tesoureiro do seu grupo. Ele soma isso na mão hoje.
@@ -1026,11 +1026,11 @@ soltos. Voz: *"Você cuida do dinheiro da pelada. E se alguém pedir a conta?"*
 | 3 (10,0–16,4s) | `comemoracao.mp4` atrás; o caixa do jogador em moldura de celular | *"No Convocados, o clube inteiro vê o caixa pelo celular. Ninguém te pede print."* `O CLUBE INTEIRO VÊ O CAIXA` · selo `NINGUÉM TE PEDE PRINT` |
 | 4 (16,4–24,4s) | A tabela do ano no computador, em três tomadas | *"E você, que administra, abre no computador e vê o ano inteiro numa tela só: quem pagou e quem não pagou, mês a mês."* `E QUEM ADMINISTRA VÊ O ANO INTEIRO` |
 | 5 (24,4–33,1s) | Recorte do extrato do jogador com as linhas `PIX-IA` ao lado das `manual` | *"Quem paga por PIX nem te dá trabalho: manda o comprovante no aplicativo, a inteligência artificial lê, e a entrada cai no caixa sozinha."* `A ENTRADA CAI SOZINHA` · selo `SEM VOCÊ CONFERIR NADA` |
-| 6 (33,1–39,4s) | O mês em aberto, depois o aviso de "pago fora do caixa" | *"Quem pagou na mão, você marca e lança. São dois toques, de propósito."* `VOCÊ MARCA E LANÇA` · selo `DOIS TOQUES, DE PROPÓSITO` |
+| 6 (33,1–39,8s) | O mês em aberto; depois o carimbo `Pago fora do caixa` e o botão de ouro `Lançar no caixa` | *"Quem pagou na mão você marca ali mesmo. E o saldo só muda quando você lança no caixa."* `VOCÊ MARCA ALI MESMO` · selo `O SALDO SÓ MUDA QUANDO VOCÊ LANÇA` |
 | 7 (39,4–48,8s) | O campo do extrato do banco, depois o aviso da diferença | *"No fim do mês você digita o saldo do banco. E se não bater, ele não fica calado: é o mesmo valor dos pagos que você ainda não lançou."* `E QUANDO NÃO BATE?` · selo `ELE DIZ O PORQUÊ` |
 | 8 (48,8–53,7s) | `churras3_brinde.mp4` | *"Convocados. Convoca, joga, resenha."* `CONVOCA. JOGA. RESENHA.` |
 | 9 (53,7–61,2s) | Dois cartões: Google Play e, embaixo, o caminho do iPhone | *"No Android, está no Google Play. E no iPhone, é só abrir no navegador e adicionar à tela de início."* `NOS DOIS, SEM MISTÉRIO` |
-| 10 (61,2–69,9s) | Escudo, assinatura, preço e CTA | *"O financeiro faz parte do Pró: trinta e nove e noventa por mês, pelo clube todo. Manda pro tesoureiro do seu grupo."* `R$ 39,90/mês pelo clube todo` |
+| 10 (61,6–71,7s) | Escudo, a régua do que é grátis, CTA e a nota de rodapé | *"O que faz o jogo acontecer — convocar, sortear, fila de espera — é de graça, e sempre vai ser. Manda pro tesoureiro do seu grupo."* `de graça, e sempre vai ser` · rodapé miúdo `Alguns recursos fazem parte do plano Pro.` |
 
 **Áudio:** **só voz**, sem música. É a peça de credibilidade — música a enfraquece.
 **Atenção de gravação:** cobrir valor e nome de terceiro. Use um comprovante de teste.
@@ -1492,7 +1492,7 @@ rabiscadas. Voz: *"Quanto tem no caixa da sua pelada agora?"*
 | 4 (17–23s) | Novo lançamento: despesa — aluguel da quadra | *"Aluguel da quadra, bola nova, água: você lança e sai do saldo."* |
 | 5 (23–33s) | **Sem corte.** Comprovante compartilhado do app do banco direto para o Convocados; o status vira Pago | *"E a entrada se lança sozinha. O jogador compartilha o comprovante do banco aqui dentro, e o app lê: valor, quem recebeu, data."* `BAIXA AUTOMÁTICA` |
 | 6 (33–39s) | Zoom no identificador da transação no comprovante | *"E confere o identificador do PIX. O mesmo comprovante não passa duas vezes."* `MESMO PRINT, 2× = NÃO` |
-| 7 (39–45s) | Rosto | *"Isso é do Pro — e hoje tá liberado pra quem está começando com a gente. Manda pro tesoureiro do seu grupo."* |
+| 7 (39–45s) | Rosto | *"Manda pro tesoureiro do seu grupo."* · rodapé `Alguns recursos fazem parte do plano Pro.` |
 
 **Áudio:** **só voz**, sem música. É a peça de credibilidade, igual à R2.
 > **A cena 4 mudou na gravação, e para melhor.** A fala dizia "marca pago e já
@@ -1525,7 +1525,7 @@ Controle financeiro de pelada: saldo em caixa, o que entrou, o que saiu e quem t
 
 O app confere valor, beneficiário, data e o identificador da transação — o mesmo comprovante não passa duas vezes.
 
-O financeiro completo faz parte do Pro, R$39,90/mês pelo clube todo, e hoje tá liberado pra quem está começando com a gente.
+Convocar, sortear e a fila de espera são de graça, e sempre vão ser. Alguns recursos fazem parte do plano Pro.
 
 👉 Link na bio.
 📲 Manda pro tesoureiro do seu grupo. Ele soma isso na mão hoje.
@@ -1598,7 +1598,7 @@ soltos. Voz: *"Você cuida do dinheiro da pelada. E se alguém pedir a conta?"*
 | 4 (16,2–24,2s) | O painel do mês em aberto; depois, o aviso de "pago fora do caixa" | *"Clica no mês em aberto e marca como pago. O caixa só muda quando você lança: são dois toques, de propósito."* `FALTA PAGAR` → `SÃO DOIS TOQUES, DE PROPÓSITO` |
 | 5 (24,2–30,2s) | Saldo em caixa e, embaixo, a conferência: `Bate com o caixa` | *"Você digita o saldo do banco e o app diz se bate com o caixa."* `BATE COM O CAIXA` |
 | 6 (30,2–36,7s) | O caso em que **não** bate, com o aviso explicando a diferença | *"E quando não bate, ele diz o porquê: é o mesmo valor dos pagos que ainda não foram lançados."* `ELE DIZ O PORQUÊ` |
-| 7 (36,7–46,7s) | A despesa entrando no extrato; os dois celulares do jogador, antes e depois; o cartão de marca | *"Você lança aqui, e o caixa de todo mundo já está atualizado. Isso é do Pro, e hoje tá liberado pra quem está começando com a gente."* `BOLA NOVA · −R$ 180,00` |
+| 7 (36,7–46,7s) | A despesa entrando no extrato; os dois celulares do jogador, antes e depois; o cartão de marca | *"Você lança aqui, e o caixa de todo mundo já está atualizado."* `BOLA NOVA · −R$ 180,00` |
 
 **Áudio:** voz **e** música, como todo reel produzido aqui — `musica.mp3` a 0,14 por
 baixo da locução. A primeira montagem saiu sem música e foi metade do motivo de soar
@@ -1674,11 +1674,38 @@ foi ela que tirou a peça do tom de slide de software.
 >    dizer isso não é prometer prazo de loja, que a seção 10 proíbe.
 > 5. **"Pro" a voz lia "prô",** que em português é a preposição. Na locução vai
 >    escrito **"Pró"**; na tela continua "Pro".
-> 6. **A frase do "hoje tá liberado" saiu.** Ela está na seção 10 deste plano
->    como substituto de "grátis", mas é um **compromisso sobre o gating**, e o
->    próprio plano manda decidir antes de prometer isso em público. No lugar
->    dela ficou o que a seção 10 libera sem ressalva: **R$39,90/mês pelo clube
->    todo**, que é o preço publicado e o wedge.
+> 6. **A frase do "hoje tá liberado" saiu, e o preço também.** Ela está na
+>    seção 10 deste plano como substituto de "grátis", mas é um **compromisso
+>    sobre o gating** — e o William cortou a conversa inteira em 25/12: *"não
+>    tem nada de não paga hoje que está começando"*.
+
+> **Como esta peça trata preço (decidido em 25/12/2026).** A régua do produto é
+> `o que é jogo é grátis; o que é dinheiro é do plano pago` — mas a peça só diz
+> **metade em voz alta**, e é a metade generosa:
+>
+> - **Vai grande, falado e escrito, no fechamento:** *"o que faz o jogo
+>   acontecer — convocar, sortear, fila de espera — é de graça, e sempre vai
+>   ser."* Tudo o que essa frase promete está na lista verde da seção 10.
+> - **Não vai em lugar nenhum:** que o Financeiro é do Pro, e quanto custa. Nem
+>   na voz, nem na tela, nem na legenda.
+> - **Vai como nota de rodapé,** miúda, no último quadro:
+>   *"Alguns recursos fazem parte do plano Pro."* Sem dizer qual nem quanto —
+>   mas presente, para a peça **nunca** dar a entender que o financeiro é de
+>   graça. É o que separa esta régua de simplesmente esconder o preço.
+>
+> **A tensão disso está registrada, não resolvida:** "cristalino que financeiro
+> é pago" e "nota de rodapé" puxam para lados opostos, e quem assistir sem ler
+> o rodapé sai achando que viu um recurso grátis. A aposta é que a decepção na
+> aba Financeiro é mais barata que o preço espantando o download. Se vier
+> reclamação de "achei que era tudo de graça", **é este parágrafo que estava
+> errado** — e aí o caminho é o preço publicado, que a seção 10 libera.
+
+> **"São dois toques, de propósito" saiu da cena 6.** Era mecânica de software
+> dita em voz alta: sem a tela na frente ninguém decifra que toques são esses.
+> O recado agora é o efeito — *"o saldo só muda quando você lança no caixa"* —
+> e a prova na tela são duas peças curtas em vez do painel inteiro, que em 9:16
+> saía com a frase do app cortada no meio: o carimbo `Pago fora do caixa` e o
+> botão de ouro `Lançar no caixa`.
 
 > **Toda peça precisa de capa.** Na grade do perfil o reel aparece parado e
 > cortado: quem passa o olho tem de saber do que é sem apertar play. A
@@ -1688,9 +1715,9 @@ foi ela que tirou a peça do tom de slide de software.
 > o alto e o pé. Vale o mesmo para os próximos reels.
 
 > **O reel está montado e renderizado** (25/12): composição `R13Financeiro` em
-> `~/Downloads/convocados-video/src/R13Financeiro.tsx`, **69,87s**, 1080×1920,
+> `~/Downloads/convocados-video/src/R13Financeiro.tsx`, **71,67s**, 1080×1920,
 > em `out/R13Financeiro.mp4`, com a capa em `out/r13-capa.png`. São dez cenas
-> (140/160/192/240/262/190/282/148/224/258 frames a 30 fps), e as durações saem
+> (140/160/192/240/262/202/282/148/224/300 frames a 30 fps), e as durações saem
 > de `CENAS` no topo do arquivo — cada uma tem de ser mais longa que a sua
 > locução.
 >
@@ -1743,8 +1770,11 @@ node .claude/demo-server.mjs
 - **Reiniciar o servidor volta tudo ao começo**, o que torna barato repetir uma tomada.
 
 **O que não dizer, em nenhuma hipótese:**
-- ❌ Que o Financeiro é grátis. É Pro. A frase é a da seção 10, literal:
-  *"hoje tá liberado pra quem está começando com a gente"*.
+- ❌ Que o Financeiro é grátis. É Pro. **E não use mais "hoje tá liberado pra quem
+  está começando com a gente"** — a frase saiu de circulação em 25/12/2026 (seção 10).
+  O que a peça diz é a régua pela ponta generosa (*"convocar, sortear, fila de espera é
+  de graça, e sempre vai ser"*) mais a nota de rodapé miúda (*"alguns recursos fazem
+  parte do plano Pro"*). Nem o nome do recurso pago, nem o valor.
 - ❌ Que **sincroniza** com planilha ou com o banco. Não sincroniza com nenhum dos dois:
   exporta CSV, e o saldo do banco é **digitado à mão** por quem confere. A cena 5 mostra
   justamente a digitação — filme o dedo digitando, não deixe parecer importação.
@@ -1760,11 +1790,15 @@ node .claude/demo-server.mjs
 ```
 Você cuida do dinheiro da pelada. Se alguém pedir a conta hoje, você tem resposta?
 
-No computador, o Convocados abre o ano inteiro numa tela: quem pagou e quem não pagou, mês a mês. Clica no mês em aberto e ele marca pago e lança no caixa.
+O clube inteiro vê o caixa pelo celular — ninguém precisa te pedir print. E quem administra abre no computador e vê o ano inteiro numa tela: quem pagou e quem não pagou, mês a mês.
 
-Digita o saldo que está no banco e o app diz se bate. Quando não bate, diz o porquê. Dá pra exportar tudo pro Excel — e o grupo vê o caixa no celular, sempre atualizado, sem você mandar nada.
+Quem paga por PIX manda o comprovante no app, a inteligência artificial lê e a entrada cai no caixa sozinha. Quem pagou na mão você marca ali mesmo — e o saldo só muda quando você lança.
 
-O financeiro faz parte do Pro, R$39,90/mês pelo clube todo, e hoje tá liberado pra quem está começando com a gente.
+Digita o saldo que está no banco e o app diz se bate. Quando não bate, diz o porquê. E dá pra exportar tudo pro Excel.
+
+No Android está no Google Play. No iPhone, abre convocados.app.br no navegador e toca em "Adicionar à Tela de Início".
+
+Convocar, sortear e a fila de espera são de graça, e sempre vão ser. Alguns recursos fazem parte do plano Pro.
 
 👉 Link na bio.
 📲 Manda pro tesoureiro do seu grupo. É ele que soma isso na mão hoje.
@@ -1849,7 +1883,7 @@ mudar uma palavra.
 É de graça pra organizar o jogo: confirmar presença, fila de espera, sortear os times e
 aprovar quem entra no clube. Isso não vira pago.
 O Pro, pra gestão do clube, é R$39,90/mês pelo clube todo — dá menos de uma água por
-jogador. E hoje, no lançamento, tá liberado pra quem está começando com a gente.
+jogador.
 Qualquer dúvida tô aqui 👊
 ```
 
@@ -2025,13 +2059,20 @@ produto usa como bandeira contra o líder do nicho.
 **Nunca escrever, em nenhum formato:**
 
 - ❌ **"O PIX com IA é grátis"** / "grátis pra sempre" / "tudo de graça". É o gancho do
-  Pro. Hoje está liberado; "liberado hoje" e "grátis pra sempre" são frases diferentes.
-  Diga sempre: *"hoje tá liberado pra quem está começando com a gente."*
-  **Mas essa frase é um compromisso, não um curinga.** Ela promete que quem entrar
-  agora não perde o que está usando quando o gating chegar — e isso ainda não foi
-  decidido (veja o aviso no fim desta seção). Enquanto não for, peça que vende recurso
-  do Pro usa o **preço publicado**, `R$39,90/mês pelo clube todo`, que é o que esta
-  mesma lista libera sem ressalva. Foi o que a R13 passou a fazer em 25/12/2026.
+  Pro.
+- ❌ **"Hoje tá liberado pra quem está começando com a gente."** Esta frase era, até
+  25/12/2026, o substituto que este plano mandava usar no lugar de "grátis".
+  **Aposentada.** Ela promete grandfathering quando o gating chegar, e ninguém decidiu
+  isso. No lugar dela, duas frases e só:
+  - **a régua, dita em voz alta e escrita grande:** *"o que faz o jogo acontecer —
+    convocar, sortear, fila de espera — é de graça, e sempre vai ser"*;
+  - **a nota de rodapé, miúda:** *"alguns recursos fazem parte do plano Pro."* Sem
+    dizer qual recurso nem quanto custa.
+
+  Dizer o preço continua liberado (está na lista verde acima), mas virou **decisão de
+  peça, não padrão**: na R13 ele ficou de fora de propósito. A régua do produto é
+  `o que é jogo é grátis; o que é dinheiro é do plano pago` — a peça diz a metade
+  generosa em voz alta e deixa a outra no rodapé.
 - ❌ **"Grátis pra sempre"** sobre qualquer coisa que não esteja na lista verde acima.
 - ❌ **"Sem limite"** / "jogadores ilimitados". O Free tem teto previsto (~25 membros,
   1 admin, histórico de 3 jogos) e multi-admin já é barrado por trigger no banco.

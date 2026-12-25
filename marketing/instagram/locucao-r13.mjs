@@ -19,11 +19,11 @@
 // "Pró" vai com acento DE PROPÓSITO: sem ele a voz lê "prô", que em português
 // é a preposição, não o nome do plano. Na tela continua escrito "Pro".
 //
-// Preço: a seção 10 do plano manda não prometer gratuidade. A frase "hoje tá
-// liberado pra quem está começando com a gente" é o substituto que o plano
-// oferece para "grátis" — mas ela é um compromisso sobre o gating, e o próprio
-// plano diz para decidir antes de prometer isso em público. Aqui ficou o que o
-// plano libera sem ressalva: o preço publicado, R$39,90/mês pelo clube todo.
+// Preço (decidido em 25/12/2026): a peça NÃO diz "hoje tá liberado", NÃO diz
+// que o financeiro é do Pro e NÃO diz o valor. A régua que a fala 10 enuncia é
+// a outra ponta: o que faz o JOGO acontecer é de graça, e sempre vai ser. Que
+// há recurso pago fica como nota de rodapé na tela da última cena — sem dizer
+// qual nem quanto.
 export const NOME = 'r13';
 export const VOZ = 'pt-BR-AntonioNeural';
 export const TOM_PADRAO = 25;
@@ -35,9 +35,15 @@ export const FALAS = [
   { cena: 3, nome: 'celular', teto: 6.2, texto: 'No Convocados, o clube inteiro vê o caixa pelo celular. Ninguém te pede print.' },
   { cena: 4, nome: 'computador', teto: 8.6, texto: 'E você, que administra, abre no computador e vê o ano inteiro numa tela só: quem pagou e quem não pagou, mês a mês.' },
   { cena: 5, nome: 'pix', teto: 9.0, texto: 'Quem paga por PIX nem te dá trabalho: manda o comprovante no aplicativo, a inteligência artificial lê, e a entrada cai no caixa sozinha.' },
-  { cena: 6, nome: 'toques', teto: 6.6, texto: 'Quem pagou na mão, você marca e lança. São dois toques, de propósito.' },
+  // "São dois toques, de propósito" era mecânica de software dita em voz alta:
+  // ninguém entende do que se trata sem ter a tela na frente. O recado é o
+  // EFEITO — marcar não move o saldo, lançar move.
+  { cena: 6, nome: 'toques', teto: 7.6, texto: 'Quem pagou na mão você marca ali mesmo. E o saldo só muda quando você lança no caixa.' },
   { cena: 7, nome: 'confere', teto: 9.4, texto: 'No fim do mês você digita o saldo do banco. E se não bater, ele não fica calado: é o mesmo valor dos pagos que você ainda não lançou.' },
   { cena: 8, nome: 'assinatura', teto: 4.9, texto: 'Convocados. Convoca, joga, resenha.' },
   { cena: 9, nome: 'lojas', teto: 7.2, texto: 'No Android, está no Google Play. E no iPhone, é só abrir no navegador e adicionar à tela de início.' },
-  { cena: 10, nome: 'fechamento', teto: 8.6, texto: 'O financeiro faz parte do Pró: trinta e nove e noventa por mês, pelo clube todo. Manda pro tesoureiro do seu grupo.' },
+  // A régua, dita em voz alta: o que faz o JOGO acontecer é de graça. Preço e
+  // nome do plano saíram da fala — ficam como nota de rodapé na tela. Tudo o
+  // que esta fala promete está na lista verde da seção 10 do plano.
+  { cena: 10, nome: 'fechamento', teto: 9.6, texto: 'O que faz o jogo acontecer — convocar, sortear, fila de espera — é de graça, e sempre vai ser. Manda pro tesoureiro do seu grupo.' },
 ];
