@@ -142,6 +142,26 @@ mais peça.
 > melhor peça, segmentado. Não para crescer — para **separar duas hipóteses que hoje se
 > confundem**: "ninguém vê" e "veem e não ligam". Enquanto o alcance for 3, as duas
 > explicam o mesmo resultado.
+>
+> **Em janeiro, não agora (decidido em 25/12/2026).** Dois motivos somados:
+>
+> 1. **A pelada para entre o Natal e o Ano Novo.** Quem organiza não está pensando em
+>    escalação nesta semana — está viajando. E volta em janeiro remontando o grupo
+>    para o ano, que é exatamente o momento de maior intenção.
+> 2. **O leilão de anúncio está caro.** O CPM de Facebook e Instagram sobe no fim de
+>    novembro e em dezembro, por competição de varejo, e cai em janeiro. A Gupta Media
+>    aponta novembro como o mês mais caro (US$ 8,80 de CPM médio) e atribui a alta
+>    sazonal a até 66% ([Gupta Media](https://guptamedia.com/social-media-ads-cost));
+>    a Bir encontra em janeiro as impressões mais baratas do ano
+>    ([Bir](https://bir.ch/blog/meta-ad-costs-analysis)); a Revealbot mede o pico de
+>    CPM em +40% no fim de novembro
+>    ([Revealbot](https://revealbot.com/blog/meta-ad-costs-analysis/amp/)). São
+>    análises de agência, não dado da Meta, e variam por nicho e região — mas as três
+>    apontam na mesma direção.
+>
+> **Ou seja: os mesmos R$ 50 compram mais gente em janeiro, e gente mais disposta.**
+> O teste espera a R13 sair (05/01) e vai na peça que tiver o melhor número orgânico
+> até lá.
 
 ### A grade, por faixa de seguidor
 
@@ -1855,6 +1875,90 @@ O financeiro faz parte do Pro: R$ 39,90/mês pelo clube todo.
 
 👉 Link na bio.
 📲 Manda pro tesoureiro do seu grupo. É ele que soma isso na mão hoje.
+```
+
+---
+
+### R14 — "O idioma do grupo de pelada" · **peça fria** · 27s
+
+### R15 — "As 5 desculpas pra furar a pelada" · **peça fria** · 29s
+
+> **O que é uma peça fria, e por que estas duas existem.** A medição de 25/12
+> (seção 9): a única peça que saiu da conta fez **124 views e 103 alcançados,
+> 119 deles de não seguidores** — e não falava do produto. Os três reels de
+> produto da mesma quinzena fizeram 23, 4 e 3. Estas duas copiam o formato que
+> funcionou, não o que a gente gostaria que funcionasse.
+>
+> **A regra que não se quebra:** peça fria **não mostra o produto**. Nem nome
+> falado, nem tela, nem preço, nem "link na bio" na voz. O que ela vende é o
+> reconhecimento — *"é exatamente o meu grupo"* — e o que ela pede é **um
+> envio**. A marca fica no carimbo de canto e na legenda, e basta. Encaixar um
+> "no Convocados..." no fim é o que faz a peça deixar de ser fria.
+>
+> Isso vale porque a Fase 0 está encerrada (seção 3): não há rede pessoal para
+> semear, então o alcance precisa vir de estranho que repassa.
+
+**R14 — a tradução.** Seis cenas. O balão branco diz o que ele escreve, o carimbo
+de ouro ou brasa diz o que quer dizer:
+
+| # | Ele escreve | Quer dizer |
+|---|---|---|
+| 1 | — | `TODO GRUPO DE PELADA TEM IDIOMA PRÓPRIO` · `DEIXA EU TRADUZIR` |
+| 2 | "Tô dentro" | `TÁ DENTRO MESMO` (o único em ouro: é o bom) |
+| 3 | "Vou tentar" | `NÃO VAI` |
+| 4 | "Me avisa se faltar alguém" | `QUER JOGAR, MAS NÃO QUER CONFIRMAR` |
+| 5 | — | `VISUALIZA E NÃO RESPONDE NADA` · `ESSE TEM EM TODO GRUPO` |
+| 6 | — | `MARCA O TRADUTOR OFICIAL DO TEU GRUPO` |
+
+**R15 — as desculpas.** Contagem regressiva, o número gigante e translúcido atrás
+da frase: 5 dor no joelho · 4 surgiu um compromisso · 3 tô sem carro · 2 achei que
+não ia dar número · **1 confirmou, não foi, e não avisou ninguém** (`ESSA NEM
+DESCULPA É`). A número 1 é de propósito a única que não é desculpa: é o que de
+fato estraga a pelada, e é o que o produto resolve — mas a peça não diz isso.
+
+> **Montadas e renderizadas** (25/12): composições `R14Traducao` e `R15Desculpas`
+> em `~/Downloads/convocados-video/src/MemesPelada.tsx`, com `R14Capa` e
+> `R15Capa` no mesmo arquivo. Locuções em `marketing/instagram/locucao-r14.mjs`
+> e `locucao-r15.mjs`. Nenhum clipe novo: tudo saiu do `public/`.
+>
+> **As duas capas não podem usar o mesmo clipe** — na grade ficam lado a lado e
+> parecem a mesma peça. A R14 usa `discussao.mp4`, a R15 `comemoracao.mp4`.
+>
+> **Título de capa cabe em pouco:** "O QUE ELE ESCREVE × O QUE QUER DIZER"
+> quebrava em quatro linhas a 124px e atropelava o subtítulo. Na capa vai o
+> título curto; a piada se explica no subtítulo.
+
+**Legenda da R14:**
+```
+Todo grupo de pelada tem idioma próprio. A tradução oficial:
+
+"Tô dentro" = tô dentro. Esse é o bom.
+"Vou tentar" = não vou.
+"Me avisa se faltar alguém" = quero jogar, mas não quero confirmar.
+"Tô na dúvida" = tô esperando ver quem mais vai.
+
+E o campeão de todos: visualiza e não responde nada.
+
+👇 Marca o tradutor oficial do teu grupo aqui nos comentários.
+
+#pelada #futebolamador #peladadesabado #futebolsociety #resenha
+```
+
+**Legenda da R15:**
+```
+As 5 desculpas pra furar a pelada. Você já usou pelo menos duas, seja honesto.
+
+5️⃣ Tô com dor no joelho (jogou dois tempos no sábado passado)
+4️⃣ Surgiu um compromisso
+3️⃣ Tô sem carro
+2️⃣ Achei que não ia dar número
+1️⃣ Confirmou, não foi, e não avisou ninguém
+
+A número 1 nem desculpa é. É a que deixa o time com 9.
+
+👇 Marca o campeão de desculpa do teu grupo aqui nos comentários.
+
+#pelada #futebolamador #peladadesabado #resenha #futebol
 ```
 
 ---
