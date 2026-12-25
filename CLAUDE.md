@@ -136,6 +136,11 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
 - **Coluna Pro do `docs/freemium-plano.md`:** revisar com a régua acima — notas,
   campeonato e churrasco/rodízio parecem diversão, não controle.
 - **Financeiro:** exportar CSV e layout de desktop para as telas de admin.
+  Protótipo do desktop (24/12/2026): https://claude.ai/artifact/TF6YfY8SZdM3skeNBibM1p.
+  A base saiu na v1.229.0: marcar "Pago" oferece o lançamento no caixa, e
+  `finance_entries.cycle_id` ("2026-12") guarda o **mês pago**, enquanto `date` é o dia
+  em que o dinheiro entrou. Para saber de que mês é uma mensalidade, use
+  `mesDaMensalidade`, nunca `date`.
 - A presença automática e o agendamento no Free **não foram portados** para a
   `production`. O Harmonia não precisa deles enquanto usar o modo de sempre;
   lá o clube único já vale como Pro.

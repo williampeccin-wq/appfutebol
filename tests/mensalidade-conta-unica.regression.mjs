@@ -49,7 +49,7 @@ assert.ok(lista.includes('Falta pagar'), 'jogador comum continua vendo quem não
 
 // Mês passado: a marca já zerou, vale o caixa, e a tela avisa.
 assert.deepEqual(pagamentosDoMes(comMensalidade, lancamentos, mesPassado).pagos.map((p) => p.id), ['3']);
-assert.match(renderFinanceScreen(comMensalidade, admin, mesPassado), /marcado como pago à mão não fica registrado/);
+assert.match(renderFinanceScreen(comMensalidade, admin, mesPassado), /marcado como pago à mão e não foi lançado não fica registrado/);
 // Antes de o admin abrir o app no mês novo, as marcas ainda são do mês velho.
 assert.equal(mesDasMarcas({ settings: { mens_last_reset_month: mesPassado } }), mesPassado);
 

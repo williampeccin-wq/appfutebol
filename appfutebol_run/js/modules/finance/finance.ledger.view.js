@@ -113,7 +113,7 @@ export function renderFinanceScreen(snapshot, _currentPlayer, refYm) {
 
   const monthRows = rows.filter((r) => String(r.date || '').slice(0, 7) === ym);
   const listHtml = monthRows.length
-    ? monthRows.slice(0, 60).map((r) => entryRow(r, nameById)).join('')
+    ? monthRows.map((r) => entryRow(r, nameById)).join('')
     : `<div class="empty-inline">Nenhum lançamento em ${esc(mesNome)}.</div>`;
 
   return `
@@ -146,12 +146,32 @@ export function renderFinanceScreen(snapshot, _currentPlayer, refYm) {
           <span class="footer-note">${mens.pagos.length} de ${total} pagos</span>
         </div>
         <progress class="mens-barra" max="100" value="${pct}" aria-label="Mensalidades pagas"></progress>
-        ${mens.peloCaixa ? '<p class="footer-note">De meses anteriores, só aparece quem tem pagamento lançado no caixa. Quem foi marcado como pago à mão não fica registrado.</p>' : ''}
+        ${mens.peloCaixa ? '<p class="footer-note">De meses anteriores, só aparece quem tem pagamento lançado no caixa. Quem foi marcado como pago à mão e não foi lançado não fica registrado.</p>' : ''}
         ${valor > 0 ? `<p class="footer-note">${brlShort(mensalidadeNoCaixa(rows, ym))} lançados no caixa · ${brlShort(total * valor)} previstos</p>` : ''}
         ${definida ? '' : `
           <p class="mens-definir">${oQueFaltaDefinir(snapshot?.settings)}</p>
           <button class="btn btn-primary" type="button" data-definir-mensalidade>Definir mensalidade</button>`}
       </section>
+
+      ${(valor > 0 && mens.semLancamento.length) ? `
+      <section class="card">
+        <div class="mens-linha">
+          <span class="card-title">Pagos fora do caixa</span>
+          <span class="footer-note">${mens.semLancamento.length} de ${mens.pagos.length}</span>
+        </div>
+        <p class="footer-note">Estão marcados como pagos, mas o dinheiro não entrou no saldo. Se você já lançou o total do mês de uma vez, não lance de novo.</p>
+        <div class="player-compact-list">
+          ${mens.semLancamento.map((p) => `
+            <div class="player-compact-row" role="row">
+              <div class="player-compact-main">
+                <span class="mens-iniciais">${esc(initials(p.name))}</span>
+                <div class="player-compact-text"><div class="row-title">${esc(p.name)}</div></div>
+              </div>
+              <button class="btn btn-secondary btn-sm mens-cobrar" type="button" data-action="finance-launch-mens" data-id="${esc(p.id)}">Lançar</button>
+            </div>`).join('')}
+        </div>
+      </section>
+      ` : ''}
 
       ${(valor > 0 && mens.faltam.length) ? `
       <section class="card">

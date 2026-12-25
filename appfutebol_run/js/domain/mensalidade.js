@@ -39,15 +39,30 @@ export function oQueFaltaDefinir(settings) {
   return semVencimento ? 'Defina o vencimento' : '';
 }
 
+// A que mês pertence uma mensalidade lançada. `cycle_id` ("2026-12") manda: quem
+// paga dezembro no dia 28 de novembro pagou dezembro, e a data continua sendo o
+// dia em que o dinheiro entrou, para bater com o extrato. O PIX lido pela IA não
+// grava o ciclo: vale o mês da data.
+export function mesDaMensalidade(lancamento) {
+  const ciclo = String(lancamento?.cycle_id || '');
+  return /^\d{4}-\d{2}$/.test(ciclo) ? ciclo : String(lancamento?.date || '').slice(0, 7);
+}
+
+export function mensalidadeLancada(lancamentos, playerId, ym) {
+  return (Array.isArray(lancamentos) ? lancamentos : []).find((r) => r.kind === 'receita' && r.category === 'mensalidade'
+    && r.player_id && String(r.player_id) === String(playerId) && mesDaMensalidade(r) === ym) || null;
+}
+
 // No mês corrente vale a marca "Pago". De mês passado ela já foi zerada, então
 // só resta o que foi lançado no caixa (`peloCaixa`): quem o admin marcou à mão
 // não aparece, e a tela precisa dizer isso.
 export function pagamentosDoMes(snapshot, lancamentos, ym, hoje = new Date()) {
   const pagantes = jogadoresPagantes(snapshot?.players);
   const peloCaixa = String(ym) < mesDasMarcas(snapshot, hoje);
-  const noCaixa = new Set((Array.isArray(lancamentos) ? lancamentos : [])
-    .filter((r) => r.kind === 'receita' && r.category === 'mensalidade' && r.player_id && String(r.date || '').slice(0, 7) === ym)
-    .map((r) => String(r.player_id)));
-  const pagou = (p) => (peloCaixa ? noCaixa.has(String(p.id)) : isMensOkEffective(p));
-  return { peloCaixa, pagantes, pagos: pagantes.filter(pagou), faltam: pagantes.filter((p) => !pagou(p)) };
+  const noCaixa = (p) => !!mensalidadeLancada(lancamentos, p.id, ym);
+  const pagou = (p) => (peloCaixa ? noCaixa(p) : isMensOkEffective(p));
+  const pagos = pagantes.filter(pagou);
+  // Marcado como pago, mas o dinheiro não está no saldo.
+  const semLancamento = pagos.filter((p) => !noCaixa(p));
+  return { peloCaixa, pagantes, pagos, faltam: pagantes.filter((p) => !pagou(p)), semLancamento };
 }

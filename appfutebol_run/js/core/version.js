@@ -1,1 +1,1 @@
-export const APP_VERSION = 'v1.228.0-config';
+export const APP_VERSION = 'v1.229.0-pago-no-caixa';

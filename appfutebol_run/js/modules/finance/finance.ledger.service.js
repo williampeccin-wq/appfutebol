@@ -4,6 +4,7 @@
 // UI lê o cache síncrono (mesmo padrão de ratings.service). Ver docs/finance-design.md.
 
 import { comClube, filtroDoClube } from '../../services/clube-ativo.js';
+import { mesDaMensalidade } from '../../domain/mensalidade.js';
 
 function getSupabase() {
   const cfg = window.HARMONIA_SUPABASE || {};
@@ -47,7 +48,7 @@ export async function loadLedgerCache(force = false) {
     return { ok: true, rows: _cache.rows };
   }
   try {
-    const sel = 'select=id,kind,category,amount,date,description,player_id,source,created_at';
+    const sel = 'select=id,kind,category,amount,date,description,player_id,cycle_id,source,created_at';
     const resp = await fetch(`${url}/rest/v1/finance_entries?${sel}${filtroDoClube()}&order=date.desc,created_at.desc`, { headers: headers() });
     if (!resp.ok) { _cache.failed = true; return { ok: false, rows: _cache.rows }; }
     const rows = await resp.json();
@@ -60,7 +61,8 @@ export async function loadLedgerCache(force = false) {
 }
 
 // Insere um lançamento manual (despesa ou entrada). RLS exige admin do clube.
-export async function addLedgerEntry({ kind, category, amount, date, description, clubId, createdBy }) {
+// Mensalidade de um jogador leva `playerId` e `cycleId` (o mês pago, "2026-12").
+export async function addLedgerEntry({ kind, category, amount, date, description, clubId, createdBy, playerId, cycleId }) {
   const { url } = getSupabase();
   if (!url) return { ok: false, reason: 'not_configured' };
   const body = {
@@ -72,6 +74,8 @@ export async function addLedgerEntry({ kind, category, amount, date, description
     source: 'manual',
     club_id: clubId || null,
     created_by: createdBy || null,
+    ...(playerId ? { player_id: String(playerId) } : {}),
+    ...(cycleId ? { cycle_id: String(cycleId) } : {}),
   };
   if (!(body.amount >= 0) || !body.date) return { ok: false, reason: 'invalid' };
   try {
@@ -189,11 +193,11 @@ export function ledgerSummary(rows = getCachedLedger(), refYm = currentYm()) {
   return { saldo, entMes, saiMes };
 }
 
-// Quanto entrou de mensalidade no mês, pelo caixa. Quem pagou e quem falta é
+// Quanto já entrou da mensalidade daquele mês, pelo caixa. Quem pagou e quem falta é
 // outra conta: domain/mensalidade.js.
 export function mensalidadeNoCaixa(rows = getCachedLedger(), refYm = currentYm()) {
   return (Array.isArray(rows) ? rows : [])
-    .filter((r) => r.kind === 'receita' && r.category === 'mensalidade' && ym(r.date) === refYm)
+    .filter((r) => r.kind === 'receita' && r.category === 'mensalidade' && mesDaMensalidade(r) === refYm)
     .reduce((soma, r) => soma + (Number(r.amount) || 0), 0);
 }
 

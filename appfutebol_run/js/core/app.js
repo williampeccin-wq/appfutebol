@@ -140,6 +140,8 @@ function showConfirmModal({
   cancelText = 'Cancelar',
   requiredText = '',
   requiredLabel = '',
+  dateLabel = '',
+  dateValue = '',
 } = {}) {
   return new Promise((resolve) => {
     const overlay = document.createElement('div');
@@ -152,6 +154,12 @@ function showConfirmModal({
           <label class="confirm-modal-field">
             <span>${requiredLabel || `Digite "${requiredText}" para confirmar:`}</span>
             <input type="text" class="input" data-confirm-modal-input autocomplete="off" />
+          </label>
+        ` : ''}
+        ${dateLabel ? `
+          <label class="confirm-modal-field">
+            <span>${dateLabel}</span>
+            <input type="tel" class="input" inputmode="numeric" placeholder="DD/MM/AAAA" maxlength="10" data-date-mask data-confirm-modal-date value="${isoToDisplay(dateValue)}" autocomplete="off" />
           </label>
         ` : ''}
         <div class="confirm-modal-actions">
@@ -176,6 +184,13 @@ function showConfirmModal({
       const button = event.target.closest('[data-confirm-modal]');
       if (!button) return;
       if (button.dataset.confirmModal === 'confirm' && button.disabled) return;
+      // Com campo de data, confirmar devolve a data (ISO) no lugar de `true`.
+      if (dateLabel && button.dataset.confirmModal === 'confirm') {
+        const iso = displayToIso(overlay.querySelector('[data-confirm-modal-date]')?.value || '');
+        if (!iso) { showToast('Informe a data no formato DD/MM/AAAA.', 'error'); return; }
+        cleanup(iso);
+        return;
+      }
       cleanup(button.dataset.confirmModal === 'confirm');
     });
 
@@ -1368,10 +1383,8 @@ document.addEventListener("click", async (e) => {
     if (!date) { showToast('Informe a data.', 'error'); return; }
     const clubId = getCurrentClubId();
     if (!clubId) { showToast('Não consegui identificar o clube. Recarregue e tente de novo.', 'error'); return; }
-    let createdBy = null;
-    try { createdBy = JSON.parse(localStorage.getItem('harmonia_auth_session') || 'null')?.user?.id || null; } catch (_) { /* ok */ }
     trigger.disabled = true;
-    addLedgerEntry({ kind, category, amount, date, description, clubId, createdBy })
+    addLedgerEntry({ kind, category, amount, date, description, clubId, createdBy: idDoLoginAtual() })
       .then((res) => {
         trigger.disabled = false;
         if (res.ok) { showToast('Lançamento adicionado. 💸', 'success'); render(getState()); }
@@ -1392,6 +1405,13 @@ document.addEventListener("click", async (e) => {
     replaceState(repairManualSnapshot(next));
     showToast('Uniforme removido.', 'success');
     render(getState());
+    return;
+  }
+
+  if (action === "finance-launch-mens") {
+    e.preventDefault();
+    trigger.disabled = true;
+    try { await oferecerLancamentoDaMensalidade(id); } finally { trigger.disabled = false; }
     return;
   }
 
@@ -1454,7 +1474,6 @@ document.addEventListener("click", async (e) => {
     // resolvido no cliente do membro (payload menor e nome sempre atual).
     const pubEntries = allRows
       .filter((r) => String(r.date || '').slice(0, 7) === pubYm)
-      .slice(0, 60)
       .map((r) => ({ id: r.id, kind: r.kind, category: r.category, amount: r.amount, date: r.date, description: r.description, player_id: r.player_id, source: r.source }));
     trigger.disabled = true;
     publishSummary(clubId, { saldo: s.saldo, entMes: s.entMes, saiMes: s.saiMes, ym: pubYm, entries: pubEntries, publishedAt: new Date().toISOString() })
@@ -2988,6 +3007,7 @@ if (action === "admin-add-to-game") {
       cancelText: 'Fechar',
     });
     if (!confirmedReview) return;
+    const pagoNoPix = { valor: Number(review.amount) || 0, data: String(review.date || '').slice(0, 10) };
     const reviewSnapshot = structuredClone(getState());
     if (Array.isArray(reviewSnapshot.players)) reviewSnapshot.players = reviewSnapshot.players.map(normalizePlayer);
     const target = reviewSnapshot.players.find((p) => String(p.id) === String(id));
@@ -3008,6 +3028,7 @@ if (action === "admin-add-to-game") {
     const safeSnapshot = repairManualSnapshot(reviewSnapshot);
     replaceState(safeSnapshot);
     showToast(`Mensalidade de ${target.name} marcada como paga.`, 'success');
+    await oferecerLancamentoDaMensalidade(id, pagoNoPix);
     return;
   }
 
@@ -3040,10 +3061,77 @@ if (action === "admin-add-to-game") {
 
     uiActionInFlight = false;
     showToast(action === "mark-paid" ? "Mensalidade marcada como paga" : "Pagamento desmarcado: falta pagar", "success");
+    if (action === "mark-paid") await oferecerLancamentoDaMensalidade(id);
+    else await oferecerTirarMensalidadeDoCaixa(id);
     return;
   }
 });
 
+
+function formatarReais(valor) {
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(Number(valor) || 0);
+}
+
+function idDoLoginAtual() {
+  try { return JSON.parse(localStorage.getItem('harmonia_auth_session') || 'null')?.user?.id || null; } catch (_) { return null; }
+}
+
+// Marcar "Pago" não mexia no caixa: o jogador constava em dia e o saldo não
+// sabia do dinheiro. Agora a marca oferece o lançamento. Recusar é válido (o
+// clube pode lançar o total do mês de uma vez), e o jogador fica em "Pagos fora
+// do caixa" no Financeiro. O caixa é Pro: no Free não há o que oferecer.
+async function oferecerLancamentoDaMensalidade(playerId, { valor = 0, data = '' } = {}) {
+  if (!isPro() || !canManageFinance(getCurrentPlayer())) return;
+  const antes = getState();
+  const amount = valor > 0 ? valor : Number(antes.settings?.mens_amount) || 0;
+  const player = (antes.players || []).find((p) => String(p.id) === String(playerId));
+  if (!player || !(amount > 0)) return;
+  const mes = mesDasMarcas(antes);
+  // Relê o caixa antes de perguntar: outro admin ou o PIX já pode ter lançado.
+  const caixa = await loadLedgerCache(true);
+  if (!caixa.ok) { showToast('Está marcado como pago, mas não consegui abrir o caixa. Lance depois pelo Financeiro.', 'error'); return; }
+  if (mensalidadeLancada(caixa.rows, playerId, mes)) { render(getState()); return; }
+  const clubId = getCurrentClubId();
+  if (!clubId) { showToast('Não consegui identificar o clube. Recarregue e tente de novo.', 'error'); return; }
+  const dia = await showConfirmModal({
+    title: 'Lançar no caixa?',
+    message: `${escapeHtml(formatarReais(amount))} da mensalidade de ${nomeDoMes(mes)} de ${escapeHtml(player.name || '')}.`,
+    confirmText: 'Lançar',
+    cancelText: 'Agora não',
+    dateLabel: 'Dia em que o dinheiro entrou',
+    dateValue: displayToIso(isoToDisplay(data)) || diaLocalIso(new Date()),
+  });
+  if (!dia) return;
+  const res = await addLedgerEntry({
+    kind: 'receita', category: 'mensalidade', amount, date: dia, clubId, createdBy: idDoLoginAtual(), playerId, cycleId: mes,
+  });
+  if (res.ok) showToast(`${formatarReais(amount)} lançados no caixa.`, 'success');
+  else showToast('Está marcado como pago, mas não deu para lançar no caixa. Tente pelo Financeiro.', 'error');
+  render(getState());
+}
+
+// O caminho de volta: desmarcar e deixar o dinheiro no caixa também desencontra.
+// Só lançamento manual; o que veio de comprovante PIX é dinheiro que entrou.
+async function oferecerTirarMensalidadeDoCaixa(playerId) {
+  if (!isPro() || !canManageFinance(getCurrentPlayer())) return;
+  const snapshot = getState();
+  const mes = mesDasMarcas(snapshot);
+  const caixa = await loadLedgerCache(true);
+  const lancado = caixa.ok ? mensalidadeLancada(caixa.rows, playerId, mes) : null;
+  if (!lancado || lancado.source !== 'manual') return;
+  const nome = (snapshot.players || []).find((p) => String(p.id) === String(playerId))?.name || '';
+  const tirar = await showConfirmModal({
+    title: 'Tirar também do caixa?',
+    message: `${escapeHtml(formatarReais(lancado.amount))} da mensalidade de ${nomeDoMes(mes)} de ${escapeHtml(nome)} estão lançados.`,
+    confirmText: 'Tirar do caixa',
+    cancelText: 'Deixar lançado',
+  });
+  if (!tirar) return;
+  const res = await deleteLedgerEntry(lancado.id);
+  if (res.ok) showToast('Lançamento removido do caixa.', 'success');
+  else showToast('Não deu para remover o lançamento. Tente pelo Financeiro.', 'error');
+  render(getState());
+}
 
 // Mostra o checkbox "Goleiro paga mensalidade" só quando a posição é goleiro.
 function syncGkPaysVisibility() {
@@ -3078,7 +3166,7 @@ import { validateAndRepairState } from "../domain/state.guard.js";
 import { getMensalidadeMode, MENSALIDADE_MODES, isMensOkEffective, reconcileMensalidadeMonthTurn, cedeVezNaFilaPorMensalidade, jogoJaComecou } from "../domain/rules.engine.js";
 import { APP_VERSION } from "./version.js";
 import { renderAcaoPresenca } from '../modules/game/presenca.view.js';
-import { jogadoresPagantes, mesDasMarcas, nomeDoMes } from '../domain/mensalidade.js';
+import { jogadoresPagantes, mensalidadeLancada, mesDasMarcas, nomeDoMes } from '../domain/mensalidade.js';
 import { renderConfigScreen } from '../modules/config/config.view.js';
 import { renderBottomNav, renderMaisScreen } from '../modules/nav/nav.view.js';
 import { renderPerfil, renderPerfilTopo } from '../modules/players/perfil.view.js';
