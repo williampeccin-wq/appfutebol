@@ -1927,6 +1927,23 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > **Título de capa cabe em pouco:** "O QUE ELE ESCREVE × O QUE QUER DIZER"
 > quebrava em quatro linhas a 124px e atropelava o subtítulo. Na capa vai o
 > título curto; a piada se explica no subtítulo.
+>
+> **Agendadas** em 25/12/2026, com capa, no fuso America/Sao_Paulo:
+>
+> | Peça | Quando | job_id |
+> |---|---|---|
+> | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `7618b359d43045c7ba1740f613c3425a` |
+> | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `2b88ea5fd4764ee1a4320ba8987baf42` |
+> | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `f587bbac25e34362ad58731995d83f9c` |
+>
+> **A R15 não foi para 31/12 de propósito.** A grade pede terça e quinta, mas a
+> quinta daquela semana é a véspera do Ano Novo, e meio-dia de 31/12 é dos piores
+> horários do ano. Ela pulou para a quinta seguinte, o que também dá o espaçamento
+> certo em volta da R13.
+>
+> As três saem ao **meio-dia**, pelo que a medição mostrou (seção 9). Nas três o
+> `get_scheduled_post` devolveu `kept_files: ["cover_gcs_path"]`: a capa está no
+> armazenamento durável do agendador, não no staging de 24h.
 
 **Legenda da R14:**
 ```
