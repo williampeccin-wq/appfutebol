@@ -1984,6 +1984,31 @@ DM com o nome do clube que eu olho agora e volto aqui pra contar no que deu."* �
 Se a semana explodir: **mantenha a terça (reel do pilar 1) e os stories.** Carrossel e a
 peça de quinta são as que podem faltar sem o perfil parecer abandonado.
 
+### Todo reel sai com capa. Sem exceção (regra de 25/12/2026)
+
+Na grade do perfil o reel aparece **parado e cortado**: quem chega pelo perfil decide
+em meio segundo, sem áudio e sem play, se aquilo é pra ele. Reel sem capa entrega um
+quadro qualquer do vídeo, que quase sempre é uma pessoa de boca aberta ou uma tela de
+app ilegível.
+
+**Como se faz:** uma composição `R<n>Capa` no mesmo `.tsx` do reel, renderizada com
+`npx remotion still R<n>Capa out/r<n>-capa.png`, e enviada no agendamento em
+`platformOptions.instagramCoverUrl`.
+
+**O molde, que não muda de peça pra peça:**
+
+| Elemento | Regra |
+|---|---|
+| Fundo | Um quadro do próprio clipe de gente da peça, com véu escuro por cima (~0,75) |
+| Escudo | `logo.png`, ~150 px, acima do título |
+| Título | A pergunta do gancho, 2 linhas, ~130 px, 900, a segunda linha em ouro |
+| Subtítulo | Uma linha do que a peça entrega, ~54 px, metade em ouro |
+| Arroba | `@convocados.app` em pílula vazada de ouro |
+| **Área segura** | **Tudo entre `y=430` e `y=1500`.** A grade recorta o alto e o pé |
+
+**O que não vai na capa:** preço, nome de plano, "grátis". A capa é chamada, não
+condição comercial — o reel e a legenda dizem o resto.
+
 ---
 
 ## 9. Métricas
@@ -2045,6 +2070,59 @@ que a Fase 0 vem antes de qualquer ajuste de gancho, CTA ou horário.
 **Na faixa de até 50 seguidores a métrica-chefe muda:** é **seguidor vindo da rede real**,
 contado à mão, não toque no link. Toque no link volta a ser a chefe quando houver público
 a quem o link possa ser mostrado.
+
+### A medição — 25/12/2026, cinco semanas e 9 peças
+
+Puxada do Upload-Post (conta + post a post). Os números de conta são janela de 28
+dias; os de peça são vida inteira.
+
+| Métrica (conta) | 07/12 | 25/12 |
+|---|---|---|
+| Seguidores | 3 | **13** |
+| Contas alcançadas | 13 | **152** |
+| Visualizações | — | 274 |
+| Curtidas | — | 42 |
+| **Comentários** | 0 | **0** |
+| **Envios** | 0 | **0** |
+| **Salvamentos** | 0 | **0** |
+| Toques no link | 0 | **0** |
+
+Peça a peça, só os reels:
+
+| Data | Peça | Dur. | Views | Alcance | Curtidas | Skip | Watch médio |
+|---|---|---|---|---|---|---|---|
+| 10/12 **12h** | "Toda pelada tem esses 5" | 22s | **124** | **103** | 4 | 57,8% | 6,2s |
+| 15/12 22h | Fila de espera (R6) | 33s | 23 | 9 | 3 | 78,6% | 6,4s |
+| 17/12 22h | Churrasco (R8) | 38s | 4 | 7 | 2 | **25%** | **21,0s** |
+| 22/12 22h | Preço (R12) | 32s | 3 | 3 | 1 | 66,7% | 9,0s |
+
+**O que estes números dizem, sem suavizar:**
+
+1. **A curva é descendente, não ascendente.** 124 → 23 → 4 → 3. Os dois últimos reels
+   praticamente não saíram da conta. Produzir o 14º não resolve o que o 13º não teve.
+2. **A única peça que andou não era sobre o produto.** Lista de tipos de jogador, 22s,
+   CTA de comentário. E o alcance veio de fora: `NON_FOLLOWER 119` contra
+   `FOLLOWER 10`. Quando sai, sai para gente nova — o problema não é a bolha, é o
+   empurrão inicial.
+3. **Zero comentário, zero envio, zero salvamento em 9 peças.** É o alarme de verdade:
+   são exatamente os sinais que o Instagram usa para distribuir conta nova, e são a
+   tese da seção 1 deste plano (conteúdo **mandável**). 42 curtidas não compensam.
+4. **A R8 é a prova de que o conteúdo não é o gargalo.** 21 segundos de retenção média
+   num reel de 38, skip de 25% — de longe o melhor número de atenção da conta. Só que
+   7 pessoas viram.
+5. **Horário:** o único acerto saiu às **12h**; os três fracassos, às **22h**. Um ponto
+   não é prova, mas é a única diferença visível além do tema, e é grátis de testar.
+6. **Cuidado de leitura:** nestes volumes (3, 4, 7 views) qualquer razão é ruído — a
+   R8 chega a reportar alcance maior que views. O que não é ruído é a ordem de
+   grandeza.
+
+**A conclusão é a que já estava no título do PR de 09/12: semear a conta antes de
+produzir mais.** O plano tem uma Fase 0 para isto e ela não foi feita. Enquanto o
+alcance de uma peça for 3, nenhum ajuste de gancho, legenda ou capa é mensurável —
+não há amostra.
+
+**Próxima medição:** depois da R13 (05/01), com pelo menos três peças postadas às 12h,
+para separar horário de tema.
 
 ### Dois marcos
 
