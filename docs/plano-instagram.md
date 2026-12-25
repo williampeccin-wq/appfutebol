@@ -1050,11 +1050,38 @@ encurtar, corte a 2, nunca a 6.
   atual. Está no ar em `convocados.app.br` desde 24/12, conferido pelo `version.js`
   publicado — então grave à vontade.
 
+> **A primeira montagem foi reprovada, e a lição vale mais que a peça.** Fundo
+> chapado, nenhuma pessoa, nenhuma música, e a tela do app em fatias finas de
+> tabela que ninguém reconhece como app. Ficou fria. O erro não foi de
+> execução: foi não olhar o que a casa já tinha feito. **R6, R7 e R8 têm um
+> estilo** — clipe de gente em tela cheia com véu por cima, tipografia grande e
+> branca, selo girado em ouro ou brasa, música a 0,14 por baixo da voz, e a tela
+> do app em moldura de celular quando ela é o assunto. Reel novo começa lendo um
+> reel velho.
+>
+> **Os clipes já estavam no `public/`** — nenhum foi gerado para esta peça.
+> `discussao.mp4` é a roda cobrando na beira da quadra, `c1_planilha.mp4` é o
+> tesoureiro à noite com papel, calculadora e planilha (feito para um conceito
+> antigo e nunca usado), `comemoracao.mp4` e `churras3_brinde.mp4` fecham.
+> Antes de pedir geração nova, vale olhar o que está lá.
+>
+> **Tela larga em 9:16 não aceita passeio.** A primeira tentativa foi um recorte
+> que andava na diagonal pela tabela do ano; no meio do caminho o cabeçalho de
+> mês e a coluna de nome saíam de quadro e sobrava uma parede de "80" — textura,
+> não tela de app. Virou **três tomadas**: o conjunto inteiro por dois segundos
+> (que é o que diz "o ano inteiro numa tela só"), os nomes com os primeiros
+> meses, e dezembro com os `Aberto` e `Lançar` em ouro.
+>
+> **A voz acelerada é o que soa artificial.** O gerador aperta a velocidade para
+> caber no teto, e acima de uns +20% a leitura perde a graça. Duas falas saíram
+> a +22% e +34%; a solução foi afrouxar o teto e **partir o fechamento em duas
+> falas** — a assinatura numa, o preço e o CTA noutra. As nove ficaram a +8%.
+
 > **O reel está montado e renderizado** (24/12): composição `R13Financeiro` em
-> `~/Downloads/convocados-video/src/R13Financeiro.tsx`, **46,68s**, 1080×1920,
-> em `out/R13Financeiro.mp4`. As sete cenas seguem as janelas da tabela acima
-> (140/135/210/240/180/195/300 frames a 30 fps), e as durações saem de `CENAS`
-> no topo do arquivo.
+> `~/Downloads/convocados-video/src/R13Financeiro.tsx`, **57,03s**, 1080×1920,
+> em `out/R13Financeiro.mp4`. São nove cenas
+> (140/145/250/243/148/192/198/150/245 frames a 30 fps), e as durações saem de
+> `CENAS` no topo do arquivo.
 >
 > **As telas saem do app rodando, não de markup copiado.** O `render-telas.mjs`
 > monta tela de celular a partir dos templates; a tela larga tem tabela do ano
