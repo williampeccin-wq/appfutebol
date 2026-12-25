@@ -83,10 +83,18 @@ a { color: inherit; text-decoration: none; }
 }
 .nav-cta {
   background: var(--gold); color: var(--navy);
-  font-weight: 700; font-size: 13px; padding: 8px 18px; border-radius: 4px;
+  font-weight: 700; font-size: 13px; padding: 0 16px; border-radius: 4px;
+  display: inline-flex; align-items: center; min-height: 44px;
   letter-spacing: 0.02em; transition: background 0.15s; white-space: nowrap;
 }
 .nav-cta:hover { background: var(--gold-dim); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.nav-login {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid rgba(255,255,255,0.4); border-radius: 4px;
+  color: #fff; font-weight: 700; font-size: 13px; letter-spacing: 0.02em; white-space: nowrap;
+}
+.nav-login:hover { border-color: var(--gold); color: var(--gold); }
 
 /* ── HERO ── */
 .hero {
@@ -125,14 +133,16 @@ a { color: inherit; text-decoration: none; }
 }
 .hero-headline {
   font-family: var(--ff-display);
-  font-size: clamp(52px, 7vw, 88px);
+  /* ORGANIZADO cabe em uma linha mesmo no Android, que não tem Impact e usa
+     uma fonte bem mais larga. */
+  font-size: clamp(52px, 7vw, 78px);
   text-transform: uppercase; color: #fff;
   line-height: 0.92; letter-spacing: -0.01em;
   text-wrap: balance; margin-bottom: 22px;
 }
 .hero-headline em { color: var(--gold); font-style: normal; }
 .hero-sub {
-  font-size: clamp(15px, 2vw, 17px); color: rgba(255,255,255,0.52);
+  font-size: clamp(15px, 2vw, 17px); color: rgba(255,255,255,0.68);
   line-height: 1.65; max-width: 440px; margin-bottom: 28px;
 }
 .play-badge {
@@ -178,7 +188,7 @@ a { color: inherit; text-decoration: none; }
 .hero-ig-cta { margin-top: 20px; }
 .hero-ig-label {
   font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
-  text-transform: uppercase; color: rgba(255,255,255,0.28);
+  text-transform: uppercase; color: rgba(255,255,255,0.68);
   display: block; margin-bottom: 8px;
 }
 .hero-ig-link {
@@ -380,17 +390,19 @@ a { color: inherit; text-decoration: none; }
 .section-title { font-family: var(--ff-display); font-size: clamp(32px, 5vw, 52px); text-transform: uppercase; line-height: 0.95; margin-bottom: 14px; }
 .section-sub { font-size: 16px; line-height: 1.65; max-width: 500px; margin-bottom: 48px; }
 .pain .section-title { color: #fff; }
-.pain .section-sub   { color: rgba(255,255,255,0.4); }
+.pain .section-sub   { color: rgba(255,255,255,0.68); }
 .pain-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .pain-card { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--r); padding: 24px 20px; }
 .pain-icon { font-size: 28px; margin-bottom: 16px; }
 .pain-title { font-family: var(--ff-display); font-size: 20px; text-transform: uppercase; color: #fff; line-height: 1.1; margin-bottom: 10px; }
-.pain-desc { font-size: 14px; color: rgba(255,255,255,0.38); line-height: 1.6; }
+.pain-desc { font-size: 14px; color: rgba(255,255,255,0.68); line-height: 1.6; }
 .pain-bridge { margin-top: 48px; text-align: center; font-family: var(--ff-display); font-size: clamp(24px, 4vw, 40px); text-transform: uppercase; color: var(--gold); letter-spacing: 0.04em; }
 
 /* ── FEATURES ── */
 .features { background: var(--white); padding: 100px 0; }
 .features .section-title { color: var(--navy); }
+.features .section-eyebrow { color: #7a5a00; }
+.features .feat-block-label { color: var(--text); }
 .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 .feature-card {
   background: var(--surface); border: 1px solid var(--border); border-radius: var(--r);
@@ -427,11 +439,11 @@ col.pc-pro  { width: 26%; }
 .pt-pro-head  { background: #0a1830; padding: 1.25rem 1rem 1.125rem; text-align: center; border-top: 3px solid var(--gold); border-bottom: 1px solid rgba(255,255,255,0.06); }
 .pt-plan-name  { display: block; font-family: var(--ff-display); font-size: 1.1rem; text-transform: uppercase; color: rgba(255,255,255,0.85); margin-bottom: .2rem; }
 .pt-plan-price { display: block; font-size: 1.625rem; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; color: rgba(255,255,255,0.9); }
-.pt-plan-mo    { display: block; font-size: .72rem; color: rgba(255,255,255,0.3); margin-top: .2rem; margin-bottom: .15rem; }
-.pt-plan-tag   { display: block; font-size: .75rem; color: rgba(255,255,255,0.3); }
+.pt-plan-mo    { display: block; font-size: .72rem; color: rgba(255,255,255,0.68); margin-top: .2rem; margin-bottom: .15rem; }
+.pt-plan-tag   { display: block; font-size: .75rem; color: rgba(255,255,255,0.68); }
 .pt-badge { display: inline-block; font-size: .6rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; background: var(--gold); color: var(--navy); padding: .2rem .6rem; border-radius: 100px; margin-bottom: .5rem; }
 .pt-cat td { padding: .4rem 1.375rem; font-size: .62rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
-.pt-cat td:first-child { background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.35); }
+.pt-cat td:first-child { background: rgba(255,255,255,0.03); color: rgba(255,255,255,0.68); }
 .pt-cat td:nth-child(2) { background: rgba(255,255,255,0.03); border-left: 1px solid rgba(255,255,255,0.05); }
 .pt-cat td:nth-child(3) { background: rgba(8,20,48,0.6); border-left: 1px solid rgba(255,255,255,0.04); }
 .pt-row td { padding: .7rem 1.375rem; font-size: .85rem; border-bottom: 1px solid rgba(255,255,255,0.04); vertical-align: middle; color: rgba(255,255,255,0.6); }
@@ -442,10 +454,10 @@ col.pc-pro  { width: 26%; }
 .pt-row td:nth-child(3) { background: rgba(8,20,48,0.5); text-align: center; border-left: 1px solid rgba(255,255,255,0.04); border-bottom-color: rgba(255,255,255,0.03) !important; }
 .pt-row:nth-child(even) td:nth-child(3) { background: rgba(8,20,48,0.7); }
 .pt-ck    { font-size: .95rem; font-weight: 700; }
-.pt-ck-f  { color: rgba(255,255,255,0.45); }
+.pt-ck-f  { color: rgba(255,255,255,0.68); }
 .pt-ck-p  { color: var(--gold); }
-.pt-ds    { color: rgba(255,255,255,0.15); font-size: .95rem; }
-.pt-lim   { font-size: .8rem; font-weight: 600; color: rgba(255,255,255,0.4); }
+.pt-ds    { color: rgba(255,255,255,0.68); font-size: .95rem; }
+.pt-lim   { font-size: .8rem; font-weight: 600; color: rgba(255,255,255,0.68); }
 .pt-val   { font-size: .8rem; font-weight: 700; color: #ffc533; }
 .pt-cta td { padding: 1.25rem 1.375rem 1.5rem; border-bottom: none; }
 .pt-cta td:first-child { background: rgba(255,255,255,0.02); }
@@ -455,7 +467,7 @@ col.pc-pro  { width: 26%; }
 .pt-btn:hover { filter: brightness(1.1); }
 .pt-btn-free { border: 1.5px solid rgba(255,255,255,0.18); color: rgba(255,255,255,0.6); }
 .pt-btn-pro  { background: var(--gold); color: var(--navy); }
-.pricing-cancel-note { margin-top: 18px; text-align: center; font-size: .8rem; color: rgba(255,255,255,.35); letter-spacing: .02em; }
+.pricing-cancel-note { margin-top: 18px; text-align: center; font-size: .8rem; color: rgba(255,255,255,0.68); letter-spacing: .02em; }
 @media (max-width: 900px) { .pricing { padding: 72px 0; } }
 @media (max-width: 600px) {
   .pricing-table { min-width: 0; }
@@ -478,13 +490,13 @@ col.pc-pro  { width: 26%; }
 /* ── HOW ── */
 .how { background: var(--navy); padding: 100px 0; }
 .how .section-title { color: #fff; }
-.how .section-sub   { color: rgba(255,255,255,0.42); }
+.how .section-sub   { color: rgba(255,255,255,0.68); }
 .how-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; }
 .how-step { display: flex; flex-direction: column; gap: 14px; }
 .step-num { font-family: var(--ff-display); font-size: 64px; color: rgba(255,255,255,0.07); line-height: 1; font-variant-numeric: tabular-nums; }
 .step-divider { width: 32px; height: 3px; background: var(--gold); border-radius: 2px; }
 .step-title { font-family: var(--ff-display); font-size: 22px; text-transform: uppercase; color: #fff; line-height: 1.1; }
-.step-desc { font-size: 15px; color: rgba(255,255,255,0.42); line-height: 1.6; }
+.step-desc { font-size: 15px; color: rgba(255,255,255,0.68); line-height: 1.6; }
 
 /* ── CTA ── */
 .cta-section { background: var(--paper); padding: 100px 0; }
@@ -498,7 +510,7 @@ col.pc-pro  { width: 26%; }
 }
 .cta-content { flex: 1; }
 .cta-content .section-title { color: #fff; margin-bottom: 12px; }
-.cta-content .section-sub   { color: rgba(255,255,255,0.42); margin-bottom: 0; }
+.cta-content .section-sub   { color: rgba(255,255,255,0.68); margin-bottom: 0; }
 .cta-form-wrap { flex: 1; }
 .cta-play-btn {
   display: inline-flex; align-items: center; gap: 10px;
@@ -507,7 +519,7 @@ col.pc-pro  { width: 26%; }
   transition: background 0.15s; letter-spacing: 0.01em;
 }
 .cta-play-btn:hover { background: var(--gold-dim); }
-.cta-divider { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.2); margin-bottom: 12px; }
+.cta-divider { font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.68); margin-bottom: 12px; }
 .cta-ios-btn {
   display: inline-flex; align-items: center; gap: 9px;
   border: 1.5px solid rgba(255,255,255,0.22); color: rgba(255,255,255,0.65);
@@ -515,10 +527,10 @@ col.pc-pro  { width: 26%; }
   margin-bottom: 8px; transition: border-color 0.15s, color 0.15s; letter-spacing: 0.01em;
 }
 .cta-ios-btn:hover { border-color: rgba(255,255,255,0.45); color: #fff; }
-.cta-ios-steps { font-size: 11px; color: rgba(255,255,255,0.25); margin-bottom: 20px; letter-spacing: 0.04em; }
+.cta-ios-steps { font-size: 11px; color: rgba(255,255,255,0.68); margin-bottom: 20px; letter-spacing: 0.04em; }
 .ios-hint {
   display: inline-flex; align-items: center; gap: 7px; font-size: 13px; font-weight: 600;
-  color: rgba(255,255,255,0.45); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;
+  color: rgba(255,255,255,0.68); border: 1px solid rgba(255,255,255,0.15); border-radius: 6px;
   padding: 9px 16px; margin-bottom: 28px; transition: color 0.15s, border-color 0.15s;
 }
 .ios-hint:hover { color: rgba(255,255,255,0.8); border-color: rgba(255,255,255,0.32); }
@@ -527,13 +539,14 @@ col.pc-pro  { width: 26%; }
 .footer { background: var(--ink); padding: 48px 0; }
 .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
 .footer-brand { font-family: var(--ff-display); font-size: 20px; text-transform: uppercase; letter-spacing: 0.07em; color: #fff; }
-.footer-slogan { font-size: 12px; color: rgba(255,255,255,0.22); letter-spacing: 0.1em; margin-top: 4px; }
+.footer-slogan { font-size: 12px; color: rgba(255,255,255,0.68); letter-spacing: 0.1em; margin-top: 4px; }
 .footer-links { display: flex; gap: 24px; }
-.footer-link { font-size: 13px; color: rgba(255,255,255,0.32); transition: color 0.15s; }
+.footer-link { font-size: 13px; color: rgba(255,255,255,0.68); transition: color 0.15s; }
 .footer-link:hover { color: var(--gold); }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 900px) {
+  .hero-headline { font-size: clamp(36px, 12vw, 78px); }
   .hero-inner { grid-template-columns: 1fr; text-align: center; }
   .hero-sub { margin-left: auto; margin-right: auto; }
   .play-badge { margin-left: auto; margin-right: auto; }
@@ -549,9 +562,14 @@ col.pc-pro  { width: 26%; }
 @media (max-width: 600px) {
   .features-grid { grid-template-columns: 1fr; }
   .nav-logo-name { font-size: 15px; }
+  .nav-inner { padding: 0 16px; }
   .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
   .form-row { flex-direction: column; }
   .cta-box { padding: 32px 24px; }
+}
+/* Com dois botões não sobra largura: fica o escudo, que já traz o nome. */
+@media (max-width: 480px) {
+  .nav-logo-name { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   .feature-card { transition: none; }
@@ -564,10 +582,13 @@ col.pc-pro  { width: 26%; }
 <nav class="nav">
   <div class="nav-inner">
     <a href="/" class="nav-logo">
-      <div class="nav-logo-mark"><img src="../appfutebol_run/img/icon-192.png" alt="Convocados" width="32" height="32" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+      <div class="nav-logo-mark"><img src="/img/icon-192.png" alt="Convocados" width="32" height="32" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
       <span class="nav-logo-name">Convocados</span>
     </a>
-    <a href="#download" class="nav-cta">Baixar o app</a>
+    <div class="nav-actions">
+      <a href="https://convocados.app.br/" class="nav-login">Entrar</a>
+      <a href="#download" class="nav-cta">Baixar o app</a>
+    </div>
   </div>
 </nav>
 
@@ -576,7 +597,7 @@ col.pc-pro  { width: 26%; }
   <div class="hero-inner">
     <div class="hero-text">
       <div class="hero-eyebrow">Para times de futebol amador</div>
-      <h1 class="hero-headline">Seu clube<br><em>organi</em><br><em>zado</em><br>de verdade.</h1>
+      <h1 class="hero-headline">Seu clube<br><em>organizado</em><br>de verdade.</h1>
       <p class="hero-sub">Confirmação de presença, mensalidade, sorteio inteligente e campeonato. Tudo numa tela. Sem WhatsApp, sem planilha.</p>
       <a href="#download" class="play-badge">↓ Disponível no Google Play</a>
       <a href="#download" class="ios-hint"> iPhone? Instale pelo Safari</a>
@@ -599,7 +620,7 @@ col.pc-pro  { width: 26%; }
             </div>
           </div>
           <div class="app-header-real">
-            <div class="app-logo-badge"><img src="../appfutebol_run/img/icon-192.png" alt="Convocados" width="28" height="28" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
+            <div class="app-logo-badge"><img src="/img/icon-192.png" alt="Convocados" width="28" height="28" style="display:block;width:100%;height:100%;object-fit:cover;"></div>
             <div class="app-header-text">
               <span class="app-name-real">Convocados</span>
               <span class="app-subrole">Administrador</span>
@@ -855,7 +876,7 @@ col.pc-pro  { width: 26%; }
   <div class="container">
     <div class="section-eyebrow">Planos</div>
     <h2 class="section-title" style="color:#fff">Comece grátis,<br>evolua com<br>o grupo.</h2>
-    <p class="section-sub" style="color:rgba(255,255,255,0.42)">Sem contratos. Cancele a qualquer hora.</p>
+    <p class="section-sub" style="color:rgba(255,255,255,0.68)">Sem contratos. Cancele a qualquer hora.</p>
 
     <div class="pricing-wrap">
       <table class="pricing-table">
