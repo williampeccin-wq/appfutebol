@@ -1713,6 +1713,19 @@ foi ela que tirou a peça do tom de slide de software.
 > saía com a frase do app cortada no meio: o carimbo `Pago fora do caixa` e o
 > botão de ouro `Lançar no caixa`.
 
+> **Agendada** em 25/12/2026 para **terça, 05/01/2027, 19h** (America/Sao_Paulo),
+> no perfil `default` do Upload-Post, conta `convocados.app`, como Reel com
+> `share_to_feed`. `job_id` `2b88ea5fd4764ee1a4320ba8987baf42`.
+>
+> **A capa vai junto, e isso tem um detalhe que vale guardar.** Ela entra em
+> `platformOptions.instagramCoverUrl`, e a URL do staging **expira em 24h** —
+> o agendamento é 11 dias depois. Não é problema: o `upload_video` copia a
+> capa para o armazenamento durável do agendador. Dá para conferir no
+> `get_scheduled_post`: `kept_files` traz `cover_gcs_path` e o
+> `cover_preview_url` aponta para `upload-post-scheduler/<hash>.png`, não mais
+> para o caminho `mcp-ingest/tmp/`. Se um dia o `kept_files` **não** trouxer a
+> capa, aí sim ela precisa de URL pública durável antes de agendar.
+
 > **Toda peça precisa de capa.** Na grade do perfil o reel aparece parado e
 > cortado: quem passa o olho tem de saber do que é sem apertar play. A
 > composição **`R13Capa`**, no fim do `.tsx`, existe para
