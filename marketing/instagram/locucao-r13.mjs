@@ -1,13 +1,29 @@
-// R13 — "E o caixa, como tá?" · o Financeiro no computador.
+// R13 — "E o caixa, como tá?" · o Financeiro no celular e no computador.
 //
 // Tom: o mesmo da R8. Fala com o cara, não sobre o produto; tem graça, tem
 // cutucada, lê a assinatura e termina mandando o reel para uma pessoa com nome
-// e função. A primeira versão desta locução descrevia tela ("abre no
-// computador: o ano inteiro numa tela") e ficou fria — descrição de software,
-// não conversa de pelada.
+// e função.
 //
-// A trava de preço da seção 10 do plano vale aqui: o Financeiro é Pro, e a
-// única frase permitida é a que está na fala 8, literal.
+// Três correções que vieram da segunda reprovação (25/12/2026):
+//
+//  1. "print de março" não dizia print DO QUÊ, e março era data inventada.
+//     Agora é "comprovante", que é a palavra do produto, e "de meses atrás",
+//     que não finge precisão.
+//  2. "abre no computador" sozinho perde a proposta. A proposta é a DUPLA: o
+//     clube inteiro vê pelo celular (fala 3) e quem administra resolve no
+//     computador (fala 4). Uma fala para cada, nessa ordem.
+//  3. O PIX com leitura automática é o gancho do Pro e estava de fora. Entra
+//     na fala 5, que é a única em que o dinheiro entra no caixa sem ninguém
+//     tocar em nada.
+//
+// "Pró" vai com acento DE PROPÓSITO: sem ele a voz lê "prô", que em português
+// é a preposição, não o nome do plano. Na tela continua escrito "Pro".
+//
+// Preço: a seção 10 do plano manda não prometer gratuidade. A frase "hoje tá
+// liberado pra quem está começando com a gente" é o substituto que o plano
+// oferece para "grátis" — mas ela é um compromisso sobre o gating, e o próprio
+// plano diz para decidir antes de prometer isso em público. Aqui ficou o que o
+// plano libera sem ressalva: o preço publicado, R$39,90/mês pelo clube todo.
 export const NOME = 'r13';
 export const VOZ = 'pt-BR-AntonioNeural';
 export const TOM_PADRAO = 25;
@@ -15,17 +31,13 @@ export const VELOCIDADE_PADRAO = 8;
 
 export const FALAS = [
   { cena: 1, nome: 'cobranca', teto: 5.0, texto: 'Aí alguém solta no grupo: e o caixa, como é que tá?' },
-  { cena: 2, nome: 'planilha', teto: 5.5, texto: 'E lá vai você, domingo à noite, procurando um print de março.' },
-  { cena: 3, nome: 'ano', teto: 8.0, texto: 'No Convocados você abre no computador e vê o ano inteiro numa tela só. Quem pagou, quem não pagou, mês a mês.' },
-  // Dois passos, não um: marcar como pago não mexe no caixa. É o que faz a
-  // conferência da cena 6 ter o que explicar.
-  { cena: 4, nome: 'toques', teto: 7.8, texto: 'Clica no mês em aberto e marca pago. O caixa só muda quando você lança: são dois toques, de propósito.' },
-  { cena: 5, nome: 'bate', teto: 5.6, texto: 'Aí você digita o saldo que está no banco, e o app diz se bate.' },
-  { cena: 6, nome: 'porque', teto: 6.8, texto: 'E quando não bate, ele não fica calado: é o mesmo valor dos pagos que você ainda não lançou.' },
-  { cena: 7, nome: 'todomundo', teto: 7.0, texto: 'Você lança aqui e o caixa de todo mundo já está atualizado. Acabou o "manda o print".' },
-  // O fechamento vai em duas falas, não numa. Junto, dava nove segundos e meio
-  // de teto e o gerador acelerava 34% para caber — voz apressada soa artificial,
-  // que é o defeito que derrubou a primeira montagem desta peça.
+  { cena: 2, nome: 'planilha', teto: 6.0, texto: 'E lá vai você, domingo à noite, atrás de um comprovante de meses atrás.' },
+  { cena: 3, nome: 'celular', teto: 6.2, texto: 'No Convocados, o clube inteiro vê o caixa pelo celular. Ninguém te pede print.' },
+  { cena: 4, nome: 'computador', teto: 8.6, texto: 'E você, que administra, abre no computador e vê o ano inteiro numa tela só: quem pagou e quem não pagou, mês a mês.' },
+  { cena: 5, nome: 'pix', teto: 9.0, texto: 'Quem paga por PIX nem te dá trabalho: manda o comprovante no aplicativo, a inteligência artificial lê, e a entrada cai no caixa sozinha.' },
+  { cena: 6, nome: 'toques', teto: 6.6, texto: 'Quem pagou na mão, você marca e lança. São dois toques, de propósito.' },
+  { cena: 7, nome: 'confere', teto: 9.4, texto: 'No fim do mês você digita o saldo do banco. E se não bater, ele não fica calado: é o mesmo valor dos pagos que você ainda não lançou.' },
   { cena: 8, nome: 'assinatura', teto: 4.9, texto: 'Convocados. Convoca, joga, resenha.' },
-  { cena: 9, nome: 'fechamento', teto: 8.6, texto: 'O financeiro é do Pro, e hoje tá liberado pra quem está começando com a gente. Manda pro tesoureiro do seu grupo.' },
+  { cena: 9, nome: 'lojas', teto: 7.2, texto: 'No Android, está no Google Play. E no iPhone, é só abrir no navegador e adicionar à tela de início.' },
+  { cena: 10, nome: 'fechamento', teto: 8.6, texto: 'O financeiro faz parte do Pró: trinta e nove e noventa por mês, pelo clube todo. Manda pro tesoureiro do seu grupo.' },
 ];
