@@ -2,6 +2,8 @@
 // kind: 'desempenho' (jogador avalia jogador) | 'churrasco' (avalia a dupla).
 // A média é calculada no cliente; a UI nunca mostra quem votou.
 
+import { comClube, filtroDoClube } from './clube-ativo.js';
+
 function getSupabase() {
   const cfg = window.HARMONIA_SUPABASE || {};
   return { url: String(cfg.url || '').replace(/\/+$/, ''), anonKey: cfg.anonKey || '' };
@@ -43,7 +45,7 @@ export async function submitRatings(rows) {
     const resp = await fetch(`${url}/functions/v1/submit-rating`, {
       method: 'POST',
       headers: headers(),
-      body: JSON.stringify({ kind, game_key: gameKey, votes }),
+      body: JSON.stringify({ ...comClube(), kind, game_key: gameKey, votes }),
     });
     const out = await resp.json().catch(() => ({}));
     if (!resp.ok || !out.ok) return { ok: false, reason: out.error || `save_${resp.status}` };
@@ -62,7 +64,7 @@ export async function checkHasVoted(kind, gameKey) {
     const resp = await fetch(`${url}/functions/v1/submit-rating`, {
       method: 'POST',
       headers: headers(),
-      body: JSON.stringify({ action: 'has_voted', kind, game_key: gameKey }),
+      body: JSON.stringify({ ...comClube(), action: 'has_voted', kind, game_key: gameKey }),
     });
     const out = await resp.json().catch(() => ({}));
     if (!resp.ok || !out.ok) return { ok: false, reason: out.error || `chk_${resp.status}` };
@@ -81,7 +83,7 @@ export async function deleteGameRatings(gameKey) {
     const resp = await fetch(`${url}/functions/v1/submit-rating`, {
       method: 'POST',
       headers: headers(),
-      body: JSON.stringify({ action: 'delete_game', game_key: String(gameKey) }),
+      body: JSON.stringify({ ...comClube(), action: 'delete_game', game_key: String(gameKey) }),
     });
     const out = await resp.json().catch(() => ({}));
     return (resp.ok && out.ok) ? { ok: true } : { ok: false, reason: out.error || `del_${resp.status}` };
@@ -265,7 +267,8 @@ export async function fetchRatings({ kind = null, gameKey = null } = {}) {
   const params = ['select=kind,game_key,target_id,score'];
   if (kind) params.push(`kind=eq.${encodeURIComponent(kind)}`);
   if (gameKey) params.push(`game_key=eq.${encodeURIComponent(gameKey)}`);
-  const alvo = `${url}/rest/v1/ratings_public?${params.join('&')}`;
+  const semFiltro = `${url}/rest/v1/ratings_public?${params.join('&')}`;
+  let alvo = `${semFiltro}${filtroDoClube()}`;
 
   const rows = [];
   let primeiraDaPaginaAnterior = null;
@@ -276,6 +279,9 @@ export async function fetchRatings({ kind = null, gameKey = null } = {}) {
         method: 'GET',
         headers: { ...headers(), 'Range-Unit': 'items', Range: `${de}-${de + PAGINA - 1}` },
       });
+      // A view ganhou club_id na migration 20261225120000. Antes dela o filtro dá
+      // 400, e a view já devolve só os clubes da pessoa.
+      if (resp.status === 400 && alvo !== semFiltro) { alvo = semFiltro; pagina -= 1; continue; }
       if (!resp.ok) return { ok: false, reason: `load_${resp.status}`, rows: [] };
       const lote = await resp.json().catch(() => []);
       if (!Array.isArray(lote) || !lote.length) break;

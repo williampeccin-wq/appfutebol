@@ -1467,6 +1467,22 @@ document.addEventListener("click", async (e) => {
   }
 
   // Copiar o código de convite do clube (área admin). Independe do estado.
+  if (action === "abrir-clubes") {
+    abrirSeletorDeClubes({ aoEntrarEmOutro: () => abrirFormOutroClube({ avisar: showToast }) });
+    return;
+  }
+
+  if (action === "outro-clube") {
+    abrirFormOutroClube({ avisar: showToast });
+    return;
+  }
+
+  if (action === "trocar-clube") {
+    setActionBusy(trigger, 'Abrindo...');
+    if (!(await trocarDeClube(trigger.dataset.id))) clearActionBusy(trigger);
+    return;
+  }
+
   if (action === "copy-invite-code") {
     e.preventDefault();
     const code = trigger.dataset.code || "";
@@ -1975,7 +1991,7 @@ document.addEventListener("click", async (e) => {
                 apikey: SUPABASE_CONFIG.anonKey,   // as demais chamadas mandam; esta não mandava
                 Authorization: `Bearer ${token}`,
               },
-              body: JSON.stringify({ action: 'trigger_voting', kind: 'desempenho', game_key: builtResult.game_key }),
+              body: JSON.stringify({ ...comClube(), action: 'trigger_voting', kind: 'desempenho', game_key: builtResult.game_key }),
             });
             const out = await resp.json().catch(() => ({}));
             if (!resp.ok || out?.error) {
@@ -3096,6 +3112,9 @@ import { canConfirm } from '../modules/finance/finance.service.js';
 import { canAccessConfig, canManageCarne, canManageChampionship, canManageFinance, canManagePlayers, canManagePresence as canManagePresenceAuthz, exposeAuthz, getPlayerRole, isAdmin as authzIsAdmin, isCarneOnly as authzIsCarneOnly } from '../domain/authz.js';
 import { SUPABASE_CONFIG } from "../config/supabase.config.js";
 import { assertCriticalOperationAllowed, isLocalhostWithProdSupabase, getRuntimeSupabaseConfig } from '../services/environment.guard.js';
+import { comClube, aplicarClubeDaUrl } from '../services/clube-ativo.js';
+import { dadosDosClubes, trocarDeClube, abrirSeletorDeClubes, abrirFormOutroClube, ouvirAvisosDeOutroClube } from '../modules/clubes/clubes.service.js';
+import { renderClubeNoCabecalho, renderMeusClubes, renderEscolhaDeSaida, renderAvisoDeExclusao } from '../modules/clubes/clubes.view.js';
 import { registerServiceWorker, getPushState, enablePush, disablePush, triggerServerPush, triggerOverdueReminders, triggerWaitlistPromotion, triggerDrawDropout, syncExistingPushSubscription } from '../services/push.service.js';
 // TEMPORÁRIO (piloto): log de movimentação dos testers. Remover antes do go-live.
 import { submitPixReceipt } from '../services/pix.service.js';
@@ -3364,6 +3383,7 @@ async function init() {
 
 async function initInner() {
   displayEnvironmentSafetyBanner();
+  aplicarClubeDaUrl();
   await prepareStoredSession();
 
   // Auth gate:
@@ -3393,6 +3413,7 @@ async function initInner() {
   render(getState());
   bindGlobalSystemEvents();
   startRemoteSync();
+  ouvirAvisosDeOutroClube();
 
   // Passkey "embutida": prepara o autofill (Conditional UI). A passkey aparece
   // ao tocar no campo de telefone — sem botão. Não bloqueia o boot.
@@ -3476,6 +3497,9 @@ function mensagemDeFalhaRemota(status, serverMessage) {
 
 function bindGlobalSystemEvents() {
   bindAvatarLightbox();
+
+  // Os nomes dos clubes chegam depois do primeiro render: o cabeçalho os espera.
+  window.addEventListener('harmonia:clubes', () => render(getState()));
 
   window.addEventListener('harmonia:storage-full', () => {
     showToast('Armazenamento do aparelho cheio. Os dados seguem salvos no servidor; considere remover fotos grandes.', 'error');
@@ -4419,7 +4443,10 @@ function renderInner(snapshot) {
           <img class="brand-crest" src="./img/convocados-crest.png" alt="Escudo Convocados">
           <div>
             <div class="header-title">CONVOCADOS <span style='font-size:12px;opacity:0.7;'>${getDisplayVersion()}</span></div>
-            <div class="header-subtitle">${authzIsAdmin(currentPlayer) ? 'Administrador' : getPlayerRole(currentPlayer) === 'carne' ? 'Grupo do churrasco' : 'Jogador'}</div>
+            ${renderClubeNoCabecalho({
+              ...dadosDosClubes(),
+              papel: authzIsAdmin(currentPlayer) ? 'Administrador' : getPlayerRole(currentPlayer) === 'carne' ? 'Grupo do churrasco' : 'Jogador',
+            })}
           </div>
         </div>
         <div class="header-actions">
@@ -4843,12 +4870,14 @@ function bindAppEvents(currentPlayer) {
     const button = event.currentTarget;
     const password = document.getElementById('self-delete-password')?.value || '';
     setActionBusy(button, 'Excluindo...');
-    const result = await deleteOwnAccount(password);
+    const scope = appElement.querySelector('[name="self-delete-scope"]:checked')?.value || 'account';
+    const result = await deleteOwnAccount(password, scope);
     clearActionBusy(button);
     if (!result.ok) {
       showToast(result.message || 'Não foi possível excluir a conta.', 'error');
       return;
     }
+    if (result.accountDeleted === false) { window.location.reload(); return; }
     // Sucesso: deleteOwnAccount já limpou a sessão e mudou p/ login; força o reset local.
     selfProfileOpen = false; selfProfileEditOpen = false; selfDeleteOpen = false; selfPhotoPending = '';
     showToast('Conta excluída.', 'success');
@@ -5970,6 +5999,8 @@ function renderProfilePanel(activePlayer, game) {
         </div>
       ` : ''}
 
+      ${renderMeusClubes(dadosDosClubes())}
+
       <div class="profile-view-actions">
         <button class="btn btn-primary" type="button" data-action="toggle-self-profile-edit">Editar cadastro</button>
         ${isPasskeyEnabled() && passkeySupported() ? `<button class="btn btn-secondary" type="button" data-action="register-passkey">🔑 Ativar passkey neste aparelho</button>` : ''}
@@ -5979,7 +6010,8 @@ function renderProfilePanel(activePlayer, game) {
 
       ${selfDeleteOpen ? `
         <div class="self-delete-zone" id="self-delete-zone">
-          <p class="footer-note"><strong>Atenção: esta ação é permanente.</strong> Sua conta e seus dados pessoais (nome, telefone, foto) serão removidos e você não poderá mais entrar. Registros históricos do grupo (escalações, ranking) ficam anônimos.</p>
+          ${renderAvisoDeExclusao(dadosDosClubes())}
+          ${renderEscolhaDeSaida(dadosDosClubes())}
           <label class="form-label" for="self-delete-password">Confirme com sua senha</label>
           <input class="input" id="self-delete-password" type="password" autocomplete="current-password" placeholder="Sua senha" />
           <div class="self-delete-actions">

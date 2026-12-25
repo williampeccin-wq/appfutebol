@@ -6,9 +6,30 @@ function __isValidStateForWrite(state) {
 }
 import { validateAndRepairState, sanitizeUi } from '../domain/state.guard.js';
 import { temContatoOculto } from '../domain/contato-privado.js';
+import { clubeAtivo } from './clube-ativo.js';
 
 const STORAGE_KEY = 'harmonia_browser_state';
 const LEGACY_STORAGE_KEY = 'harmonia_data';
+
+// O cache é de UM clube. Com a rede fora, abrir o clube B com o cache do A
+// mostraria (e poderia gravar) os dados errados. Sem clube conhecido (deslogado),
+// a chave de sempre.
+function chaveDoCache() {
+  const clubId = clubeAtivo();
+  return clubId ? `${STORAGE_KEY}:${clubId}` : STORAGE_KEY;
+}
+
+// Guarda só o cache do clube aberto: cada um pesa (fotos), e a cota é uma só.
+function descartarOutrosCaches(manter) {
+  try {
+    const sobras = [];
+    for (let i = 0; i < (localStorage.length || 0); i += 1) {
+      const chave = localStorage.key(i);
+      if (chave && chave.startsWith(STORAGE_KEY) && chave !== manter) sobras.push(chave);
+    }
+    sobras.forEach((chave) => localStorage.removeItem(chave));
+  } catch (_) { /* limpeza é best-effort */ }
+}
 
 let __quotaWarned = false;
 
@@ -265,7 +286,7 @@ export function loadLocalState() {
   // Em modo privado estrito até LER o localStorage pode lançar; protegemos.
   let raw = null;
   try {
-    raw = localStorage.getItem(STORAGE_KEY);
+    raw = localStorage.getItem(chaveDoCache());
   } catch (error) {
     console.warn('[storage.local] localStorage indisponível para leitura; usando seed.', error);
   }
@@ -273,7 +294,7 @@ export function loadLocalState() {
   if (!raw) {
     const seed = validateAndRepairState(normalizeData(structuredClone(defaultSeed)), { defaultSeed }).state;
     if (__isValidStateForWrite(seed)) {
-    safeSetItem(STORAGE_KEY, JSON.stringify(seed));
+    safeSetItem(chaveDoCache(), JSON.stringify(seed));
   } else {
     console.warn("[storage.local] blocked invalid seed write");
   }
@@ -297,7 +318,7 @@ export function loadLocalState() {
     }
 
     if (normalizedRaw !== raw) {
-      safeSetItem(STORAGE_KEY, normalizedRaw);
+      safeSetItem(chaveDoCache(), normalizedRaw);
     }
 
     try { localStorage.removeItem(LEGACY_STORAGE_KEY); } catch (_) {}
@@ -307,7 +328,7 @@ export function loadLocalState() {
     console.warn('Falha ao ler dados locais. Seed padrão foi restaurada.', error);
     const seed = validateAndRepairState(normalizeData(structuredClone(defaultSeed)), { defaultSeed }).state;
     if (__isValidStateForWrite(seed)) {
-    safeSetItem(STORAGE_KEY, JSON.stringify(seed));
+    safeSetItem(chaveDoCache(), JSON.stringify(seed));
   } else {
     console.warn("[storage.local] blocked invalid seed write");
   }
@@ -324,7 +345,8 @@ export function saveLocalState(data) {
   }
 
   if (__isValidStateForWrite(repaired.state)) {
-    safeSetItem(STORAGE_KEY, JSON.stringify(repaired.state));
+    descartarOutrosCaches(chaveDoCache());
+    safeSetItem(chaveDoCache(), JSON.stringify(repaired.state));
   } else {
     console.warn("[storage.local] blocked invalid repaired.state write");
   }
@@ -333,7 +355,7 @@ export function saveLocalState(data) {
 export function resetLocalState() {
   const seed = normalizeData(structuredClone(defaultSeed));
   if (__isValidStateForWrite(seed)) {
-    safeSetItem(STORAGE_KEY, JSON.stringify(seed));
+    safeSetItem(chaveDoCache(), JSON.stringify(seed));
   } else {
     console.warn("[storage.local] blocked invalid seed write");
   }

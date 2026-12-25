@@ -21,6 +21,7 @@
 // A chave da API e a service_role ficam só aqui. A imagem não é armazenada.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { cadastroNoClube } from "../_shared/clube.js";
 
 const ALLOWED_ORIGIN = (o: string): boolean =>
   /^https?:\/\/localhost(:\d+)?$/i.test(o)
@@ -171,7 +172,7 @@ Deno.serve(async (req) => {
     return json({ ok: false, error: "unauthorized" }, 401);
   }
 
-  let payload: { imageBase64?: string; mediaType?: string } = {};
+  let payload: { imageBase64?: string; mediaType?: string; club_id?: string } = {};
   try { payload = await req.json(); } catch (_) { return json({ ok: false, error: "bad_request" }, 400); }
   const imageBase64 = String(payload.imageBase64 || "");
   const mediaType = String(payload.mediaType || "");
@@ -181,31 +182,38 @@ Deno.serve(async (req) => {
 
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
-  // Jogador do chamador (por auth_user_id).
-  // Nota: club_id não existe nesta instância (migração multitenant não aplicada);
-  // por isso selecionamos apenas id e data. Quando a migração for aplicada,
-  // adicionar club_id aqui e usá-lo nas queries abaixo.
-  const { data: playerRow } = await admin
-    .from("players").select("id,data").eq("auth_user_id", userId).maybeSingle();
+  // Jogador do chamador NO CLUBE aberto no app. O harmonia-fc não tem club_id:
+  // lá a leitura cai no cadastro único e o resto segue sem escopo de clube.
+  const lido = await cadastroNoClube(admin, userId, payload.club_id, "id, data, club_id");
+  let playerRow = lido.player as { id: string; data: Record<string, unknown>; club_id?: string } | null;
+  let singleTenant = false;
+  if (lido.error && String(lido.error.code) === "42703") {
+    singleTenant = true;
+    playerRow = (await admin.from("players").select("id,data").eq("auth_user_id", userId).maybeSingle()).data;
+  } else if (lido.error) {
+    console.error("[pix] players:", lido.error.message);
+    return json({ ok: false, error: "lookup_failed" }, 500);
+  }
+  if (lido.motivo === "club_required") return json({ ok: false, error: "club_required" }, 409);
   if (!playerRow?.id) return json({ ok: false, error: "player_not_found" });
+  const clubId = String(playerRow.club_id || "");
 
-  // GATE Pro: tenta via tabela clubs; se não existir (instância pré-multitenant),
-  // assume pro — o CORS já restringe às origens do clube.
-  try {
-    const { data: clubRow, error: clubErr } = await admin.from("clubs").select("plan").limit(1).maybeSingle();
-    if (!clubErr && clubRow && (clubRow.plan || "free") !== "pro") {
+  // GATE Pro: o plano é o do clube DO JOGADOR. Sem a tabela clubs, vale como pro.
+  if (!singleTenant) {
+    const { data: clubRow, error: clubErr } = await admin.from("clubs").select("plan").eq("id", clubId).maybeSingle();
+    if (clubErr) {
+      console.error("[pix] clubs:", clubErr.message);
+      return json({ ok: false, error: "lookup_failed" }, 500);
+    }
+    if (String(clubRow?.plan || "free") !== "pro") {
       return json({ ok: false, error: "pro_required", message: "A leitura automática do comprovante é um recurso do plano Pro." });
     }
-  } catch (_) { /* tabela clubs ausente — assume pro */ }
+  }
 
-  // Config do clube (blob app_meta). A chave é 'default' na instância pré-multitenant
-  // e o club_id no multi-tenant — mas o harmonia-fc é híbrido: NÃO tem a tabela clubs
-  // e mesmo assim o cliente já grava o blob sob uma chave UUID. Com 'default' fixo a
-  // leitura voltava vazia e todo comprovante morria em config_missing. Fallback só
-  // dispara quando existe UM único blob no projeto (single-tenant de fato); havendo
-  // mais de um, não há o que adivinhar e o comportamento é o de antes.
-  let metaRow = (await admin.from("app_meta").select("data").eq("key", "default").maybeSingle()).data;
-  if (!metaRow) {
+  // Config do clube (blob app_meta), pela chave do clube. Só o banco de um clube só
+  // tenta 'default' e depois o blob único; aqui, nunca o valor e o recebedor de outro.
+  let metaRow = (await admin.from("app_meta").select("data").eq("key", clubId || "default").maybeSingle()).data;
+  if (!metaRow && singleTenant) {
     const { data: metaRows } = await admin.from("app_meta").select("data").limit(2);
     if (metaRows && metaRows.length === 1) metaRow = metaRows[0];
   }
@@ -373,12 +381,11 @@ Deno.serve(async (req) => {
   }
 
   // E2E inédito? O E2E do PIX é globalmente único — dedup por e2e_id é suficiente.
-  // (club_id não existe nesta instância pré-multitenant.)
+  // Vale entre clubes: o mesmo PIX não quita a mensalidade de dois.
   const { data: dup } = await admin.from("pix_receipts").select("e2e_id").eq("e2e_id", e2e).maybeSingle();
   if (dup?.e2e_id) return reject("duplicate_e2e");
 
   // Tudo ok: registra o E2E e marca pago.
-  // (club_id omitido — coluna não existe nesta instância pré-multitenant.)
   const ins = await admin.from("pix_receipts").insert({
     e2e_id: e2e,
     player_id: String(playerRow.id),
@@ -387,6 +394,7 @@ Deno.serve(async (req) => {
     paid_date: extracted.date,
     beneficiary: extracted.beneficiary_name,
     bank: extracted.bank,
+    ...(singleTenant ? {} : { club_id: clubId }),
   });
   if (ins.error) {
     // 23505 = unique_violation (corrida): tratado como reuso.
@@ -421,7 +429,7 @@ Deno.serve(async (req) => {
   // derivado — se falhar, loga e segue (backfill futuro cobre).
   const finDate = /^\d{4}-\d{2}-\d{2}$/.test(extracted.date) ? extracted.date : new Date().toISOString().slice(0, 10);
   const fin = await admin.from("finance_entries").insert({
-    club_id: "00000000-0000-0000-0000-000000000001", // default até migração multitenant
+    club_id: clubId || "00000000-0000-0000-0000-000000000001", // o harmonia-fc grava com o id fixo
     kind: "receita",
     category: "mensalidade",
     amount: extracted.amount,

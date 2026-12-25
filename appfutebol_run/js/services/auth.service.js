@@ -2,6 +2,7 @@ import { getState, patchState, replaceState } from '../core/state.js';
 import { loadRemoteState, resetClubKeyCache } from './storage.supabase.js';
 import { SUPABASE_CONFIG } from '../config/supabase.config.js';
 import { normalizePhone } from '../domain/rules.engine.js';
+import { clubeAtivo, escolherClube } from './clube-ativo.js';
 
 const SESSION_KEY = 'harmonia_auth_session';
 const TECHNICAL_EMAIL_DOMAIN = 'harmonia.app';
@@ -25,10 +26,10 @@ function authHeaders(accessToken = null) {
 
 // Chama a Edge Function de cadastro (autoridade no servidor). O usuário ainda não
 // tem conta → usa a anon key. Devolve { ok, session?, error?, message? }.
-async function callRegisterPlayer(body) {
+async function callRegisterPlayer(body, accessToken = null) {
   try {
     const url = `${trimTrailingSlash(SUPABASE_CONFIG.url)}/functions/v1/register-player`;
-    const resp = await fetch(url, { method: 'POST', headers: authHeaders(), body: JSON.stringify(body) });
+    const resp = await fetch(url, { method: 'POST', headers: authHeaders(accessToken), body: JSON.stringify(body) });
     return await resp.json().catch(() => ({ ok: false, error: 'bad_response' }));
   } catch (_) {
     return { ok: false, error: 'network', message: 'Falha de rede no cadastro. Tente de novo.' };
@@ -361,6 +362,10 @@ export async function register(payload) {
     return { ok: false, message: res.message || 'Cadastro realizado. Faça login.' };
   }
 
+  // O telefone pode já ser conta em outro clube: abre no que acabou de entrar. Se
+  // ele ainda depende de aprovação, a carga volta sozinha para um já aprovado.
+  if (res.club_id) escolherClube(res.club_id, res.session.user?.id);
+
   // Adota a sessão devolvida (mesmo caminho do passkey: saveSession +
   // loadRemoteState autenticado + vincula o jogador à sessão).
   const loginResult = await loginWithPasskeySession(res.session);
@@ -370,6 +375,15 @@ export async function register(payload) {
 }
 
 
+
+// Entra em (ou cria) outro clube com a conta já logada. Sem senha: a sessão é a
+// prova, e o servidor copia a ficha do cadastro que a pessoa já tem.
+export async function addClub({ clubMode, inviteCode = '', clubName = '' }) {
+  const stored = await prepareStoredSession();
+  if (!stored?.access_token) return { ok: false, message: 'Sessão inválida. Faça login novamente.' };
+  const res = await callRegisterPlayer({ mode: 'add_club', clubMode, inviteCode, clubName }, stored.access_token);
+  return res.ok ? res : { ok: false, message: res.message || 'Não foi possível entrar no clube. Tente de novo.' };
+}
 
 export async function updateOwnPassword(currentPassword, newPassword, confirmPassword) {
   const stored = await prepareStoredSession();
@@ -443,7 +457,9 @@ export async function logout() {
 // senha (evita exclusão num aparelho desbloqueado alheio), chama a Edge Function
 // delete-account com a sessão do TITULAR (o servidor deriva quem é do token) e,
 // no sucesso, limpa a sessão e volta ao login. Ver [[harmonia-produtizacao]].
-export async function deleteOwnAccount(password) {
+//
+// scope 'club' sai só do clube aberto e mantém a conta; 'account' apaga tudo.
+export async function deleteOwnAccount(password, scope = 'account') {
   const pass = String(password || '').trim();
   if (!pass) return { ok: false, message: 'Digite sua senha para confirmar a exclusão.' };
 
@@ -466,7 +482,7 @@ export async function deleteOwnAccount(password) {
   let data = {};
   try {
     const url = `${trimTrailingSlash(SUPABASE_CONFIG.url)}/functions/v1/delete-account`;
-    const resp = await fetch(url, { method: 'POST', headers: authHeaders(token), body: '{}' });
+    const resp = await fetch(url, { method: 'POST', headers: authHeaders(token), body: JSON.stringify({ scope, club_id: clubeAtivo() }) });
     data = await resp.json().catch(() => ({ ok: false }));
   } catch (_) {
     return { ok: false, message: 'Falha de rede ao excluir a conta. Tente de novo.' };
@@ -479,11 +495,17 @@ export async function deleteOwnAccount(password) {
     return { ok: false, message: data.message || 'Não foi possível excluir a conta. Tente de novo.' };
   }
 
+  // Saiu só deste clube: a sessão continua, e o app abre em outro.
+  if (data.account_deleted === false) {
+    escolherClube(null);
+    return { ok: true, accountDeleted: false };
+  }
+
   // 3) Conta apagada no servidor → limpa a sessão local e volta ao login.
   clearStoredSession();
   patchState({
     session: { playerId: null, authUserId: null },
     ui: { authMode: 'login', currentTab: 'home', authMessage: { type: 'success', text: 'Conta excluída. Sentiremos sua falta! 👋' } },
   });
-  return { ok: true };
+  return { ok: true, accountDeleted: true };
 }

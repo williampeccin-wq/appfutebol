@@ -16,6 +16,7 @@
 // A entrega no aparelho e a abertura chegam depois, via push-receipt.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { cadastroNoClube } from "../_shared/clube.js";
 import webpush from "npm:web-push@3.6.7";
 
 const ALLOWED_ORIGIN = (o: string): boolean =>
@@ -105,7 +106,7 @@ Deno.serve(async (req) => {
 
   // Lê o corpo uma vez (cron manda vazio; teste do admin manda {force}; o service
   // worker manda {receipt:{logId,type}}).
-  let payload: { force?: boolean; receipt?: { logId?: string; type?: string } } = {};
+  let payload: { club_id?: string; force?: boolean; receipt?: { logId?: string; type?: string } } = {};
   try { payload = await req.json(); } catch (_) { /* corpo vazio = cron */ }
 
   // --- Recibo de auditoria do service worker (entregue/aberta) ---
@@ -127,6 +128,7 @@ Deno.serve(async (req) => {
   const cronSecret = req.headers.get("x-cron-secret") || "";
   let isCron = false;
   let adminUserId: string | null = null;
+  let adminClubId = "";
   if (CRON_SECRET && cronSecret && cronSecret === CRON_SECRET) {
     isCron = true;
   } else {
@@ -136,8 +138,15 @@ Deno.serve(async (req) => {
       const { data: userData } = await userClient.auth.getUser();
       const user = userData?.user;
       if (user) {
-        const { data: player } = await admin.from("players").select("is_admin").eq("auth_user_id", user.id).maybeSingle();
-        if (player?.is_admin) adminUserId = user.id;
+        // Com club_id (app novo), vale ser admin NAQUELE clube. O harmonia-fc não
+        // tem a coluna: lá a leitura cai no cadastro único.
+        const lido = await cadastroNoClube(admin, user.id, payload.club_id, "is_admin, club_id");
+        let player = lido.player as { is_admin?: boolean; club_id?: string } | null;
+        if (lido.error && isMissingColumn(lido.error)) {
+          player = (await admin.from("players").select("is_admin").eq("auth_user_id", user.id).maybeSingle()).data;
+        }
+        if (lido.motivo === "club_required") return json({ error: "club_required" }, 409);
+        if (player?.is_admin) { adminUserId = user.id; adminClubId = String(player.club_id || ""); }
       }
     }
   }
@@ -228,7 +237,7 @@ Deno.serve(async (req) => {
           .from("push_log").insert(logInsert).select("id").single();
         const logId = logRow?.id || null;
 
-        const notification = JSON.stringify({ title, body, url: "./", logId, receiptUrl, anonKey: ANON });
+        const notification = JSON.stringify({ title, body, url: `./?clube=${clubId}`, logId, receiptUrl, anonKey: ANON });
         try {
           await webpush.sendNotification({ endpoint: sub.endpoint, keys: { p256dh: sub.p256dh, auth: sub.auth } }, notification);
           sent += 1;
@@ -279,9 +288,9 @@ Deno.serve(async (req) => {
   }
 
   // Admin manual: resolve o clube + plano; gate Pro (lembrete é recurso Pro).
-  const meRead = await admin.from("players").select("club_id").eq("auth_user_id", adminUserId).maybeSingle();
-  if (meRead.error && isMissingColumn(meRead.error)) singleTenant = true;
-  const clubId = singleTenant ? await singleTenantKey() : String(meRead.data?.club_id || "");
+  // Admin sem club_id só existe no banco sem a coluna (no outro ela é NOT NULL).
+  if (!adminClubId) singleTenant = true;
+  const clubId = singleTenant ? await singleTenantKey() : adminClubId;
   if (!clubId) return json({ error: "player_not_found" }, 403);
   if (!singleTenant) {
     const { data: club } = await admin.from("clubs").select("plan").eq("id", clubId).maybeSingle();

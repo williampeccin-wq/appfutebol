@@ -4,6 +4,8 @@
 // a Edge Function read-pix-receipt; TODA a validação e a gravação do mens_ok
 // acontecem no servidor (a função é a autoridade — o jogador não pode forjar).
 
+import { comClube } from './clube-ativo.js';
+
 function getSupabase() {
   const cfg = window.HARMONIA_SUPABASE || {};
   return { url: String(cfg.url || '').replace(/\/+$/, ''), anonKey: cfg.anonKey || '', enabled: !!cfg.enabled };
@@ -40,7 +42,7 @@ export async function submitPixReceipt(dataUrl) {
         apikey: anonKey,
         Authorization: `Bearer ${token}`,
       },
-      body: JSON.stringify({ imageBase64, mediaType }),
+      body: JSON.stringify({ ...comClube(), imageBase64, mediaType }),
     });
     const data = await response.json().catch(() => ({}));
     if (!response.ok || data.ok === false) {

@@ -140,6 +140,32 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
   `production`. O Harmonia não precisa deles enquanto usar o modo de sempre;
   lá o clube único já vale como Pro.
 
+## Vários clubes por pessoa (v1.225.0, só Convocados)
+
+Uma conta pode ter um cadastro em cada clube, com papel próprio em cada um. O RLS
+deixa ler todos os clubes da pessoa, então **quem escolhe o clube é o código**:
+
+- **`js/services/clube-ativo.js` é a fonte única.** Toda leitura nova de tabela com
+  `club_id` leva `filtroDoClube()`, e toda chamada a Edge Function leva
+  `...comClube()` no corpo. Esqueceu, a tela mistura clubes para quem está em dois,
+  e ninguém percebe em teste com um clube só.
+- **Trocar de clube recarrega o app**, de propósito: zera todos os caches em memória.
+  O cache local tem uma chave por clube (`harmonia_browser_state:<club_id>`).
+- **Edge Function resolve quem chama com `cadastroNoClube`** (`_shared/clube.js`),
+  nunca com `.eq('auth_user_id', …).maybeSingle()`, que quebra com dois cadastros.
+- **Aviso de push leva o clube na URL** (`./?clube=<id>`), e `push_subscriptions` tem
+  uma linha por aparelho **e** clube.
+- **O admin só redefine senha de quem está apenas no clube dele.** Para quem está em
+  dois, é o William, com `supabase/ADHOC_redefinir_senha_multi_clube.sql`.
+- **Ordem de publicação:** Edge Functions → migration `20261225120000` → push do app.
+- **`register-player` e `send-overdue-reminders` sobem com `--no-verify-jwt`** (é como
+  estão no ar). Sem isso o cadastro e o cron da mensalidade param.
+- **Pendente:** a `report-player` (branch `feat/denuncia-jogador`, fora do `main`) ainda
+  resolve a pessoa com `maybeSingle()`. Antes de juntar, passe para `cadastroNoClube` e
+  mande `...comClube()` do app.
+- Testes: `tests/multi-clube-*.regression.mjs` e
+  `supabase/tests/admin-por-clube.pglite.mjs`.
+
 ## Armadilhas que já morderam
 
 - **`club_id` em toda escrita.** O RLS é por clube (`tenant_isolation_*`). Gravação

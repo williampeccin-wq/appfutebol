@@ -6,6 +6,7 @@
 // falha — tratamos o erro e orientamos o usuário na UI.
 
 import { VAPID_PUBLIC_KEY } from '../config/push.config.js';
+import { comClube } from './clube-ativo.js';
 
 function getSupabase() {
   const cfg = window.HARMONIA_SUPABASE || {};
@@ -92,6 +93,7 @@ async function saveSubscriptionToServer(playerId, subscription) {
       method: 'POST',
       headers,
       body: JSON.stringify({
+        ...comClube(),
         endpoint: subscription.endpoint,
         p256dh: json.keys?.p256dh || '',
         auth: json.keys?.auth || '',
@@ -158,7 +160,7 @@ export async function triggerServerPush({ target = 'all', title, body, url = './
         apikey: anonKey,
         Authorization: `Bearer ${token || anonKey}`,
       },
-      body: JSON.stringify({ target, title, body, url }),
+      body: JSON.stringify({ ...comClube(), target, title, body, url }),
     });
     if (!response.ok) return { ok: false, reason: `push_${response.status}` };
     return { ok: true, data: await response.json().catch(() => ({})) };
@@ -186,7 +188,7 @@ export async function triggerWaitlistPromotion(gameKey, playerIds) {
         apikey: anonKey,
         Authorization: `Bearer ${token || anonKey}`,
       },
-      body: JSON.stringify({ game_key: String(gameKey || ''), player_ids: ids }),
+      body: JSON.stringify({ ...comClube(), game_key: String(gameKey || ''), player_ids: ids }),
     });
     if (!response.ok) return { ok: false, reason: `promotion_${response.status}` };
     return { ok: true, data: await response.json().catch(() => ({})) };
@@ -215,7 +217,7 @@ export async function triggerDrawDropout(gameKey, playerId) {
         apikey: anonKey,
         Authorization: `Bearer ${token || anonKey}`,
       },
-      body: JSON.stringify({ game_key: jogo, player_id: jogador }),
+      body: JSON.stringify({ ...comClube(), game_key: jogo, player_id: jogador }),
     });
     if (!response.ok) return { ok: false, reason: `dropout_${response.status}` };
     return { ok: true, data: await response.json().catch(() => ({})) };
@@ -240,7 +242,7 @@ export async function triggerOverdueReminders() {
         apikey: anonKey,
         Authorization: `Bearer ${token || anonKey}`,
       },
-      body: JSON.stringify({ force: true }),
+      body: JSON.stringify({ ...comClube(), force: true }),
     });
     if (!response.ok) return { ok: false, reason: `reminders_${response.status}` };
     return { ok: true, data: await response.json().catch(() => ({})) };
