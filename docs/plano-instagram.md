@@ -1940,6 +1940,27 @@ de ouro ou brasa diz o que quer dizer:
 > não o assunto: as duas são peça fria, saem ao meio-dia e pedem a mesma coisa nos
 > comentários.
 >
+> **Três clipes chegaram em 25/12, e ensinaram duas coisas.** `d5_joelho`,
+> `d4_compromisso` e `d3_carro` vieram do Flow em `720x1280`, 4s, enquadramento
+> certo — e aí apareceram dois problemas que o footage antigo escondia:
+>
+> 1. **Véu de 0,66 apaga clipe noturno.** Os clipes antigos eram claros; estes são
+>    noite de verdade. O mesmo véu que dava contraste ao texto comia a careta de
+>    dor e a cara de culpa, que são o assunto. O `escurece` virou **por cena**
+>    (0,38 a 0,44 nos novos, 0,62 no que sobrou do antigo). Clipe escuro pede véu
+>    leve, e quem decide o limite é a legibilidade do texto.
+> 2. **Footage com rosto muda a hierarquia.** O número gigante ficava em cima da
+>    cara do sujeito. Desceu de `topo 410` para `700` e encolheu de 540 para 400:
+>    agora passa **atrás da frase**, como textura, e o rosto fica livre. Com o
+>    trilho fazendo a contagem, o número gigante não precisa mais liderar.
+>
+> Terceiro ajuste, menor: os números apagados do trilho eram cinza-escuro e sumiam
+> sobre footage noturno. Viraram cinza claro a 0,5, com sombra.
+>
+> **A jaqueta do `d3_carro` tem uma etiqueta de marca no peito** — o Veo escapou do
+> "sem marca". No quadro composto ela fica atrás do número e sob o véu, ilegível, e
+> foi aceita assim. Se um dia sobrar crédito, vale regerar.
+>
 > **O footage ainda é o elo fraco.** Nenhum clipe atual tem a ver com a desculpa
 > escrita por cima — a piada está só no texto. Os cinco prompts para resolver isso
 > estão escritos; é o William que roda no Flow. `FOOTAGE_R15`, no topo de
