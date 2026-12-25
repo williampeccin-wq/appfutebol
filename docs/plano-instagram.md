@@ -1035,9 +1035,9 @@ encurtar, corte a 2, nunca a 6.
 - O jogador **vê o caixa só para leitura**, com setas para voltar os meses — não a tela
   do computador, que é do admin. A cena 7 tem de deixar isso claro no corte, senão
   promete ao convidado uma tela que ele não tem.
-- **Grave a cena 7 só depois da v1.231.0 estar no ar.** É ela que tira o "Publicar
-  resumo" e põe o caixa sempre atual. Gravar antes é filmar uma versão que ninguém tem
-  — e o reel iria ao ar mostrando um botão que já não existe.
+- A cena 7 depende da **v1.231.0**, que tirou o "Publicar resumo" e pôs o caixa sempre
+  atual. Está no ar em `convocados.app.br` desde 24/12, conferido pelo `version.js`
+  publicado — então grave à vontade.
 
 **Como gravar: há um clube de demonstração pronto.** Não grave em produção e não
 invente um mockup — o servidor em `.claude/demo-server.mjs`, no repositório principal
@@ -1052,8 +1052,8 @@ node .claude/demo-server.mjs
   (Bruno Teles). Os dois dividem a mesma sessão, então a ordem importa: grave o
   lançamento como admin e só depois entre como jogador, para o celular já mostrar o
   saldo novo. O recorte da cena 7 é 375×812.
-- O servidor está na branch **`feat/caixa-sempre-atual`**, já adaptado à tela nova do
-  jogador. As contas da cena 6 não mudaram com isso.
+- O servidor está no **`main`** e já traz a tela nova do jogador. As contas da cena 6
+  não mudaram com isso.
 - **A data é congelada em 24/12/2026** de propósito. Gravando em janeiro sem isso, a
   tabela abriria em 2027 com um mês só — e a cena 3 promete "o ano inteiro". Para mudar:
   `HOJE=AAAA-MM-DD node .claude/demo-server.mjs`.
