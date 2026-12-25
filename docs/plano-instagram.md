@@ -996,6 +996,68 @@ Número ímpar? Quem sobrar tem o grupo inteiro como dupla. E no dia seguinte to
 #pelada #churrasco #futebolamador #resenha
 ```
 
+### R13 — "E se pedirem a conta?" · pilar 2 · 40–45s · **o Financeiro no computador**
+
+> **Peça do recurso novo**, a tela do Financeiro no computador, no ar desde 24/12 na
+> v1.230.0. Não substitui a **R11**, que é a mesma aba no celular e tem o PIX com IA
+> como razão de existir. Esta é a outra metade: a R11 mostra o dinheiro **entrando**
+> sozinho, a R13 mostra o admin **prestando conta** dele. Se for produzir as duas,
+> produza a R11 primeiro — a baixa automática é o diferencial mais forte.
+
+**Gancho (0–4s):** o celular na mão, o grupo do zap rolando com prints de comprovante
+soltos. Voz: *"Você cuida do dinheiro da pelada. E se alguém pedir a conta?"*
+**Texto na tela:** `E SE PEDIREM A CONTA?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Celular, grupo rolando, prints de comprovante entre mensagens | `E SE PEDIREM A CONTA?` |
+| 2 (4–10s) | Mesma rolagem, agora procurando um comprovante antigo | *"Você cuida do dinheiro de trinta caras pelo celular, procurando um print de março."* |
+| 3 (10–18s) | **Corta pro computador.** Tabela do ano: jogadores nas linhas, meses nas colunas | *"Agora abre no computador. O ano inteiro numa tela: quem pagou e quem não pagou, mês a mês."* `O ANO INTEIRO` |
+| 4 (18–24s) | Zoom num mês em **Aberto**, clique, vira pago e cai no caixa | *"Clica no mês que está aberto: marca pago e já lança no caixa."* `ABERTO = FALTA PAGAR` |
+| 5 (24–32s) | Campo da conferência: digita o saldo do extrato → `Bate com o caixa` | *"Você digita o saldo que está no banco e o app diz se bate com o caixa."* `BATE COM O CAIXA` |
+| 6 (32–38s) | Caso em que **não** bate: o aviso explicando a diferença | *"E quando não bate, ele diz o porquê: é o mesmo valor dos pagos que ainda não foram lançados."* `E DIZ O PORQUÊ` |
+| 7 (38–45s) | Clique em **Publicar resumo**; corta pro celular de um jogador na aba Financeiro | *"Publicou, todo mundo vê o saldo no próprio celular quando abre o app. Isso é do Pro — e hoje tá liberado pra quem está começando com a gente."* `PRESTAÇÃO DE CONTAS` |
+
+**Áudio:** **só voz**, sem música — é peça de credibilidade, como a R2 e a R11.
+**A cena 6 é a razão de existir deste reel.** "Confere com o banco" qualquer planilha faz;
+*dizer por que não bateu* é específico, verificável e ninguém mais promete. Se precisar
+encurtar, corte a 2, nunca a 6.
+
+**Atenção de gravação:**
+- **Só clube fictício.** A tela mostra nome e pagamento de pessoas de verdade. Vale a
+  regra da seção 10 inteira, e aqui ela é mais dura do que no resto: é dado financeiro
+  nominal.
+- **A tela só existe a partir de 1024px de largura.** É tela de admin no computador; no
+  celular ela não aparece, e prometer que aparece vira reclamação no primeiro toque.
+- **O reel é 9:16 e a tela é larga.** Não mostre a tela inteira espremida: dê zoom em
+  pedaços — a linha de um jogador, o campo da conferência, o aviso. O movimento entre os
+  recortes é o que dá ritmo.
+- O jogador **vê só o resumo publicado**, não a tela do computador. A cena 7 tem de
+  deixar isso claro no corte, senão promete uma tela que o convidado não tem.
+
+**O que não dizer, em nenhuma hipótese:**
+- ❌ Que o Financeiro é grátis. É Pro. A frase é a da seção 10, literal:
+  *"hoje tá liberado pra quem está começando com a gente"*.
+- ❌ Que **sincroniza** com planilha ou com o banco. Não sincroniza com nenhum dos dois:
+  exporta CSV, e o saldo do banco é **digitado à mão** por quem confere. A cena 5 mostra
+  justamente a digitação — filme o dedo digitando, não deixe parecer importação.
+- ❌ Que publicar o resumo **avisa** alguém. Não manda notificação: o jogador vê quando
+  abre a aba Financeiro. "Todo mundo vê quando abre o app" é a frase certa.
+
+**Legenda:**
+```
+Você cuida do dinheiro da pelada. Se alguém pedir a conta hoje, você tem resposta?
+
+No computador, o Convocados abre o ano inteiro numa tela: quem pagou e quem não pagou, mês a mês. Clica no mês em aberto e ele marca pago e lança no caixa.
+
+Digita o saldo que está no banco e o app diz se bate. Quando não bate, diz o porquê. Dá pra exportar tudo pro Excel, e publicar o resumo do mês pro grupo ver no celular.
+
+O financeiro faz parte do Pro, R$39,90/mês pelo clube todo, e hoje tá liberado pra quem está começando com a gente.
+
+👉 Link na bio.
+📲 Manda pro tesoureiro do seu grupo. É ele que soma isso na mão hoje.
+```
+
 ---
 
 ## 6. Sequências de stories reaproveitáveis
