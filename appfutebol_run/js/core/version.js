@@ -1,1 +1,1 @@
-export const APP_VERSION = 'v1.226.0-navegacao';
+export const APP_VERSION = 'v1.227.0-entrada';

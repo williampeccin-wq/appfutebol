@@ -172,18 +172,38 @@ button {
 }
 
 .auth-tab {
-  border: 1px solid var(--gray-200);
-  background: var(--gray-050);
-  color: var(--gray-700);
+  min-height: 44px;
+  border: 1px solid var(--hfc-glass-border);
+  background: none;
+  color: var(--hfc-text);
   font-weight: 600;
   border-radius: 12px;
-  padding: 10px 12px;
+  padding: 8px 12px;
 }
 
 .auth-tab.is-active {
-  background: var(--blue-800);
-  border-color: var(--blue-800);
-  color: var(--white);
+  background: var(--hfc-gold-200);
+  border-color: var(--hfc-gold-200);
+  color: var(--hfc-navy-900);
+}
+
+.esqueci-senha > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--hfc-gold-200);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.esqueci-senha > summary::-webkit-details-marker { display: none; }
+.esqueci-senha p {
+  margin: 0 0 8px;
+  color: var(--hfc-text);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .form-stack {

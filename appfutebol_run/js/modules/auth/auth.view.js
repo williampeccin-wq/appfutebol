@@ -75,6 +75,7 @@ function renderLoginForm() {
           required
           placeholder="Digite sua senha"
         >
+        ${renderEsqueciSenha()}
       </div>
 
       <div class="actions">
@@ -82,6 +83,17 @@ function renderLoginForm() {
       </div>
     </form>
   `;
+}
+
+// O login é por telefone, sem e-mail nem SMS: não há como mandar um link de
+// redefinição. Quem troca a senha é o administrador do clube, ou o suporte.
+function renderEsqueciSenha() {
+  return `
+    <details class="esqueci-senha">
+      <summary>Esqueci minha senha</summary>
+      <p>Peça ao administrador do seu clube uma senha nova. No app dele: Jogadores, três pontos ao lado do seu nome, <strong>Resetar senha</strong>.</p>
+      <p>Você é o administrador ou está em mais de um clube? Escreva para <a href="mailto:suporte@convocados.app.br?subject=Esqueci%20minha%20senha">suporte@convocados.app.br</a>.</p>
+    </details>`;
 }
 
 function renderRegisterForm() {
