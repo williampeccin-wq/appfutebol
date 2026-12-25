@@ -1910,6 +1910,41 @@ de ouro ou brasa diz o que quer dizer:
 | 5 | — | `VISUALIZA E NÃO RESPONDE NADA` · `ESSE TEM EM TODO GRUPO` |
 | 6 | — | `MARCA O TRADUTOR OFICIAL DO TEU GRUPO` |
 
+> **A R15 virou o teste de animação (25/12/2026).** Pergunta do William: os reels
+> "feitos com Opus" que circulam no Instagram são reais, ou a gente é que não sabe
+> fazer o prompt? **Nenhuma das duas.** Claude não gera vídeo — não produz pixel,
+> quadro nem áudio, e nenhum prompt destrava isso. O que esses perfis chamam de
+> "feito com Opus" é o modelo **escrevendo o código que desenha a animação**, que
+> depois é renderizado em MP4. É exatamente o que estas peças já são.
+>
+> Então o teste foi separar as duas alavancas que de fato existem, e medir uma
+> contra a outra:
+>
+> | | A R14 | A R15 |
+> |---|---|---|
+> | animação | como estava (controle) | refeita |
+> | footage | clipes antigos | prompts novos em `marketing/instagram/prompts-flow-r15.md` |
+>
+> **O que entrou na R15, e que não custa um crédito de Flow:** o footage respira
+> (Ken Burns lento) em vez de ser papel de parede parado; grão de filme e vinheta
+> por cima de tudo, deslocados a cada quadro; o número entra por **máscara**, não
+> por escala, em contorno vazado e andando em paralaxe mais devagar que o texto; a
+> frase entra **palavra a palavra**; um trilho `5 · 4 · 3 · 2 · 1` deitado no pé dá
+> estrutura à contagem; e varrida dourada entre as cenas no lugar do corte seco.
+>
+> O trilho não é enfeite: a contagem regressiva é a promessa do reel, e antes dela
+> **não existia nenhum sinal visual de progresso** — quem entrava no meio não sabia
+> que faltavam duas.
+>
+> **A R14 fica como está de propósito.** Se a R15 andar mais, a diferença é essa, e
+> não o assunto: as duas são peça fria, saem ao meio-dia e pedem a mesma coisa nos
+> comentários.
+>
+> **O footage ainda é o elo fraco.** Nenhum clipe atual tem a ver com a desculpa
+> escrita por cima — a piada está só no texto. Os cinco prompts para resolver isso
+> estão escritos; é o William que roda no Flow. `FOOTAGE_R15`, no topo de
+> `src/MemesPelada.tsx`, existe para que trocar seja mexer em cinco linhas.
+
 **R15 — as desculpas.** Contagem regressiva, o número gigante e translúcido atrás
 da frase: 5 dor no joelho · 4 surgiu um compromisso · 3 tô sem carro · 2 achei que
 não ia dar número · **1 confirmou, não foi, e não avisou ninguém** (`ESSA NEM
