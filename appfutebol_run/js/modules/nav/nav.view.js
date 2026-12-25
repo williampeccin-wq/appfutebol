@@ -4,7 +4,7 @@ import { campeonatoDisponivel, isModuleOn } from '../../domain/club-profile.js';
 import { canAccessConfig, canManageFinance } from '../../domain/authz.js';
 import { isPro } from '../../domain/gating.js';
 
-const ICONES = {
+export const ICONES = {
   home: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>',
   weekly_game: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12,8.8 15,11 13.9,14.6 10.1,14.6 9,11" fill="currentColor" stroke="currentColor"/><path d="M12 8.8V3"/><path d="M15 11l5.6-1.8"/><path d="M13.9 14.6l3.4 4.7"/><path d="M10.1 14.6l-3.4 4.7"/><path d="M9 11 3.4 9.2"/></svg>',
   players: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M18 13.7a5.5 5.5 0 0 1 3.5 6.3"/></svg>',
@@ -22,7 +22,7 @@ function itensDoMais(currentPlayer, snapshot) {
   if (isModuleOn(snapshot, 'churrasco')) itens.push(['carne', 'Churrasco', 'Duplas, datas e notas']);
   if (campeonatoDisponivel(snapshot).ok) itens.push(['championship', 'Campeonato', 'Classificação e resultados']);
   itens.push(['perfil', 'Meu perfil', 'Cadastro, senha e avisos']);
-  if (canAccessConfig(currentPlayer)) itens.push(['config', 'Config', 'Jogos, regras e mensalidade']);
+  if (canAccessConfig(currentPlayer)) itens.push(['config', 'Config', 'Jogos, regras, mensalidade e avisos']);
   return itens;
 }
 

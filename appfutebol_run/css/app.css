@@ -6654,9 +6654,11 @@ body {
 .mais-item strong { display: block; color: var(--hfc-text); font-size: 15px; }
 .mais-item small { color: var(--hfc-text-muted); font-size: 13px; }
 
+/* Voltar + título (perfil e Config) */
+.tela-topo { display: flex; align-items: center; gap: 12px; }
+.tela-topo h1 { margin: 0; color: var(--hfc-text); font-size: 20px; font-weight: 800; }
+
 /* Tela "Meu perfil" */
-.perfil-topo { display: flex; align-items: center; gap: 12px; }
-.perfil-topo h1 { margin: 0; color: var(--hfc-text); font-size: 20px; font-weight: 800; }
 .perfil-rodape { display: grid; justify-items: center; gap: 24px; padding: 24px 0; }
 .perfil-rodape .profile-legal { margin: 0; }
 .perfil-excluir {

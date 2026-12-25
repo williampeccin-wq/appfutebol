@@ -54,6 +54,7 @@ let championshipLineup = null;
 let championshipResultCardOpen = false;
 // "Último jogo" recolhido no Jogo da semana: mesmo motivo do card acima.
 let ultimoJogoAberto = false;
+let configSecao = '';             // seção aberta em Config ('' = a lista)
 let abaAntesDoPerfil = 'home';    // para onde o "Voltar" do perfil leva
 let selfProfileEditOpen = false;  // dentro do perfil, formulário de edição aberto
 let selfDeleteOpen = false;       // dentro do perfil, zona de exclusão de conta aberta
@@ -3078,6 +3079,7 @@ import { getMensalidadeMode, MENSALIDADE_MODES, isMensOkEffective, reconcileMens
 import { APP_VERSION } from "./version.js";
 import { renderAcaoPresenca } from '../modules/game/presenca.view.js';
 import { jogadoresPagantes, mesDasMarcas, nomeDoMes } from '../domain/mensalidade.js';
+import { renderConfigScreen } from '../modules/config/config.view.js';
 import { renderBottomNav, renderMaisScreen } from '../modules/nav/nav.view.js';
 import { renderPerfil, renderPerfilTopo } from '../modules/players/perfil.view.js';
 import { aniversariantesDaSemana } from '../domain/aniversarios.js';
@@ -4924,12 +4926,12 @@ function bindAppEvents(currentPlayer) {
 
   appElement.querySelector('[data-marcar-jogo]')?.addEventListener('click', () => {
     if (!requireAdmin(getState(), 'Apenas administrador pode marcar jogos')) return;
-    abrirConfigEm('.create-game-details');
+    abrirConfigEm('jogos', '.create-game-details');
   });
 
   appElement.querySelector('[data-definir-mensalidade]')?.addEventListener('click', () => {
     if (!requireAdmin(getState(), 'Apenas administrador pode alterar a mensalidade')) return;
-    abrirConfigEm('.mensalidade-config-card');
+    abrirConfigEm('mensalidade', '.mensalidade-config-card');
   });
 
   const buttons = appElement.querySelectorAll('[data-tab]');
@@ -4939,6 +4941,7 @@ function bindAppEvents(currentPlayer) {
       const nextTab = button.dataset.tab;
       if (nextTab === 'perfil') { abrirPerfil(); return; }
       if (previousTab === 'perfil') fecharFormulariosDoPerfil();
+      configSecao = '';
       patchState({ ui: { currentTab: nextTab } });
       // Ao trocar de aba, volta ao topo (padrão de navegação web/SPA).
       if (previousTab !== nextTab) {
@@ -4947,6 +4950,14 @@ function bindAppEvents(currentPlayer) {
         if (nextTab !== 'players') playersFilter = 'all';
         window.scrollTo({ top: 0 });
       }
+    });
+  });
+
+  appElement.querySelectorAll('[data-config-secao]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      configSecao = botao.dataset.configSecao;
+      render(getState());
+      window.scrollTo({ top: 0 });
     });
   });
 
@@ -5897,7 +5908,8 @@ function abrirPerfil() {
   window.scrollTo({ top: 0 });
 }
 
-function abrirConfigEm(seletor) {
+function abrirConfigEm(secao, seletor) {
+  configSecao = secao;
   patchState({ ui: { currentTab: 'config' } });
   requestAnimationFrame(() => {
     const alvo = appElement.querySelector(seletor);
@@ -7023,8 +7035,7 @@ function renderConfig(snapshot, currentPlayer) {
       </section>
   ` : '';
 
-  return `
-    <section class="section-stack">
+  const jogos = `
       ${inviteCard}
       <section class="card games-config-card">
         <div class="card-title">Jogos</div>
@@ -7108,6 +7119,9 @@ function renderConfig(snapshot, currentPlayer) {
         </div>
       </section>
 
+  `;
+
+  const comoJoga = `
       <section class="card club-profile-card">
         <div class="card-title">Como o clube joga</div>
         <p class="footer-note">O app nasceu com os costumes de um clube só. Aqui você diz os do seu: o que não usar some da navegação, e a pontuação do campeonato deixa de ser fixa.</p>
@@ -7183,6 +7197,9 @@ function renderConfig(snapshot, currentPlayer) {
         </form>
       </section>
 
+  `;
+
+  const mensalidade = `
       <section class="card mensalidade-config-card">
         <div class="card-title">Mensalidade</div>
         <p class="footer-note">Vencimento único, válido para todos os jogos do clube. A regra abaixo só passa a valer depois do vencimento.</p>
@@ -7248,6 +7265,9 @@ function renderConfig(snapshot, currentPlayer) {
         ` : renderProLockInline({ title: 'Lembrete automático de atraso', benefit: 'Todo dia às 7h, quem está em atraso recebe um push amigável — sem você precisar cobrar na mão.' })}
       </section>
 
+  `;
+
+  const votacao = `
       <section class="card ratings-config-card">
         <div class="card-title">Votação de desempenho</div>
         <p class="footer-note">A votação abre quando o resultado do jogo é lançado e dura a quantidade de horas abaixo. Aparece como aviso obrigatório só para quem esteve dentro do jogo. 0 = desativada.</p>
@@ -7269,6 +7289,9 @@ function renderConfig(snapshot, currentPlayer) {
         </form>
       </section>
 
+  `;
+
+  const avisos = `
       <section class="card notif-center-card">
         <div class="card-title">Central de notificações</div>
 
@@ -7299,8 +7322,9 @@ function renderConfig(snapshot, currentPlayer) {
           </form>
         </div>
       </section>
-    </section>
   `;
+
+  return renderConfigScreen(configSecao, { jogos, regras: comoJoga + votacao, mensalidade, avisos });
 }
 
 function buildMensalidadeMeta(game, currentPlayer, mode = MENSALIDADE_MODES.NONE) {

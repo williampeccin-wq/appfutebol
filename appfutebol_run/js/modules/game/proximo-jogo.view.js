@@ -10,7 +10,7 @@ export function renderSemJogoVigente(situacao, { admin = false, dataFormatada = 
   if (outro) {
     texto = abertura
       ? `Abre automaticamente: ${abertura}`
-      : (admin ? 'Já está cadastrado. Ative-o em Config para abrir a lista de presença.' : 'As inscrições ainda não abriram.');
+      : (admin ? 'Já está cadastrado. Ative-o em Config › Jogos para abrir a lista de presença.' : 'As inscrições ainda não abriram.');
   }
   const botao = outro
     ? '<button class="btn btn-primary" type="button" data-tab="config">Ir para Config</button>'

@@ -228,7 +228,7 @@ extraída:
 | championship | `modules/championship/championship.view.js` → `renderChampionshipScreen` |
 | **home** | `core/app.js` → `renderHome` |
 | **weekly_game** | `core/app.js` → `renderWeeklyGame`, `renderPresenceList`, `renderTeamDraw` |
-| **config** | `core/app.js` → `renderConfig` |
+| **config** | lista e seções em `modules/config/config.view.js` → `renderConfigScreen`; formulários ainda em `core/app.js` → `renderConfig` |
 | navegação inferior e tela Mais | `modules/nav/nav.view.js` → `renderBottomNav`, `renderMaisScreen` |
 | perfil | `modules/players/perfil.view.js` → `renderPerfil` |
 

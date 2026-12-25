@@ -9,7 +9,7 @@ function escapeHtml(value) {
 
 export function renderPerfilTopo() {
   return `
-    <div class="perfil-topo">
+    <div class="tela-topo">
       <button class="btn btn-secondary" type="button" data-action="close-profile">Voltar</button>
       <h1>Meu perfil</h1>
     </div>`;

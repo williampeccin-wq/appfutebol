@@ -134,7 +134,7 @@ export function addRentalGoalkeeper(name = '') {
   const tetoGoleiros = goleirosPorJogo(snapshot);
 
   if (tetoGoleiros <= 0) {
-    return { ok: false, message: 'Este clube não usa goleiro fixo. Ajuste em Config › Como o clube joga.' };
+    return { ok: false, message: 'Este clube não usa goleiro fixo. Ajuste em Config › Regras.' };
   }
 
   if (current.length >= tetoGoleiros) {
@@ -197,7 +197,7 @@ export function addGuestPlayer(name = '', position = 'meia') {
     // goleiros de aluguel e os goleiros-convidados já no jogo.
     const teto = goleirosPorJogo(snapshot);
     if (teto <= 0) {
-      return { ok: false, message: 'Este clube não usa goleiro fixo. Ajuste em Config › Como o clube joga.' };
+      return { ok: false, message: 'Este clube não usa goleiro fixo. Ajuste em Config › Regras.' };
     }
     const rentalGks = getRentalGoalkeepers(game).length;
     const guestGks = current.filter((g) => ['gol', 'goleiro'].includes(String(g?.position || '').toLowerCase())).length;

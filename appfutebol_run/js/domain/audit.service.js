@@ -127,7 +127,7 @@ export function runIntegrityAudit(snapshot = {}) {
   const perfHours = Number(settings.ratings_perf_window_hours) || 0;
   if (perfHours <= 0) {
     findings.push(finding('info', 'Votação de desempenho desligada (janela = 0)',
-      'Defina a janela em Config → Votação para o aviso e o modal de notas abrirem após o jogo.'));
+      'Defina a janela em Config → Regras para o aviso e o modal de notas abrirem após o jogo.'));
   }
 
   // 5b) Comprovantes PIX aguardando revisão do admin.
@@ -141,7 +141,7 @@ export function runIntegrityAudit(snapshot = {}) {
   const pixInUse = pixReview.length || players.some((p) => p && (p.mens_payment || p.data?.mens_payment));
   if (pixInUse && (!settings.mens_amount || !String(settings.mens_beneficiary || '').trim())) {
     findings.push(finding('warn', 'PIX sem valor/beneficiário configurado',
-      'A conciliação por comprovante não marca como pago sem o valor e o beneficiário definidos no Config.'));
+      'A conciliação por comprovante não marca como pago sem o valor e o beneficiário definidos em Config → Mensalidade.'));
   }
 
   const order = { high: 0, warn: 1, info: 2 };
