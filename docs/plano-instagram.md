@@ -1035,6 +1035,30 @@ encurtar, corte a 2, nunca a 6.
 - O jogador **vê só o resumo publicado**, não a tela do computador. A cena 7 tem de
   deixar isso claro no corte, senão promete uma tela que o convidado não tem.
 
+**Como gravar: há um clube de demonstração pronto.** Não grave em produção e não
+invente um mockup — o servidor em `.claude/demo-server.mjs`, no repositório principal
+(não nesta worktree), serve o app de verdade com um clube fictício de 15 jogadores e um
+ano de lançamentos. Roda só neste computador:
+
+```bash
+node .claude/demo-server.mjs
+```
+
+- **Admin:** `http://localhost:8011/__in` · **Jogador:** `http://localhost:8011/__in?como=jogador`
+  (Bruno Teles). Os dois dividem a mesma sessão, então a ordem importa: entre como
+  admin, **publique o resumo**, e só depois entre como jogador. O resumo aparece certo
+  em 375×812, que é o recorte da cena 7.
+- **A data é congelada em 24/12/2026** de propósito. Gravando em janeiro sem isso, a
+  tabela abriria em 2027 com um mês só — e a cena 3 promete "o ano inteiro". Para mudar:
+  `HOJE=AAAA-MM-DD node .claude/demo-server.mjs`.
+- **A cena 6 só funciona na ordem certa.** O saldo começa em R$ 1.240,00; digite **1400**
+  na conferência e a tela responde "Banco com R$ 160,00 a mais · É o mesmo valor dos
+  pagos fora do caixa" — são o Leandro Matos e o Marcos Vinícius Sá, com "Lançar" em
+  dezembro. Lançando os dois, vira "Bate com o caixa", que é a outra metade da tomada.
+  **Digite o 1400 antes de mexer em qualquer mês:** marcar e lançar um "Aberto" soma
+  R$ 80 ao saldo e a conta de R$ 160 deixa de fechar.
+- **Reiniciar o servidor volta tudo ao começo**, o que torna barato repetir uma tomada.
+
 **O que não dizer, em nenhuma hipótese:**
 - ❌ Que o Financeiro é grátis. É Pro. A frase é a da seção 10, literal:
   *"hoje tá liberado pra quem está começando com a gente"*.
@@ -1042,7 +1066,10 @@ encurtar, corte a 2, nunca a 6.
   exporta CSV, e o saldo do banco é **digitado à mão** por quem confere. A cena 5 mostra
   justamente a digitação — filme o dedo digitando, não deixe parecer importação.
 - ❌ Que publicar o resumo **avisa** alguém. Não manda notificação: o jogador vê quando
-  abre a aba Financeiro. "Todo mundo vê quando abre o app" é a frase certa.
+  abre a aba Financeiro. "Todo mundo vê quando abre o app" é a frase certa. *(Há uma
+  proposta de 24/12 para o "Publicar resumo" passar a avisar os jogadores. Enquanto ela
+  não estiver no ar, a regra acima vale como está — se entrar antes da gravação, a cena 7
+  muda e a fala é outra.)*
 
 **Legenda:**
 ```
