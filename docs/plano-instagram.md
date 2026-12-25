@@ -1030,7 +1030,7 @@ soltos. Voz: *"Você cuida do dinheiro da pelada. E se alguém pedir a conta?"*
 | 7 (39,4–48,8s) | O campo do extrato do banco, depois o aviso da diferença | *"No fim do mês você digita o saldo do banco. E se não bater, ele não fica calado: é o mesmo valor dos pagos que você ainda não lançou."* `E QUANDO NÃO BATE?` · selo `ELE DIZ O PORQUÊ` |
 | 8 (48,8–53,7s) | `churras3_brinde.mp4` | *"Convocados. Convoca, joga, resenha."* `CONVOCA. JOGA. RESENHA.` |
 | 9 (53,7–61,2s) | Dois cartões: Google Play e, embaixo, o caminho do iPhone | *"No Android, está no Google Play. E no iPhone, é só abrir no navegador e adicionar à tela de início."* `NOS DOIS, SEM MISTÉRIO` |
-| 10 (62,0–70,4s) | Escudo, o plano e o preço em ouro, CTA | *"O financeiro faz parte do Pró: trinta e nove e noventa por mês, pelo clube todo. Manda pro tesoureiro do seu grupo."* `O financeiro faz parte do Pro` · `R$ 39,90/mês` · `pelo clube todo` |
+| 10 (61,7–68,4s) | Escudo, o plano e o preço em ouro, CTA. Os três primeiros segundos são **sem voz**: é o tempo de ler o cartão | *"Manda pro tesoureiro do seu grupo."* (só isso na voz) · na tela `O financeiro faz parte do Pro` · `R$ 39,90/mês` · `pelo clube todo` |
 
 **Áudio:** **só voz**, sem música. É a peça de credibilidade — música a enfraquece.
 **Atenção de gravação:** cobrir valor e nome de terceiro. Use um comprovante de teste.
@@ -1680,10 +1680,13 @@ foi ela que tirou a peça do tom de slide de software.
 >    não paga hoje que está começando"*. O preço, esse, ficou: veja o bloco
 >    sobre preço mais abaixo.
 
-> **Como esta peça trata preço (fechado em 25/12/2026, depois de duas voltas).**
-> O fechamento **diz que o financeiro é do Pro e mostra o R$ 39,90/mês pelo
-> clube todo**, em ouro, falado e escrito. As duas tentativas de não dizer
-> foram descartadas, cada uma pelo seu motivo:
+> **Como esta peça trata preço (fechado em 25/12/2026, depois de três voltas).**
+> O fechamento **mostra, escrito, que o financeiro é do Pro e que são R$ 39,90/mês
+> pelo clube todo** — em ouro, no meio da tela. **A locução não diz nada disso:**
+> a voz fecha só com o convite, *"manda pro tesoureiro do seu grupo"*, e o
+> cartão fica três segundos em silêncio antes dela, que é o tempo de ler. Preço
+> escrito não soa cobrança; preço narrado soa. As duas tentativas de **não
+> mostrar** foram descartadas, cada uma pelo seu motivo:
 >
 > - *"hoje tá liberado pra quem está começando com a gente"* — **aposentada**
 >   (seção 10). Promete grandfathering que ninguém decidiu.
@@ -1718,9 +1721,9 @@ foi ela que tirou a peça do tom de slide de software.
 > o alto e o pé. Vale o mesmo para os próximos reels.
 
 > **O reel está montado e renderizado** (25/12): composição `R13Financeiro` em
-> `~/Downloads/convocados-video/src/R13Financeiro.tsx`, **70,40s**, 1080×1920,
+> `~/Downloads/convocados-video/src/R13Financeiro.tsx`, **68,33s**, 1080×1920,
 > em `out/R13Financeiro.mp4`, com a capa em `out/r13-capa.png`. São dez cenas
-> (140/160/192/240/262/202/282/148/224/262 frames a 30 fps), e as durações saem
+> (140/160/192/240/262/202/282/148/224/200 frames a 30 fps), e as durações saem
 > de `CENAS` no topo do arquivo — cada uma tem de ser mais longa que a sua
 > locução.
 >
@@ -1773,8 +1776,8 @@ node .claude/demo-server.mjs
 - **Reiniciar o servidor volta tudo ao começo**, o que torna barato repetir uma tomada.
 
 **O que não dizer, em nenhuma hipótese:**
-- ❌ Que o Financeiro é grátis. É Pro, sempre foi, e a peça diz isso com todas as
-  letras mais o preço: `R$ 39,90/mês pelo clube todo`. **O que não se usa mais é
+- ❌ Que o Financeiro é grátis. É Pro, sempre foi, e a peça mostra isso escrito, com o
+  preço: `R$ 39,90/mês pelo clube todo` — **na tela, nunca na locução**. **O que não se usa mais é
   "hoje tá liberado pra quem está começando com a gente"** — aposentada em 25/12/2026
   (seção 10).
 - ❌ Que **sincroniza** com planilha ou com o banco. Não sincroniza com nenhum dos dois:

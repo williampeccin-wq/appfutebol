@@ -21,9 +21,9 @@
 //
 // Preço (decidido em 25/12/2026): a peça NÃO diz "hoje tá liberado" — essa
 // frase está aposentada, porque promete grandfathering que ninguém decidiu.
-// Mas DIZ, na voz e na tela, que o financeiro é do Pro e quanto custa:
-// R$39,90/mês pelo clube todo. Nada mudou sobre o financeiro ser pago; ele
-// sempre foi.
+// E diz, SÓ NA TELA, que o financeiro é do Pro e quanto custa: R$39,90/mês
+// pelo clube todo. Na locução isso não entra — o fechamento falado é só o
+// convite. Nada mudou sobre o financeiro ser pago; ele sempre foi.
 export const NOME = 'r13';
 export const VOZ = 'pt-BR-AntonioNeural';
 export const TOM_PADRAO = 25;
@@ -42,12 +42,12 @@ export const FALAS = [
   { cena: 7, nome: 'confere', teto: 9.4, texto: 'No fim do mês você digita o saldo do banco. E se não bater, ele não fica calado: é o mesmo valor dos pagos que você ainda não lançou.' },
   { cena: 8, nome: 'assinatura', teto: 4.9, texto: 'Convocados. Convoca, joga, resenha.' },
   { cena: 9, nome: 'lojas', teto: 7.2, texto: 'No Android, está no Google Play. E no iPhone, é só abrir no navegador e adicionar à tela de início.' },
-  // O preço é dito e escrito. Esconder quanto custa, numa peça que vende a
-  // parte paga, deixa o perfil sem nunca dizer o valor — e o R$39,90 escrito é
-  // justamente a arma contra quem esconde preço (seção 10).
+  // A voz NÃO diz plano nem preço — isso fica só escrito, na tela. Decisão do
+  // William em 25/12: o fechamento falado é só o convite. Na tela continua
+  // tudo: "O financeiro faz parte do Pro" e R$ 39,90/mês pelo clube todo.
   //
   // Esta fala já fechou, por um dia, com "convocar, sortear, fila de espera é
   // de graça". Não volte: o reel não fala de sorteio em nenhum momento, e
   // terminar nele é mudar de assunto no último segundo.
-  { cena: 10, nome: 'fechamento', teto: 8.8, texto: 'O financeiro faz parte do Pró: trinta e nove e noventa por mês, pelo clube todo. Manda pro tesoureiro do seu grupo.' },
+  { cena: 10, nome: 'fechamento', teto: 4.0, texto: 'Manda pro tesoureiro do seu grupo.' },
 ];
