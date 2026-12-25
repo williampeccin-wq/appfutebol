@@ -6303,6 +6303,98 @@ body {
 .resumo-publicar { display: grid; justify-items: center; gap: 8px; margin-top: 16px; text-align: center; }
 .resumo-publicar .btn { min-height: 44px; }
 
+/* ---------- FINANCEIRO NO COMPUTADOR (.fpc, a partir de 1024px) ----------
+   A única tela que passa dos 480px do shell. O markup mora em
+   modules/finance/finance.desktop.view.js; no celular nada disto existe. */
+.app-shell--larga { max-width: 1440px; }
+.app-shell--larga .bottom-nav { max-width: none; justify-content: center; }
+.app-shell--larga .bnav-btn { flex: 0 0 96px; }
+.fpc { display: grid; gap: 24px; padding: 8px 8px 24px; font-size: 15px; }
+.fpc h1, .fpc h2, .fpc p { margin: 0; }
+.fpc h1 { font-size: 24px; font-weight: 800; }
+.fpc .btn { min-height: 44px; }
+.fpc .btn-primary {
+  background-image: linear-gradient(180deg, var(--hfc-gold-200), var(--hfc-gold));
+  color: var(--hfc-navy-900);
+}
+.fpc .btn:disabled { opacity: .4; cursor: default; }
+.fpc .input { min-height: 44px; }
+.fpc select.input option { background: var(--hfc-navy-800); color: var(--hfc-text); }
+.fpc button:focus-visible, .fpc .input:focus-visible { outline: 2px solid var(--hfc-gold-200); outline-offset: 2px; }
+.fpc .fpc-nota { color: var(--hfc-text-muted); font-size: 13px; line-height: 1.5; font-weight: 400; }
+.fpc-topo, .fpc-barra, .fpc-ano, .fpc-botoes, .fpc-filtros { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.fpc-topo, .fpc-barra { justify-content: space-between; gap: 16px; }
+.fpc-ano h1 { margin-right: 8px; }
+.fpc-ano .btn { width: 44px; padding: 0; font-size: 20px; }
+.fpc-filtros .input { width: 200px; }
+
+.fpc-resumo {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: start;
+  padding: 16px 0; border-top: 1px solid var(--hfc-line); border-bottom: 1px solid var(--hfc-line);
+}
+.fpc-resumo .input { display: block; width: 100%; max-width: 200px; margin-top: 4px; font-size: 15px; }
+.fpc-grande { font-size: 24px; font-weight: 800; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.fpc-grande.is-aberto, .fpc-conferencia.is-difere strong { color: var(--hfc-gold-200); }
+.fpc-conferencia.is-bate strong { color: var(--hfc-grass); }
+
+.fpc-abas { display: flex; gap: 4px; padding: 4px; border-radius: var(--hfc-radius); background: var(--hfc-glass); border: 1px solid var(--hfc-glass-border); }
+.fpc-abas button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: var(--hfc-text); font-weight: 600; cursor: pointer; }
+.fpc-abas button[aria-pressed="true"] { background: var(--hfc-text); color: var(--hfc-navy-900); }
+
+.fpc-colunas { display: grid; grid-template-columns: minmax(0, 1fr) 256px; gap: 16px; align-items: start; }
+.fpc-principal { display: grid; gap: 12px; min-width: 0; }
+.fpc-detalhe {
+  position: sticky; top: 16px; display: grid; gap: 12px; padding: 16px;
+  background: var(--hfc-glass); border: 1px solid var(--hfc-glass-border); border-radius: var(--hfc-radius-lg);
+}
+/* Janela menor: o painel sobe, para os 12 meses caberem sem rolar de lado. */
+@media (max-width: 1240px) {
+  .fpc-colunas { grid-template-columns: minmax(0, 1fr); }
+  .fpc-detalhe { order: -1; position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; min-height: 80px; }
+}
+.fpc .fpc-titulo { font-size: 20px; font-weight: 800; overflow-wrap: anywhere; }
+.fpc-estado { font-weight: 600; }
+.fpc-estado.is-pago { color: var(--hfc-grass); }
+.fpc-estado.is-aberto { color: var(--hfc-gold-200); }
+.fpc-estado.is-fora { color: var(--hfc-accent-blue); }
+
+.fpc-rolagem { overflow-x: auto; background: var(--hfc-glass); border: 1px solid var(--hfc-glass-border); border-radius: var(--hfc-radius); }
+.fpc-tabela { width: 100%; border-collapse: collapse; font-size: 13px; font-variant-numeric: tabular-nums; }
+.fpc-tabela th, .fpc-tabela td { height: 44px; padding: 0 8px; border-bottom: 1px solid var(--hfc-line); text-align: left; font-weight: 400; }
+.fpc-tabela thead th { color: var(--hfc-text-muted); font-weight: 600; }
+.fpc-tabela tfoot th, .fpc-tabela tfoot td { border-bottom: 0; font-weight: 600; background: var(--hfc-glass-2); }
+.fpc-tabela .fpc-num { text-align: right; padding-right: 16px; white-space: nowrap; }
+.fpc-tabela .fpc-entrada { color: var(--hfc-grass); }
+.fpc-tabela tbody tr:hover { background: var(--hfc-glass-2); }
+.fpc-grade th, .fpc-grade td { padding: 0 1px; text-align: center; }
+.fpc-grade tbody .fpc-nome, .fpc-grade .fpc-nome { padding: 0 8px 0 16px; text-align: left; font-weight: 600; min-width: 136px; }
+.fpc-grade .fpc-nome small { color: var(--hfc-text-muted); font-size: 11px; font-weight: 400; }
+.fpc-celula {
+  width: 100%; min-width: 48px; height: 44px; padding: 0; border: 1px solid transparent; border-radius: 12px;
+  background: none; color: var(--hfc-text); font-size: 13px; cursor: pointer;
+}
+.fpc-celula:hover { border-color: var(--hfc-accent-blue); }
+.fpc-celula.is-vazio { color: var(--hfc-text-muted); }
+.fpc-celula.is-aberto, .fpc-legenda .is-aberto { background: var(--hfc-gold-200); color: var(--hfc-navy-900); font-weight: 600; }
+.fpc-celula.is-fora, .fpc-legenda .is-fora { border: 1px dashed var(--hfc-accent-blue); color: var(--hfc-accent-blue); }
+.fpc-celula[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--hfc-text); }
+.fpc-legenda { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--hfc-text-muted); font-size: 13px; }
+.fpc-legenda b { padding: 0 8px; border-radius: 12px; color: var(--hfc-text); font-weight: 600; }
+
+.fpc-novo { display: grid; grid-template-columns: 136px minmax(0, 1fr) 128px 144px 128px auto; gap: 8px; align-items: end; }
+.fpc-novo label { display: grid; gap: 4px; color: var(--hfc-text-muted); font-size: 13px; }
+.fpc-novo .input, .fpc-extrato .input { width: 100%; min-width: 0; }
+.fpc-extrato th:first-child, .fpc-extrato td:first-child { padding-left: 16px; width: 136px; }
+.fpc-extrato .fpc-num { width: 128px; }
+.fpc-extrato .fpc-acoes { width: 200px; padding-right: 16px; text-align: right; white-space: nowrap; }
+.fpc-extrato tbody td { height: 48px; }
+.fpc-acoes .btn { margin-left: 12px; font-size: 13px; }
+.fpc-acoes [data-action="finance-delete-entry"] { min-height: 48px; }
+.fpc-anterior td { color: var(--hfc-text-muted); }
+.fpc-extrato .is-editando td { height: 60px; }
+.fpc-extrato .is-destaque { background: rgba(240, 165, 0, .16); }
+.fpc-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
 .content--players .players-switch-row.is-current { background: rgba(143, 180, 255, 0.08); }
 
 .content--players .filter-pill {

@@ -1387,7 +1387,7 @@ document.addEventListener("click", async (e) => {
     addLedgerEntry({ kind, category, amount, date, description, clubId, createdBy: idDoLoginAtual() })
       .then((res) => {
         trigger.disabled = false;
-        if (res.ok) { showToast('Lançamento adicionado. 💸', 'success'); render(getState()); }
+        if (res.ok) { showToast('Lançamento adicionado. 💸', 'success'); limparNovoLancamento(); render(getState()); }
         else { showToast('Não deu pra salvar o lançamento. Tente de novo.', 'error'); }
       })
       .catch(() => { trigger.disabled = false; showToast('Falha ao salvar o lançamento.', 'error'); });
@@ -1411,7 +1411,7 @@ document.addEventListener("click", async (e) => {
   if (action === "finance-launch-mens") {
     e.preventDefault();
     trigger.disabled = true;
-    try { await oferecerLancamentoDaMensalidade(id); } finally { trigger.disabled = false; }
+    try { await oferecerLancamentoDaMensalidade(id, { mes: trigger.dataset.ym }); } finally { trigger.disabled = false; }
     return;
   }
 
@@ -3080,22 +3080,22 @@ function idDoLoginAtual() {
 // sabia do dinheiro. Agora a marca oferece o lançamento. Recusar é válido (o
 // clube pode lançar o total do mês de uma vez), e o jogador fica em "Pagos fora
 // do caixa" no Financeiro. O caixa é Pro: no Free não há o que oferecer.
-async function oferecerLancamentoDaMensalidade(playerId, { valor = 0, data = '' } = {}) {
+async function oferecerLancamentoDaMensalidade(playerId, { valor = 0, data = '', mes = '' } = {}) {
   if (!isPro() || !canManageFinance(getCurrentPlayer())) return;
   const antes = getState();
   const amount = valor > 0 ? valor : Number(antes.settings?.mens_amount) || 0;
   const player = (antes.players || []).find((p) => String(p.id) === String(playerId));
   if (!player || !(amount > 0)) return;
-  const mes = mesDasMarcas(antes);
+  const mesPago = mes || mesDasMarcas(antes);
   // Relê o caixa antes de perguntar: outro admin ou o PIX já pode ter lançado.
   const caixa = await loadLedgerCache(true);
   if (!caixa.ok) { showToast('Está marcado como pago, mas não consegui abrir o caixa. Lance depois pelo Financeiro.', 'error'); return; }
-  if (mensalidadeLancada(caixa.rows, playerId, mes)) { render(getState()); return; }
+  if (mensalidadeLancada(caixa.rows, playerId, mesPago)) { render(getState()); return; }
   const clubId = getCurrentClubId();
   if (!clubId) { showToast('Não consegui identificar o clube. Recarregue e tente de novo.', 'error'); return; }
   const dia = await showConfirmModal({
     title: 'Lançar no caixa?',
-    message: `${escapeHtml(formatarReais(amount))} da mensalidade de ${nomeDoMes(mes)} de ${escapeHtml(player.name || '')}.`,
+    message: `${escapeHtml(formatarReais(amount))} da mensalidade de ${nomeDoMes(mesPago)} de ${escapeHtml(player.name || '')}.`,
     confirmText: 'Lançar',
     cancelText: 'Agora não',
     dateLabel: 'Dia em que o dinheiro entrou',
@@ -3103,7 +3103,7 @@ async function oferecerLancamentoDaMensalidade(playerId, { valor = 0, data = '' 
   });
   if (!dia) return;
   const res = await addLedgerEntry({
-    kind: 'receita', category: 'mensalidade', amount, date: dia, clubId, createdBy: idDoLoginAtual(), playerId, cycleId: mes,
+    kind: 'receita', category: 'mensalidade', amount, date: dia, clubId, createdBy: idDoLoginAtual(), playerId, cycleId: mesPago,
   });
   if (res.ok) showToast(`${formatarReais(amount)} lançados no caixa.`, 'success');
   else showToast('Está marcado como pago, mas não deu para lançar no caixa. Tente pelo Financeiro.', 'error');
@@ -3183,6 +3183,7 @@ import { getCurrentPlayer, login, logout, register, restoreSession, prepareStore
 import { signInWithPasskey, registerPasskeyForCurrentUser, passkeySupported, conditionalMediationAvailable } from '../services/passkey.service.js';
 import { renderAuthScreen } from '../modules/auth/auth.view.js';
 import { renderPlayersScreen, tagMensalidade, renderCarneScreen } from '../modules/players/players.view.js';
+import { desenharFinanceDesktop, devolverDigitacao, guardarDigitacao, ligarFinanceDesktop, limparNovoLancamento, usarFinanceDesktop } from '../modules/finance/finance.desktop.controller.js';
 import { renderFinanceScreen, renderPublicFinanceScreen } from '../modules/finance/finance.ledger.view.js';
 import { loadLedgerCache, addLedgerEntry, deleteLedgerEntry, chargeMember, publishSummary, loadPublicSummary, getPublicSummary, ledgerSummary, getCachedLedger } from '../modules/finance/finance.ledger.service.js';
 import { renderChampionshipScreen } from '../modules/championship/championship.view.js';
@@ -3487,6 +3488,7 @@ async function initInner() {
 
   lastDomainFingerprint = getDomainFingerprint(getState());
 
+  ligarFinanceDesktop({ raiz: appElement, redesenhar: () => render(getState()), lerEstado: getState, avisar: showToast });
   subscribe((snapshot) => {
     if (!isApplyingRemoteState) {
       persist(snapshot);
@@ -4478,6 +4480,7 @@ function renderPendingScreen(currentPlayer) {
 }
 
 function renderInner(snapshot) {
+  appElement.classList.remove('app-shell--larga'); // só o Financeiro no computador alarga
   // Fonte única: o mesmo buildGameView que alimenta a home e a tela de jogo.
   // Antes este banner somava confirmações de TODOS os jogos e incluía
   // goleiros/carne, divergindo do resto da home e do banco.
@@ -4521,6 +4524,9 @@ function renderInner(snapshot) {
     return;
   }
 
+  const digitacao = guardarDigitacao(appElement);
+  const conteudo = renderTab(snapshot, activeTab, currentPlayer);
+  if (activeTab === 'finance' && conteudo.includes('class="fpc"')) appElement.classList.add('app-shell--larga');
   appElement.innerHTML = `
     <div class="header">
       <div class="header-row">
@@ -4546,7 +4552,7 @@ function renderInner(snapshot) {
       ${['finance', 'mais', 'perfil'].includes(activeTab) ? '' : `<div style="padding:10px;font-weight:bold;">
 ${confirmedCount} / ${maxPlayers} jogadores de linha confirmados
 </div>`}
-${renderTab(snapshot, activeTab, currentPlayer)}
+${conteudo}
     </main>
 
     ${renderBottomNav(activeTab, currentPlayer, snapshot)}
@@ -4556,6 +4562,7 @@ ${renderTab(snapshot, activeTab, currentPlayer)}
   bindPhoneOnlyInputs();
   bindPlayerPhotoInput();
   bindSelfPhotoInput();
+  devolverDigitacao(digitacao);
 }
 
 function bindAuthEvents() {
@@ -5610,6 +5617,7 @@ function renderTab(snapshot, activeTab, currentPlayer) {
     case 'finance':
       if (!isPro()) return renderProLock({ title: 'Controle financeiro', benefit: 'Livro-caixa do clube: mensalidade, despesas e demonstrativo — tudo num lugar só. Disponível no Pro.' });
       if (!canManageFinance(currentPlayer)) return renderPublicFinanceScreen(snapshot);
+      if (usarFinanceDesktop()) return desenharFinanceDesktop(snapshot);
       return renderFinanceScreen(snapshot, currentPlayer, financeEffectiveYm());
     case 'mais':
       return renderMaisScreen(snapshot, currentPlayer);

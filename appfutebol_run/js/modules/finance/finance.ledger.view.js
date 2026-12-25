@@ -6,11 +6,11 @@ import { isoToDisplay } from '../players/players.service.js';
 import { mensalidadeDefinida, nomeDoMes, oQueFaltaDefinir, pagamentosDoMes } from '../../domain/mensalidade.js';
 import { diaLocalIso } from '../../domain/proximo-jogo.js';
 
-function esc(s) {
+export function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 }
 const BRL = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
-function brl(v) { return BRL.format(Number(v) || 0); }
+export function brl(v) { return BRL.format(Number(v) || 0); }
 function brlShort(v) { return 'R$ ' + Math.round(Number(v) || 0).toLocaleString('pt-BR'); }
 function initials(name) {
   const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
@@ -61,11 +61,11 @@ function entryRow(r, nameById, showDelete = true) {
     </div>`;
 }
 
-function dataDoResumo(pub) {
+export function dataDoResumo(pub) {
   return isoToDisplay(diaLocalIso(pub?.publishedAt || pub?.updatedAt || ''));
 }
 
-function renderAvisoResumo(pub, defasagem) {
+export function renderAvisoResumo(pub, defasagem) {
   const quando = dataDoResumo(pub);
   const mesAtual = nomeDoMes(currentYmStr());
   return `
@@ -227,6 +227,7 @@ export function renderFinanceScreen(snapshot, _currentPlayer, refYm) {
         </div>`}
       </section>
 
+      <p class="footer-note">No computador, em convocados.app.br, esta tela mostra o ano inteiro por jogador e exporta para o Excel.</p>
     </section>`;
 }
 

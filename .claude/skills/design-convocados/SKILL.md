@@ -29,7 +29,8 @@ preferências:
 - Texto de conteúdo nunca abaixo de **13 px**. 11 px e 12 px são só para rótulo
   auxiliar (data, contador, unidade) — nunca para algo que precise ser lido.
 - O app roda dentro de `.app-shell`, `max-width: 480px`, centralizado. Projete para
-  360–430 px de largura útil. Não existe layout de desktop.
+  360–430 px de largura útil. A única exceção é o Financeiro do admin, que a partir de
+  1024 px vira tela de computador (classes `.fpc*`, `.app-shell--larga`).
 
 ## O tema é escuro. Só o escuro.
 
@@ -224,7 +225,7 @@ extraída:
 | auth | `modules/auth/auth.view.js` → `renderAuthScreen` |
 | players | `modules/players/players.view.js` → `renderPlayersScreen` |
 | carne | `modules/players/players.view.js` → `renderCarneScreen` |
-| finance | `modules/finance/finance.ledger.view.js` → `renderFinanceScreen`, `renderPublicFinanceScreen` |
+| finance | `modules/finance/finance.ledger.view.js` → `renderFinanceScreen`, `renderPublicFinanceScreen`; no computador, `finance.desktop.view.js` → `renderFinanceDesktop` |
 | championship | `modules/championship/championship.view.js` → `renderChampionshipScreen` |
 | **home** | `core/app.js` → `renderHome` |
 | **weekly_game** | `core/app.js` → `renderWeeklyGame`, `renderPresenceList`, `renderTeamDraw` |

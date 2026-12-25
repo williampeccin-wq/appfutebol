@@ -38,6 +38,25 @@ let _cache = { rows: [], loadedAt: 0, ok: false, failed: false };
 export function getCachedLedger() { return _cache.rows; }
 export function getLedgerStatus() { return { ok: _cache.ok, failed: _cache.failed }; }
 
+// O PostgREST corta a resposta em 1000 linhas sem erro nem aviso, e o saldo é a
+// soma de TODAS: faltando uma página, a tela mostraria um saldo errado com cara de
+// certo. Por isso pagina, e uma página que falha derruba a leitura inteira.
+const PAGINA = 1000;
+async function lerTodos(alvo) {
+  const rows = [];
+  for (let de = 0; ; de += PAGINA) {
+    const resp = await fetch(alvo, { headers: headers({ 'Range-Unit': 'items', Range: `${de}-${de + PAGINA - 1}` }) });
+    if (resp.status === 416) return rows; // o total era múltiplo exato da página
+    if (!resp.ok) return null;
+    const lote = await resp.json();
+    if (!Array.isArray(lote)) return null;
+    // Servidor ignorando o Range devolveria a mesma página para sempre.
+    if (de && lote.length && lote[0].id === rows[0].id) return null;
+    rows.push(...lote);
+    if (lote.length < PAGINA) return rows;
+  }
+}
+
 // Carrega os lançamentos do clube (RLS já escopa por clube + admin). Cache 15s;
 // force=true ignora o cache (após uma escrita). NÃO lança: devolve {ok, rows}
 // para o chamador decidir (o `ensureLedgerLoaded` usa isso para permitir retry).
@@ -49,10 +68,9 @@ export async function loadLedgerCache(force = false) {
   }
   try {
     const sel = 'select=id,kind,category,amount,date,description,player_id,cycle_id,source,created_at';
-    const resp = await fetch(`${url}/rest/v1/finance_entries?${sel}${filtroDoClube()}&order=date.desc,created_at.desc`, { headers: headers() });
-    if (!resp.ok) { _cache.failed = true; return { ok: false, rows: _cache.rows }; }
-    const rows = await resp.json();
-    _cache = { rows: Array.isArray(rows) ? rows : [], loadedAt: Date.now(), ok: true, failed: false };
+    const rows = await lerTodos(`${url}/rest/v1/finance_entries?${sel}${filtroDoClube()}&order=date.desc,created_at.desc,id.desc`);
+    if (!rows) { _cache.failed = true; return { ok: false, rows: _cache.rows }; }
+    _cache = { rows, loadedAt: Date.now(), ok: true, failed: false };
     return { ok: true, rows: _cache.rows };
   } catch (_) {
     _cache.failed = true; // mantém as linhas anteriores, mas marca a falha
@@ -85,6 +103,31 @@ export async function addLedgerEntry({ kind, category, amount, date, description
       body: JSON.stringify(body),
     });
     if (!resp.ok) return { ok: false, reason: 'http_' + resp.status, detail: await resp.text().catch(() => '') };
+    await loadLedgerCache(true);
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, reason: 'network', detail: String(e && e.message || e) };
+  }
+}
+
+// Corrige um lançamento (RLS exige admin do clube). Só os campos editáveis.
+export async function updateLedgerEntry(id, mudanca = {}) {
+  const { url } = getSupabase();
+  if (!url || !id) return { ok: false, reason: 'invalid' };
+  const body = {};
+  ['date', 'amount', 'description', 'category', 'cycle_id'].forEach((k) => { if (mudanca[k] !== undefined) body[k] = mudanca[k]; });
+  if ('amount' in body) body.amount = Math.round(Number(body.amount) * 100) / 100;
+  if (('amount' in body && !(body.amount > 0)) || ('date' in body && !body.date)) return { ok: false, reason: 'invalid' };
+  try {
+    const resp = await fetch(`${url}/rest/v1/finance_entries?id=eq.${encodeURIComponent(id)}${filtroDoClube()}`, {
+      method: 'PATCH',
+      headers: headers({ Prefer: 'return=representation' }),
+      body: JSON.stringify(body),
+    });
+    if (!resp.ok) return { ok: false, reason: 'http_' + resp.status };
+    // 2xx com zero linhas = a RLS filtrou: nada foi gravado (ver deleteLedgerEntry).
+    const linhas = await resp.json().catch(() => []);
+    if (!Array.isArray(linhas) || !linhas.length) return { ok: false, reason: 'not_updated' };
     await loadLedgerCache(true);
     return { ok: true };
   } catch (e) {

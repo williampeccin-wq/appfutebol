@@ -135,12 +135,16 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
   Validar com mais dois ou três grupos antes de construir.
 - **Coluna Pro do `docs/freemium-plano.md`:** revisar com a régua acima — notas,
   campeonato e churrasco/rodízio parecem diversão, não controle.
-- **Financeiro:** exportar CSV e layout de desktop para as telas de admin.
-  Protótipo do desktop (24/12/2026): https://claude.ai/artifact/TF6YfY8SZdM3skeNBibM1p.
-  A base saiu na v1.229.0: marcar "Pago" oferece o lançamento no caixa, e
-  `finance_entries.cycle_id` ("2026-12") guarda o **mês pago**, enquanto `date` é o dia
-  em que o dinheiro entrou. Para saber de que mês é uma mensalidade, use
-  `mesDaMensalidade`, nunca `date`.
+- **Financeiro no computador (v1.230.0):** a partir de 1024px, o admin Pro vê o ano por
+  jogador e o caixa em extrato, com edição, CSV e conferência com o banco. Mora em
+  `modules/finance/finance.desktop.*` (view, service puro e controller com estado
+  próprio); no celular vale `finance.ledger.view.js`. Três regras:
+  - **Mês passado sem lançamento é "–", nunca "Aberto".** A marca "Pago" zera na virada,
+    então só do mês corrente se sabe quem falta pagar.
+  - `finance_entries.cycle_id` ("2026-12") guarda o **mês pago** e `date`, o dia em que o
+    dinheiro entrou. Para saber de que mês é uma mensalidade, use `mesDaMensalidade`.
+  - Campo que a pessoa digita nessa tela leva `id` e `data-guarda`: o sync redesenha tudo
+    por `innerHTML`, e é isso que devolve o texto e o foco.
 - A presença automática e o agendamento no Free **não foram portados** para a
   `production`. O Harmonia não precisa deles enquanto usar o modo de sempre;
   lá o clube único já vale como Pro.
