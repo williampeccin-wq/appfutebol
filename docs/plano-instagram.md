@@ -86,38 +86,133 @@ pilar 1 terminando em "manda pro mano que organiza a sua".
 
 ## 3. Cadência semanal
 
-Realista para uma pessoa: **3 peças de feed + stories em 4 dias**, com **um bloco
-único de produção por semana**.
+> **Revisão de 07/12.** O que está aqui substitui a cadência anterior (3 peças de feed +
+> stories em quatro dias). O motivo está na revisão no alto da seção 4: a conta não tem
+> semente, e metade do esforço anterior ia para formatos que não alcançam quem não segue.
 
-| Dia | Peça | Horário | Pilar típico |
-|---|---|---|---|
-| **Terça** | **Reel** (descoberta) | 19h | 1 ou 3 |
-| **Quarta** | **Carrossel** (profundidade, salvamento) | 12h *ou* 19h | 2 ou 5 |
-| **Quinta** | **Reel** (produto ou prova) | 9h | 2 ou 4 |
-| Ter/Qua/Qui/Dom | **Stories**, 2 a 4 cards | fim de tarde | qualquer |
-| **Domingo** | **Bloco de produção** — 90 min: grava os 2 reels, monta o carrossel, agenda os três | — | — |
+### Fase 0 — a semente (08 a 14/12) · **antes de produzir mais peça**
 
-**Por que três e não cinco.** A recomendação que Mosseri dá é modesta: "alguns posts de
-feed por semana e 1–2 stories por dia" ([Nordlys](https://nordlys.io/en/blog/ako-casto-postovat-na-instagram)).
-Os "3 a 5 posts por semana" vêm da análise da Buffer de 9,6 milhões de posts, **não do
+Sair de **3 para 60–150 seguidores** vindos da rede real. Não é vaidade: é o conjunto
+inicial de onde o Instagram descobre quem se parece com eles, e é o que faz “envios por
+alcance” ter como existir. A 3 seguidores, nenhum sinal de ranqueamento tem denominador.
+
+| Onde | O que pedir | Por que primeiro |
+|---|---|---|
+| **O seu grupo de pelada** | Seguir **e** compartilhar o perfil em outro grupo de pelada | São os que já viram o app funcionando |
+| **O Harmonia FC** | O mesmo | Clube real que já usa o app — é também a primeira prova social possível |
+| **Grupos de quadra, trabalho, bairro** | Compartilhar o perfil | É onde está o admin que não te conhece |
+
+O pedido é **compartilhar o perfil**, nunca “curtir meu post”: perfil compartilhado vira
+seguidor, curtida avulsa não vira nada. Texto pronto, em três formatos, em
+[`marketing/instagram/texto-amigos.md`](../marketing/instagram/texto-amigos.md).
+
+**Gate em 14/12:** se a conta não passou de ~40 seguidores, o furo não é o Instagram — é
+que o pedido não chegou nas pessoas. Repita por mensagem individual **antes** de produzir
+mais peça.
+
+> **A Fase 0 está encerrada, e não por ter dado certo (25/12/2026).** O pedido foi feito
+> a quem o William conhece **e** joga bola; a conta chegou a 13 seguidores. Alargar para
+> gente que não joga pelada foi descartado, e a razão é boa:
+>
+> *"eles vão acessar pra fazer um favor, hoje, amanhã, e depois disso não vão mais
+> acessar porque não é da realidade deles."*
+>
+> **Seguidor que não assiste é pior que nenhum**, e o dado da própria conta sustenta a
+> suspeita: no período todo o alcance a seguidores foi **10**, contra 119 a não
+> seguidores. Os 13 que já existem quase não veem as peças. Somar 50 desinteressados
+> piora a média que o Instagram observa antes de decidir distribuir — não melhora.
+>
+> **A consequência é dura e tem de ficar escrita:** não existe atalho de rede pessoal
+> para esta conta. O alcance precisa vir de **estranho que repassa**, e é por isso que
+> a seção 1 inteira é sobre conteúdo mandável. A grade por faixa de seguidor acima
+> continua valendo, mas a faixa "até 50" deixou de ser um degrau de passagem: é onde
+> esta conta vive até uma peça furar sozinha.
+>
+> **Os dois caminhos que sobram**, nenhum deles "pedir favor":
+>
+> 1. **Formato frio.** A única peça que andou (124 views, 103 alcançados, 119 deles de
+>    não seguidores) não falava do produto: lista de tipos de jogador, 22s. É o formato
+>    com prova dentro de casa. Barato de fazer — sem tela de app, sem captura.
+> 2. **Sair do Instagram.** O comprador do produto é o admin de pelada, e ele passa
+>    pela **quadra**, não pelo explorar. Dono de quadra conhece vinte admins. Isso não
+>    é marketing de conteúdo e não cabe neste plano — mas é honesto registrar que pode
+>    render mais que a 14ª peça.
+>
+> **E uma terceira coisa, barata, que ninguém testou:** R$ 50 de impulsionamento na
+> melhor peça, segmentado. Não para crescer — para **separar duas hipóteses que hoje se
+> confundem**: "ninguém vê" e "veem e não ligam". Enquanto o alcance for 3, as duas
+> explicam o mesmo resultado.
+>
+> **Em janeiro, não agora (decidido em 25/12/2026).** Dois motivos somados:
+>
+> 1. **A pelada para entre o Natal e o Ano Novo.** Quem organiza não está pensando em
+>    escalação nesta semana — está viajando. E volta em janeiro remontando o grupo
+>    para o ano, que é exatamente o momento de maior intenção.
+> 2. **O leilão de anúncio está caro.** O CPM de Facebook e Instagram sobe no fim de
+>    novembro e em dezembro, por competição de varejo, e cai em janeiro. A Gupta Media
+>    aponta novembro como o mês mais caro (US$ 8,80 de CPM médio) e atribui a alta
+>    sazonal a até 66% ([Gupta Media](https://guptamedia.com/social-media-ads-cost));
+>    a Bir encontra em janeiro as impressões mais baratas do ano
+>    ([Bir](https://bir.ch/blog/meta-ad-costs-analysis)); a Revealbot mede o pico de
+>    CPM em +40% no fim de novembro
+>    ([Revealbot](https://revealbot.com/blog/meta-ad-costs-analysis/amp/)). São
+>    análises de agência, não dado da Meta, e variam por nicho e região — mas as três
+>    apontam na mesma direção.
+>
+> **Ou seja: os mesmos R$ 50 compram mais gente em janeiro, e gente mais disposta.**
+> O teste espera a R13 sair (05/01) e vai na peça que tiver o melhor número orgânico
+> até lá.
+
+### A grade, por faixa de seguidor
+
+A mistura muda com o tamanho da conta, porque a distribuição muda:
+
+| Faixa | Reel | Carrossel | Post único | Stories |
+|---|---|---|---|---|
+| **até 50** · *hoje* | **2 por semana** | nenhum | nenhum | não |
+| 50 a 200 | 2 por semana | 1 por semana | eventual | 2 dias |
+| 200+ | 2 por semana | 1 por semana | eventual | 4 dias · **reel de teste volta** |
+
+| Dia | Peça | Horário |
+|---|---|---|
+| **Terça** | **Reel** — descoberta (pilar 1 ou 3) | 19h |
+| **Quinta** | **Reel** — produto ou resenha (pilar 2 ou 3) | 9h |
+| **Quarta** | Carrossel — **só a partir de 50 seguidores** | 19h |
+| **Domingo** | **Bloco de produção**, 90 min: grava os dois reels e agenda | — |
+
+**Duração do reel: 20 a 45 segundos.** A faixa de melhor alcance medida pela
+Socialinsider é 30–60s (5,60% — seção 1), e o plano original adotou ela. Para conta
+fria vale errar para o lado curto: menos segundo é menos chance de abandono antes do
+gancho pegar. **O reel de 07/12 tem 89 segundos**, o dobro do teto da faixa. Não é
+motivo para apagar — é motivo para o próximo ser metade disso. A única exceção é o **R7**,
+a peça de rosto: confiança precisa de tempo, e 40–60s segue dentro da faixa medida.
+
+**Legenda não é opcional em reel.** O reel de 07/12 subiu **sem legenda nenhuma**. Com
+hashtag despriorizada (seção 1), a legenda é o único texto que o Instagram tem para
+indexar e o único lugar onde o espectador descobre o que fazer depois. Reel sem legenda
+é reel sem CTA e fora da busca.
+
+**Por que duas e não três.** A recomendação que Mosseri dá é modesta: “alguns posts de
+feed por semana e 1–2 stories por dia” ([Nordlys](https://nordlys.io/en/blog/ako-casto-postovat-na-instagram)).
+Os “3 a 5 posts por semana” vêm da análise da Buffer de 9,6 milhões de posts, **não do
 Mosseri** ([Buffer](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram)).
-Três é o piso dessa faixa, é o que cabe num bloco de 90 min e é o que **não quebra na
-semana em que o app der problema** — e vai dar. Consistência de 8 semanas a 3 por
-semana vale mais que 2 semanas a 5 e um mês de silêncio.
+Duas peças bem feitas no formato que alcança valem mais que três em formatos que não
+alcançam — foi exatamente o que as duas primeiras semanas mediram. E duas cabem no bloco
+de 90 min **na semana em que o app der problema**, que vai dar.
 
-**Por que terça, quarta e quinta.** Na base da Buffer, **quarta é o melhor dia**,
-seguida de quinta e terça; **sexta e sábado são os dois piores**, em todas as faixas de
-horário. A janela de 18h–23h é a melhor em todo dia de semana exceto quinta, cuja melhor
-fatia é 9h ([Buffer](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram)).
-Bate com o público: o organizador é adulto que trabalha e mexe no celular à noite. A
-Sprout Social dá janelas diferentes e concorda só na quarta
+**Por que terça e quinta.** Na base da Buffer, **quarta é o melhor dia**, seguida de
+quinta e terça; **sexta e sábado são os dois piores**, em todas as faixas de horário. A
+janela de 18h–23h é a melhor em todo dia de semana exceto quinta, cuja melhor fatia é 9h
+([Buffer](https://buffer.com/resources/when-is-the-best-time-to-post-on-instagram)).
+A quarta fica reservada ao carrossel, que volta na faixa de 50+. A Sprout Social dá
+janelas diferentes e concorda só na quarta
 ([Sprout Social](https://sproutsocial.com/insights/data/instagram-best-times-to-post/)) —
-então **esses horários são hipótese inicial.** Na semana 4, troque pelos horários dos
-seus próprios Insights (seção 9).
+então **esses horários são hipótese**. Com 13 contas alcançadas em duas semanas, os
+Insights ainda não têm volume para desempatar: só vale trocar depois da semente.
 
-**Sábado e domingo são dia de pelada, não de post.** No sábado e domingo o admin está
-no campo — é dia de **stories de bastidor gravados no campo**, matéria-prima da semana
-seguinte, e não de peça de feed.
+**Sábado e domingo são dia de pelada, não de post.** No sábado e domingo o admin está no
+campo — é dia de **gravar matéria-prima no campo**, que é o que alimenta os reels da
+semana seguinte, e não de publicar.
 
 ### Reels de teste (trial reels) — como usar
 
@@ -128,11 +223,12 @@ verdade se performar ([Plumefy](https://plumefy.com/blog/instagram-trial-reels-g
 dias achou 2,3× mais alcance de não seguidores e 0,6× o engajamento — amostra de uma
 conta, não evidência ([CreatorHouse](https://creatorhouse.app/blog/trial-reels-14-day-test-2026)).
 
-> ⚠️ **O recurso exige 200 seguidores — e a @convocados.app começou do zero.**
+> ⚠️ **O recurso exige 200 seguidores — a conta tem 3** (lido em 07/12/2026).
 > Confirmado no próprio app em 23/11/2026, em *Configurações → Tipo de perfil e
-> ferramentas → Tenha acesso a mais ferramentas*: "Reels de teste — quando você alcançar
-> 200 seguidores". **Enquanto o número não cair, todo reel de teste deste plano está
-> indisponível**, e as linhas das semanas 3 e 7 ficam pendentes.
+> ferramentas → Tenha acesso a mais ferramentas*: “Reels de teste — quando você alcançar
+> 200 seguidores”. **Enquanto o número não cair, todo reel de teste deste plano está
+> indisponível**, e as linhas das semanas 3 e 7 ficam pendentes. A Fase 0 (seção 3) é o
+> caminho mais curto para destravar isso.
 >
 > **O substituto, até lá:** publique o gancho alternativo como **reel normal**, na terça,
 > e compare o **alcance de não seguidores** com o da terça anterior. É mais sujo — o
@@ -166,41 +262,52 @@ apagar nada — conta inelegível para recomendação perde o recurso
 
 ## 4. Calendário editorial — 8 semanas
 
-> ### ⏸️ Produção de vídeo parada — revisão de 23/11/2026
+> ### ▶️ Vídeo destravado e grade invertida — revisão de 07/12/2026
 >
-> **O que aconteceu.** Os oito roteiros da seção 5 pressupõem alguém gravando: rosto na
-> câmera em três deles, narração em todos. Isso não é viável para quem toca o projeto, e
-> a descoberta veio no primeiro dia de calendário, não antes.
+> **O que destravou.** O primeiro reel subiu em **07/12** (89 segundos, sem legenda). A
+> trava de produção de vídeo da revisão de 23/11 **caiu**, e caiu inteira: é um reel de
+> **rosto na câmera**, que era justamente o que aquela revisão dava como inviável. Isso
+> destrava os oito roteiros da seção 5, o **R7** inclusive, que não tinha substituto. Os reels voltam ao calendário e passam a ser o formato
+> principal — não por preferência, mas pelo que os números abaixo mostraram.
 >
-> **O que NÃO mudou.** Post único, carrossel e stories seguem exatamente como estavam —
-> são produzidos inteiros aqui e publicados pelo Upload-Post sem gravação nenhuma. As
-> peças de 23/11 e 25/11 já estão agendadas.
+> **O que os números disseram.** Sete peças de feed publicadas entre 23/11 e 03/12.
+> Lido dos Insights em 07/12, janela de 28 dias:
 >
-> **O que mudou.** Todo reel saiu do calendário **sem data de volta**. Semanas 1 e 2 foram
-> reescritas abaixo preservando os ganchos e trocando o formato. As semanas 3 a 8 ficam
-> como estão, porque dependem da decisão que ainda não foi tomada.
+> | Número | Valor |
+> |---|---|
+> | Seguidores | **3** |
+> | Contas únicas alcançadas | 13 |
+> | Visualizações | 28 |
+> | Curtidas | 5 |
+> | Comentários · salvamentos · envios | **0 · 0 · 0** |
+> | Compartilhamento de feed (repost) | 1 |
+> | Contas que engajaram | 2 |
+> | **Toques no link da bio** | **0** |
 >
-> #### As três saídas, e o que cada uma custa
+> Alcance por dia: 23/11 → 3 · 24/11 → 5 · 25/11 → 3 · 01/12 → 1 · 03/12 → 1 · todo o
+> resto → **0**. Alcance por tipo: 3 de seguidor, 5 de não seguidor. Visualização por
+> formato: 18 em post único, 10 em carrossel.
 >
-> | Saída | O que exige | O que custa |
-> |---|---|---|
-> | **Voz nativa do editor de Reels** | Escrever o texto no app e aplicar a voz automática. Zero gravação | Nada de credibilidade: o público lê aquela voz como convenção de criador, não como fraude |
-> | **Sem voz** — texto na tela + faixa em alta | Só escolher o áudio no editor | Perde a indexação do áudio falado (seção 5). Formato nativo e muito usado |
-> | **Voz sintética de fora** (`say` do macOS, outras) | Nada | **Não recomendada.** Soa como conta de spam, e contradiz no primeiro segundo a promessa de que aqui tem gente |
+> **O diagnóstico: o plano errou a ordem, não o conteúdo.** A tese da seção 1 — o
+> conteúdo tem que ser mandável — segue de pé, mas ela pressupõe **alguém para mandar**.
+> Post de feed e story são entregues primeiro a quem segue. Com 3 seguidores não existe
+> semente de onde o algoritmo parta, e foi isso que aconteceu: 7 peças alcançaram 13
+> contas. As peças não foram mal recebidas — elas não foram **entregues**.
 >
-> #### O que destrava quase tudo
+> Três consequências, todas já aplicadas abaixo:
 >
-> Uma **gravação de tela do app no celular**, de uns 60 segundos: abrir a convocação,
-> tocar em confirmar, ver a vaga mudar, mostrar a fila de espera. Não é atuar, é usar o
-> app. Desse único clipe saem as cenas de produto do **R2, R3 e R6** — três dos oito
-> roteiros. O que continua precisando de câmera na mão é o pilar 3 (cenas de campo) e o
-> R7, que é a peça de rosto e não tem substituto.
+> 1. **Semente antes de volume.** A seção 3 ganha uma **Fase 0**: sair de 3 para 60–150
+>    seguidores pela rede real, esta semana. Texto pronto em
+>    [`marketing/instagram/texto-amigos.md`](../marketing/instagram/texto-amigos.md).
+> 2. **Story a 3 seguidores é trabalho jogado fora.** Story não alcança quem não segue.
+>    Os quatro dias de story saem da cadência até a conta passar de 50.
+> 3. **Reel na frente, carrossel atrás.** O carrossel ganha em salvamento — com público.
+>    Aqui deu 10 visualizações e **0 salvamento**, com o CTA “salva pra quando for
+>    escolher”. O reel é o único formato com caminho próprio para quem não segue.
 >
-> #### Enquanto não houver decisão
->
-> A grade é de carrossel e card. Funciona, converte quem chega, mas **não descobre público
-> novo na mesma velocidade** — ver o custo anotado na semana 2. A compensação de curto
-> prazo é a ativação da rede pessoal, não mais volume de post.
+> **O que NÃO mudou:** os pilares (seção 2), os oito roteiros (5), a política de resposta
+> (7) e as regras de preço (10). Nada ali foi desmentido pelo dado — não houve dado
+> suficiente para desmentir.
 
 Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha ·
 **4** transparência · **5** dica de admin.
@@ -248,24 +355,49 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 > sua divulgação pessoal. **Isso torna a ativação da rede (abaixo) não um complemento, e
 > sim o motor da fase.**
 
-### Semana 3 — 07 a 13/12
+### Semana 3 — 07 a 13/12 · **a semana da semente**
+
+> Reescrita em 07/12. Sai o carrossel, saem os stories, entra a Fase 0 (seção 3). Dois
+> reels, porque reel é o único formato que alcança quem não segue.
+>
+> **Ajustada em 08/12.** Os dois reels da semana **já saíram**, os dois em 07/12 — o de
+> 89s de manhã e um de 27s à noite, fora do plano. A cota está cumprida: publicar o R5
+> hoje seria o terceiro reel em trinta horas numa conta de 3 seguidores, que é volume sem
+> semente. O R5 vai para quinta 10/12 e o R6 escorrega para a semana 4. **Os dois reels no
+> ar estão sem legenda** — com hashtag despriorizada, reel sem legenda não entra em busca
+> e não tem CTA; colar as duas é a tarefa de maior retorno desta semana, e não custa
+> gravação nenhuma.
+>
+> **Agendado em 08/12.** O R5 foi gravado e está **agendado para quinta 10/12, 9h**
+> (`PeladaTipos5.mp4`, 22s, 1080×1920), com legenda, no Upload-Post — a mídia já está na
+> fila do agendador, então o arquivo local não precisa ficar onde está. Os cinco tipos
+> ficaram: o que confirma e não vem, o goleiro que reclama da defesa, **o que nunca pagou a
+> mensalidade** (é esse o número 3 do CTA), o que chega no segundo tempo e o coitado que faz
+> o churrasco toda semana. Dois detalhes para o próximo render: o ouro e o navy usados na
+> peça (`#F5B82E` / `#1B365D`) não são os da marca (`#f0a500` / `#1a3a6e`), e a faixa
+> “25–35s” do roteiro original virou 22s — dentro do teto da seção 5, mas vale saber que a
+> peça ficou mais curta do que o plano previa.
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
-| Ter 08/12, 19h | **Reel** R5 (25–35s) | 3 | "Os 5 tipos de jogador que toda pelada tem." | **Marca o número 3 da sua pelada** |
-| Qua 09/12, 19h | **Carrossel** 5 telas — "Como acabar com o caloteiro do grupo (3 jeitos, e nenhum é brigar)" | 5 | "Ninguém gosta de cobrar amigo." | **Salva** |
-| Qui 10/12, 9h | **Reel** R6 (30–40s) | 2 | "Lotou a pelada. E os 4 que ficaram de fora?" | Link na bio |
-| — | **1º reel de teste**: gancho alternativo do R5 — *só com 200+ seguidores; senão vai como reel normal na terça (seção 3)* | 3 | — | — |
-| Ter/Qui/Dom | Stories: sequência **C** (prova social: primeiros clubes) | 4 | — | **Toque no link** |
+| Seg 07/12, 13h40 | **Reel publicado** (89s, sem legenda) · *colar a legenda à mão* | — | — | **Link na bio** |
+| Seg 07/12, 22h08 | **Reel publicado** (27s, sem legenda) · *fora do plano, colar a legenda à mão* | — | — | **Link na bio** |
+| ~~Ter 08/12, 19h~~ | ~~**Reel** R5~~ · **movido para 10/12** — a cota de dois reels da semana já saiu em 07/12 | — | — | — |
+| Seg 08/12 a Qui 10/12 | **Fase 0** — pedido de compartilhamento no grupo da pelada, no Harmonia e nos grupos de quadra | — | — | **Seguir + compartilhar o perfil** |
+| Qui 10/12, 9h | **Reel** R5 — **publicado** 9h em ponto, [reel](https://www.instagram.com/reel/DgxGpoQBvcU/) | 3 | “Toda pelada do Brasil tem esses 5.” | **Marca o número 3 da sua pelada** |
+| Dom 13/12 | **Bloco de produção** — grava os dois reels da semana 4 | — | — | — |
+| Seg 14/12 | **Gate da Fase 0**: passou de 40 seguidores? | — | — | — |
 
 ### Semana 4 — 14 a 20/12 · *primeira revisão de números*
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
-| Ter 15/12, 19h | **Reel** R7 (40–60s) | 4 | "Por que eu fiz esse app, se já existia um." | Link na bio |
-| Qua 16/12, 19h | **Carrossel** 4 telas — "A pelada de fim de ano: como fechar o ano sem perder ninguém" | 5 | "Dezembro mata mais pelada que lesão." | **Salva** |
-| Qui 17/12, 9h | **Reel** R8 (30–45s) | 3 | "O churrasco é sempre do mesmo coitado?" | **Manda pro coitado** |
-| Sex 18/12 | **Revisão dos Insights** (seção 9): trocar os horários pelos seus, eleger os 2 ganchos campeões | — | — | — |
+| Ter 15/12, 19h | **Reel** R6 — **agendado** (33s, com locução e legenda) | 2 | "Lotou a pelada. E os 4 que ficaram de fora?" | Link na bio |
+| Qua 16/12, 19h | **Carrossel** 4 telas — só se a conta passou de 50 seguidores; senão pula | 5 | “Dezembro mata mais pelada que lesão.” | **Salva** |
+| ~~Qui 17/12, 9h~~ | ~~**Reel** R7~~ · **movido para 22/12** — o vídeo ficou pronto em 15/12, e a cota do mês só volta ao cheio em 21/12 | 4 | — | — |
+| Ter 22/12, 19h | **Reel** R7 — **agendado** (`ManifestoApp.mp4`, 31,7s, com áudio e legenda) | 4 | "Cansado de aplicativo enrolado?" | Link na bio |
+| — | ~~**Reel** R8~~ · **movido para a semana 5** — a grade é de dois reels por semana | 3 | "O churrasco é sempre do mesmo coitado?" | **Manda pro coitado** |
+| Sex 18/12 | **Revisão dos Insights** (seção 9): comparar com a linha de base de 07/12; trocar os horários só se houver volume | — | — | — |
 
 ### Semana 5 — 21 a 27/12 · *semana curta, feriado*
 
@@ -313,10 +445,15 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 
 ## 5. Roteiros de reels
 
-**Regras que valem para os oito.**
+**Regras que valem para os doze.**
 
-- **30 a 60 segundos** — é a faixa com melhor taxa de alcance na base da Socialinsider
-  (5,60%) ([Socialinsider](https://www.socialinsider.io/blog/instagram-reels-statistics/)).
+- **20 a 45 segundos enquanto a conta estiver fria.** A faixa de melhor alcance medida é
+  30–60s (5,60% na base da Socialinsider,
+  [Socialinsider](https://www.socialinsider.io/blog/instagram-reels-statistics/)), mas o
+  teto mais baixo da seção 3 vale até 50 seguidores, e **ele manda**. Dois roteiros foram
+  escritos acima dele: o **R7** (40–60s), que fica como exceção porque é a peça de
+  confiança e não cabe em menos, e o **R4** (40–50s), que deve ser fechado em **45s** na
+  edição — a última batida dele é só o CTA.
 - **Vertical 9:16, celular na mão, sem tripé.** Se precisar de equipe, está errado.
 - **Fala a palavra-chave em voz alta** no primeiro segundo ("pelada", "mensalidade",
   "organizar") — o áudio é indexado.
@@ -512,7 +649,41 @@ Isso é de graça no Convocados.
 
 ---
 
+**Montado e agendado em 08/12.** A composição é `R6FilaEspera` no projeto
+Remotion (`src/R6FilaEspera.tsx`), **33s** em 1080×1920, seis cenas na ordem acima,
+com locução. As telas do app não são mockup: saem de
+`marketing/instagram/render-telas.mjs`, que carrega o `css/app.css` de verdade e o
+markup dos templates do `app.js`; nomes e fotos são do clube de demonstração. O
+texto do push é o literal da Edge Function `notify-waitlist-promotion`.
+
+As seis falas estão exportadas em `FALAS`, no topo do arquivo, e em
+`~/Downloads/convocados-r6/locucao-r6.txt`. Cada uma toca dentro da sua cena e é
+cortada no fim dela — só a **duração** de cada cena é escrita no código (lista
+`CENAS`), o início sai da soma, então esticar uma não quebra as outras. Foi o que
+aconteceu aqui: a cena 3 encolheu de 210 para 150 frames porque a locução dela é
+curta, e o reel fechou em 33s em vez de 35s.
+
+---
+
 ### R7 — "Por que eu fiz" · pilar 4 · 40–60s · *confiança*
+
+> **Produzido em 15/12 como `ManifestoApp.mp4`** (31,7s, 1080×1920, com áudio),
+> fora do Remotion. Não é o roteiro abaixo filmado: é um vídeo de anúncio com
+> atores e cenas geradas, mesma tese e mesmos três incômodos, sem rosto do
+> William. Os cartões são `Preço escrito na tela`, `Sorteio grátis pra sempre` e
+> `Gente de verdade`, e o fecho traz escudo, assinatura, `Baixe grátis · Google
+> Play`, domínio e arroba. Passa na régua do §10: "grátis pra sempre" aparece
+> colado no **sorteio**, que é um dos itens que podem ser prometidos para
+> sempre, e não solto sobre o app.
+>
+> **Atenção à camisa da seleção.** Aos ~6s o ator usa camisa da CBF, com escudo
+> e as cinco estrelas. É uniforme licenciado aparecendo em anúncio de produto —
+> risco de marca, não de régua. Se for reaproveitar o vídeo, vale trocar esse
+> plano.
+>
+> As duas outras versões continuam de pé e sem conflito: o roteiro abaixo (rosto
+> na câmera, para quando houver equipamento e tempo) e o **R7b** (texto na tela,
+> montado em `R7bCarta.tsx`, 40s, renderizado mas não publicado).
 
 **Gancho (0–3s):** você sentado na beira do campo, de chuteira, suado.
 Voz: *"Já existia um app de pelada. Eu fiz outro. Vou te contar por quê."*
@@ -543,23 +714,142 @@ Aqui: preço escrito, sorteio de times de graça pra sempre, e eu respondendo to
 
 ---
 
+### R7b — "A carta" · pilar 4 · 30–40s · *confiança, sem rosto e sem voz*
+
+**Mesma tese do R7, outro formato.** Existe porque o R7 pede câmera, tempo e
+disposição de aparecer, e nem sempre os três coincidem. Aqui não há rosto nem
+locução: é texto na tela, trilha baixa, montado no Remotion com os prints que já
+existem. Quando sobrar tempo para gravar, o R7 continua de pé — um não substitui
+o outro, são a mesma peça em dois orçamentos.
+
+**Por que funciona sem rosto.** O formato vira o argumento. A primeira linha
+assume a limitação, e assumir prova a tese melhor do que um vídeo bem produzido
+provaria: um app feito por uma pessoa só tem um vídeo feito por uma pessoa só.
+
+**Não usar voz sintética nesta peça.** Nos outros reels a locução gerada é
+narração de produto e não incomoda. Aqui o conteúdo é "sou uma pessoa de
+verdade" — dizer isso com voz gerada é a única peça do plano em que a ferramenta
+contradiz a mensagem. Sem voz é melhor que com voz falsa.
+
+**Gancho (0–4s):** fundo navy, escudo pequeno, texto entrando.
+**Texto:** `ESSE VÍDEO É SÓ TEXTO.` / `NÃO TENHO EQUIPE PRA FAZER OUTRA COISA.`
+
+| Cena | Imagem | Texto na tela |
+|---|---|---|
+| 1 (0–4s) | Fundo navy, escudo pequeno | `ESSE VÍDEO É SÓ TEXTO.` · `NÃO TENHO EQUIPE PRA FAZER OUTRA COISA.` |
+| 2 (4–11s) | Texto entrando linha a linha | `Eu jogo pelada toda semana.` · `E eu era o cara que organizava: a planilha, a cobrança, o churrasco.` · `Usei o que tinha.` |
+| 3 (11–20s) | Três cartões entrando, um por vez | `O preço não estava na tela.` · `O que era de graça virou pago.` · `Ninguém respondia o que eu perguntava.` |
+| 4 (20–28s) | Preço grande, em ouro | `R$ 39,90/mês pelo clube todo.` · `O sorteio de times é de graça e sempre vai ser.` · `Preço combinado é preço mantido.` |
+| 5 (28–34s) | Prints do app passando | `O resto é o app: presença, fila de espera, mensalidade, campeonato, churrasco.` |
+| 6 (34–40s) | Escudo + CTA | `Tá na Play desde 21 de novembro.` · `Pergunta o que quiser nos comentários.` · `Eu respondo. Eu, não um robô.` |
+
+**Áudio:** só trilha, baixa. Nada de locução — nem gravada, nem gerada.
+**Atenção:** não citar o concorrente pelo nome, como no R7. As três frases da
+cena 4 são as da régua de preço (§10), palavra por palavra.
+**Upgrade barato, se um dia sobrarem quinze minutos:** filmar **só as mãos** — o
+celular na mesa, você mexendo no app, a chuteira do lado. Não precisa de luz nem
+de enquadrar rosto, e dá a textura que texto puro não dá. Entra no lugar das
+cenas 2 e 5, sem reescrever nada.
+**Montagem:** `R7bCarta.tsx` no projeto Remotion, 1200 frames a 30fps.
+**Legenda:**
+```
+Eu jogo pelada e eu era o cara que organizava: a planilha, a cobrança, o churrasco.
+
+Fiz o Convocados porque o que eu usava escondia o preço, cobrou pelo que era de graça e não respondia ninguém.
+
+Aqui o preço está escrito: R$ 39,90/mês pelo clube todo. O sorteio de times é de graça e sempre vai ser. Preço combinado é preço mantido.
+
+Esse vídeo é só texto porque eu não tenho equipe pra fazer outra coisa. É um cara só.
+
+👉 Link na bio. Pergunta o que quiser aqui 👇
+
+#pelada #futebolamador #appdepelada #feitonobrasil
+```
+
+---
+
 ### R8 — "O churrasco" · pilar 3 + 2 · 30–45s
 
 **Gancho (0–3s):** grelha acesa, carne. Voz: *"É sempre o mesmo coitado que faz o
 churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
 
+> **As telas do app já estão geradas** (15/12), em `marketing/instagram/saida/`
+> e copiadas para o `public/` do projeto Remotion: `tela-r8-01-rodizio.png`
+> (cena 3), `tela-r8-02-nota.png` e `tela-r8-03-ranking.png` (cena 4). Gerar de
+> novo: `node marketing/instagram/render-telas.mjs --telas=telas-r8.mjs`.
+>
+> **A locução foi reescrita em 15/12** depois de ouvida: a primeira versão
+> "parecia de velório" e descrevia a tela em vez de vender o que ela resolve.
+> Três coisas mudaram, e valem para os próximos roteiros. **A voz neural lê
+> plano**: sem subir tom e velocidade (`TOM_PADRAO` e `VELOCIDADE_PADRAO` no
+> arquivo de falas, hoje +25Hz e +8%) o anúncio sai fúnebre. **O locutor tem de
+> dizer o nome do produto e a assinatura** — "Convocados: convoca, joga,
+> resenha" agora está na boca dele, não só no cartão do fim. E **"fica escrito
+> de quem é a vez" saiu**: descrevia a interface; "o aplicativo mostra de quem é
+> a vez, e acabou a discussão" diz o que o cliente ganha. A briga do churrasco
+> nunca foi não saber, foi discutir.
+>
+> **A locução está gerada** (15/12), na voz neural `pt-BR-AntonioNeural`,
+> em `marketing/instagram/saida/locucao-r8/` e já copiada para o `public/` do
+> Remotion como `r8-f1.mp3` … `r8-f5.mp3` — uma por cena, na ordem da tabela
+> abaixo. Durações: 3,79s / 5,28s / 6,60s / 6,26s / 9,91s, todas dentro do teto.
+> As falas vivem em
+> `marketing/instagram/locucao-r8.mjs`: mexeu na tabela abaixo, mexa lá, senão a
+> voz diz uma coisa e o texto na tela promete outra. Gerar de novo, ou trocar de
+> voz: `node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs
+> --voz=pt-BR-FranciscaNeural`.
+>
+> A folga encolheu com as falas novas: a cena 5 tem 12s para uma fala de 9,91s,
+> e a 3 tem 7s para 6,60s. Continua cabendo, mas não sobra mais para esticar
+> frase — mexeu numa fala, rode o gerador e confira o teto antes de renderizar.
+>
+> **Agendado para quinta, 17/12, às 19h** (job `1fafc64046854625866149ea172e3450`
+> no Upload-Post, perfil `default`, como Reel compartilhado no feed). Cai entre o
+> R6, que saiu em 15/12, e o ManifestoApp, marcado para 22/12 — a cadência
+> ter-qua-qui do plano, sem dois reels no mesmo dia.
+>
+> **O reel está montado e renderizado** (15/12): composição `R8Churrasco` em
+> `~/Downloads/convocados-video/src/R8Churrasco.tsx`, 38,02s, 1080×1920, em
+> `out/R8Churrasco.mp4`. As cinco cenas seguem as janelas da tabela abaixo
+> (120/210/210/240/360 frames a 30 fps), e as durações saem de `CENAS` no topo
+> do arquivo — esticar uma cena é mudar um número lá, o resto se acerta sozinho.
+>
+> **Com footage do Google Flow** (15/12). Três clipes em `public/`, um por cena
+> de imagem, nenhum repetido: `churras1_grelha.mp4` (grelha e fumaça, cena 1),
+> `churras2_galera.mp4` (a galera comendo e um sofrendo na grelha, cena 2) e
+> `churras3_brinde.mp4` (resenha e brinde final, cena 5). 720×1280 a 24 fps,
+> ~4s cada; sobem para 1080×1920 por `cover` e entram **mudos**, porque o áudio
+> próprio brigaria com a locução. Como cada clipe cobre 4s e as cenas 2 e 5 são
+> mais longas, o vídeo abre a cena e dá lugar ao gráfico, que é onde ficam os
+> números e a chamada — o que precisa ser lido. Texto sobre vídeo leva véu
+> escuro por baixo, senão o branco some na brasa.
+>
+> **O clipe do brinde foi regerado em 15/12 por causa do escudo da CBF.** A
+> primeira versão trazia a camisa da seleção com o brasão e as cinco estrelas, à
+> mostra quase o clipe inteiro — marca registrada de terceiro em vídeo de
+> divulgação. A troca custou uma geração e nada mais: mesmo nome de arquivo,
+> mesma duração, nenhuma linha de código mexida.
+>
+> **O que funcionou no prompt, para a próxima vez:** pedir **camiseta lisa de cor
+> sólida**, nomeando as cores, e fechar com uma lista de "não incluir" (camisa de
+> futebol, uniforme, escudo, brasão, estrelas, bandeira, marca, logotipo, texto
+> na roupa). Pedir "camisa de time genérica" não resolve — o modelo inventa um
+> escudo do mesmo jeito, e inventar escudo de time é o que ele faz de melhor.
+> Vale conferir ampliado o peito das camisas de todo clipe com gente antes de
+> montar: os outros dois do R8 passaram limpos, com avental e camisas lisas.
+
 | Cena | Imagem | Fala / texto na tela |
 |---|---|---|
 | 1 (0–4s) | Grelha, carne, fumaça | `É SEMPRE O MESMO, NÉ?` |
-| 2 (4–11s) | Roda de gente comendo, uma pessoa só na grelha | *"Um compra, um assa, e doze comem. Toda semana."* |
-| 3 (11–18s) | Tela do app: aba Churrasco com o rodízio | *"O Convocados tem o rodízio do churrasco. Fica escrito de quem é a vez."* `CHURRASCO` |
-| 4 (18–26s) | Tela da nota do churrasco | *"E depois o grupo dá nota. Anônimo — então vai ter nota baixa."* `NOTA DO CHURRASCO` |
-| 5 (26–38s) | Volta pra grelha, rindo | *"Pelada não é só jogo. Manda pro coitado que fez o churrasco das últimas cinco."* |
+| 2 (4–11s) | Roda de gente comendo, uma pessoa só na grelha | *"Um compra, um assa… e doze comem. Toda santa semana."* |
+| 3 (11–18s) | Tela do app: aba Churrasco com o rodízio | *"No Convocados tem rodízio. O aplicativo mostra de quem é a vez, e acabou a discussão."* `CHURRASCO` |
+| 4 (18–26s) | Tela da nota do churrasco | *"E depois o grupo dá nota. Anônima, hein? Então prepara o coração."* `NOTA DO CHURRASCO` |
+| 5 (26–38s) | Volta pra grelha, rindo | *"Pelada não é só jogo. Convocados: convoca, joga, resenha. Manda pro coitado que fez o churrasco das últimas cinco."* |
 
 **Áudio:** música de tendência, animada.
 **Legenda:**
 ```
-Rodízio do churrasco escrito, de quem é a vez da próxima — e o grupo dando nota depois (anônimo, então prepara o coração).
+O app mostra de quem é a vez do churrasco, e acabou a discussão. Depois o grupo dá nota — anônima, então prepara o coração.
 
 Pelada não é só o jogo. O Convocados organiza o resto também.
 
@@ -567,6 +857,1125 @@ Pelada não é só o jogo. O Convocados organiza o resto também.
 🔥 Manda pro coitado que fez o churrasco das últimas cinco.
 
 #pelada #churrasco #futebolamador #resenha
+```
+
+---
+
+### A série do admin — R9 a R12
+
+**Por que estas quatro são diferentes das oito de cima.** R1 a R8 falam com o jogador: a
+dor é do grupo. R9 a R12 falam com **quem administra** — é ele que decide, que apanha e
+que instala. São peças de alta intenção e alcance frio baixo: rendem pouca visualização e
+muita **conversa no comentário**, que é onde um admin se reconhece. Não troque uma delas
+por uma de alcance esperando os dois efeitos.
+
+Duas cruzam com peças que já existem, e nenhuma substitui:
+
+| Nova | Cruza com | O que muda |
+|---|---|---|
+| R11 — O caixa | R2 — O comprovante | R2 é o **jogador** mandando o print; R11 é o **admin** olhando o caixa que aquele print encheu |
+| R12 — De quem é a vez | R8 — O churrasco | R8 é a piada do coitado da grelha; R12 é o **rodízio montado uma vez**, e o app lembrando por você |
+
+**Nunca grave as quatro na mesma semana.** São do mesmo registro e cansam. O encaixe é
+uma por semana, alternando com uma peça de alcance frio (R5, R8) na outra data.
+
+---
+
+### R9 — "Abre sozinha" · pilar 1 · 30–40s · *admin*
+
+**Gancho (0–3s):** o relógio do celular virando 21:00 numa segunda. Voz: *"Toda segunda,
+nove da noite, alguém tem que abrir a lista da pelada."*
+**Texto na tela:** `21h00 DE SEGUNDA`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–3s) | Relógio do celular virando 21:00 | `21h00 DE SEGUNDA` |
+| 2 (3–10s) | Grupo do WhatsApp: "abriu?", "abre aí", "tô esperando" | *"Se esse alguém esquece, o grupo cobra. Se abre atrasado, reclamam. Se abre cedo, lota antes de todo mundo ver."* |
+| 3 (10–16s) | Tela do app: novo jogo — data, hora, máximo de jogadores | *"No Convocados você marca o jogo uma vez: data, hora e quantas vagas."* `14 VAGAS` |
+| 4 (16–24s) | Marcando "Abrir inscrições automaticamente no horário" e escolhendo segunda, 21h | *"E deixa marcado a hora que abre."* `ABRE SOZINHA · SEG 21:00` |
+| 5 (24–33s) | Celular largado na mesa; a notificação chega sozinha: "Inscrições abertas ⚽" | *"Na segunda, nove da noite, o app abre e avisa o grupo. Você pode estar dormindo."* |
+| 6 (33–40s) | Rosto, câmera na mão | *"Marcar o jogo e agendar a abertura são de graça. Manda pro cara que abre a lista da sua pelada."* |
+
+**Áudio:** voz original; música instrumental baixa (−18 dB).
+**Variante que vale gravar depois:** o clube que usa **presença automática** — o jogo abre
+e os fixos **já entram confirmados**; quem não vai é que avisa. A notificação muda para
+*"Jogo aberto ⚽ — quem é fixo já está no jogo. Não vai? Avise no app."* É outro reel, não
+uma cena a mais: misturar os dois modos num vídeo só confunde quem nunca viu o app.
+**Por que dá para dizer "de graça":** marcar o jogo, confirmar, a fila de espera e
+**agendar a abertura** são Free por desenho — é a régua "diversão no Free, controle no
+Pro" do `CLAUDE.md`. Não estique isso para o resto.
+**Legenda:**
+```
+Abrir a lista da pelada toda segunda às 21h é tarefa de alguém — e esse alguém sempre esquece. No Convocados você agenda a abertura e o app avisa o grupo sozinho.
+
+Marcar o jogo, agendar a abertura e a fila de espera são de graça.
+
+👉 Link na bio.
+📲 Manda pro cara que abre a lista da sua pelada. É pra ele que eu fiz.
+
+#pelada #futebolamador #appdepelada #organizarpelada
+```
+
+---
+
+### R10 — "Quem tá devendo joga?" · pilar 1 + 2 · 35–45s · **a peça de comentário**
+
+**Gancho (0–4s):** rosto, direto na câmera, sem introdução. Voz: *"Na sua pelada, quem tá
+devendo a mensalidade joga?"*
+**Texto na tela:** `QUEM TÁ DEVENDO JOGA?`
+
+Esta é a única das quatro desenhada para **comentário**, não para envio. A pergunta divide
+qualquer grupo de pelada, e é a resposta do comentário que carrega o vídeo.
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Rosto, direto na câmera | `QUEM TÁ DEVENDO JOGA?` |
+| 2 (4–10s) | Grupo do WhatsApp, a cobrança constrangida rolando | *"Porque alguém tem que falar. E quem fala vira o chato da pelada."* |
+| 3 (10–17s) | Tela: "Regra para inadimplentes", as três opções lado a lado | *"O Convocados não decide isso por você. Ele te dá três."* `SEM BLOQUEIO · PARCIAL · TOTAL` |
+| 4 (17–28s) | Zoom em cada opção, uma por vez | *"Sem bloqueio: só fica marcado quem tá devendo. Parcial: quem tá devendo não entra, mas quem já tava confirmado fica. Total: não entra e sai da lista — a vaga vai pra fila."* |
+| 5 (28–36s) | Toque em "Quem está em dia tem preferência na fila de espera" | *"E tem o meio-termo: ninguém é barrado, mas quando abre vaga, quem tá em dia entra na frente."* |
+| 6 (36–44s) | Rosto | *"Só vale depois do vencimento, e o admin sempre pode pôr quem ele quiser. Qual dessas é a da sua pelada? Comenta — e manda pro grupo, que isso aí vai dar pano."* |
+
+**Áudio:** **só voz.** É uma pergunta, não um clipe.
+**Atenção de gravação:** não mostre nome de inadimplente real — nem borrado, nem de
+relance na rolagem. Use o clube de teste. Isto é dado pessoal e financeiro de terceiro, a
+pior combinação possível de vazar.
+**O que não dizer:** que o app "cobra" ou "bloqueia o devedor". Ele aplica a regra que o
+clube escolheu, **só depois do vencimento**, e o administrador nunca é bloqueado. Quem for
+isento — goleiro que não paga, perfil só do churrasco — nunca entra na conta.
+**Resposta pronta para o comentário que vai aparecer** ("isso é ruim, vai afastar gente"):
+*"Por isso são três opções e o padrão é a mais leve — sem bloqueio. Tem clube que só quer
+ver quem tá devendo, e tem clube que precisa da vaga. A regra é do grupo, não minha."*
+**Legenda:**
+```
+Mensalidade atrasada na pelada: quem tá devendo joga? No Convocados a regra é sua — sem bloqueio, bloqueio parcial ou total — e só passa a valer depois do vencimento.
+
+Tem também o meio-termo: ninguém barrado, mas quem está em dia entra na frente quando abre vaga.
+
+👉 Link na bio.
+💬 Comenta qual é a regra da sua pelada. Essa discussão existe em todo grupo.
+
+#pelada #mensalidade #futebolamador #organizarpelada
+```
+
+---
+
+### R11 — "O caixa" · pilar 2 · 35–45s · **o diferencial, lado admin**
+
+**Gancho (0–4s):** um caderninho ou o bloco de notas do celular com contas de pelada
+rabiscadas. Voz: *"Quanto tem no caixa da sua pelada agora?"*
+**Texto na tela:** `QUANTO TEM NO CAIXA?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Caderninho/bloco de notas com contas rabiscadas | `QUANTO TEM NO CAIXA?` |
+| 2 (4–10s) | Rolagem no grupo: prints de comprovante soltos entre mensagens | *"Se a resposta é 'tenho que somar', isso não é um caixa. É um palpite."* |
+| 3 (10–17s) | Tela Financeiro: saldo em caixa, entradas e saídas do mês, em atraso | *"Saldo, o que entrou, o que saiu e quem tá em atraso. Uma tela."* `SALDO EM CAIXA` |
+| 4 (17–23s) | Novo lançamento: despesa — aluguel da quadra | *"Aluguel da quadra, bola nova, água: você lança e sai do saldo."* |
+| 5 (23–33s) | **Sem corte.** Comprovante compartilhado do app do banco direto para o Convocados; o status vira Pago | *"E a entrada se lança sozinha. O jogador compartilha o comprovante do banco aqui dentro, e o app lê: valor, quem recebeu, data."* `BAIXA AUTOMÁTICA` |
+| 6 (33–39s) | Zoom no identificador da transação no comprovante | *"E confere o identificador do PIX. O mesmo comprovante não passa duas vezes."* `MESMO PRINT, 2× = NÃO` |
+| 7 (39–45s) | Rosto | *"Manda pro tesoureiro do seu grupo."* · rodapé `Alguns recursos fazem parte do plano Pro.` |
+
+**Áudio:** **só voz**, sem música. É a peça de credibilidade, igual à R2.
+> **A cena 4 mudou na gravação, e para melhor.** A fala dizia "marca pago e já
+> lança no caixa". A tela não faz isso: marcar como pago e lançar no caixa são
+> dois passos, e o app avisa em letra miúda que *"está marcado como pago, mas o
+> dinheiro não entrou no saldo"*. Em vez de maquiar, a peça virou essa separação
+> em argumento — ela é justamente o que faz a cena 6 existir, porque a diferença
+> que o app explica é o dinheiro que está marcado e ainda não entrou. A frase do
+> app aparece em tamanho de ler, entre aspas, com o painel por baixo como prova.
+>
+> **A regra que fica:** fala de reel se confere na tela antes de virar locução. O
+> servidor de demonstração existe para isso, e custa um comando.
+
+**A cena 6 é a razão de existir deste reel.** "O app lê o comprovante" qualquer um promete;
+"o mesmo print não passa duas vezes" é específico, verificável e ninguém mais diz. Se
+precisar cortar o vídeo, corte a 4, nunca a 6.
+**Atenção de gravação:**
+- Comprovante de **teste**, sempre. Valor e nome de terceiro cobertos, inclusive na
+  pré-visualização do app do banco.
+- O caminho "compartilhar direto do banco" é **Android**. No iPhone o caminho é copiar no
+  banco e tocar em **"Colar comprovante"** no app — se gravar com iPhone, grave o Colar,
+  não invente a folha de compartilhamento.
+- Pode dizer, e é verdade: **a imagem do comprovante não fica guardada.**
+**O que não dizer, em nenhuma hipótese:** que o PIX com IA é grátis, ou de graça, ou grátis
+para sempre. É o gancho do Pro. A frase é a da seção 10, literal: *"hoje tá liberado pra
+quem está começando com a gente"*.
+**Legenda:**
+```
+Controle financeiro de pelada: saldo em caixa, o que entrou, o que saiu e quem tá em atraso, numa tela só. No Convocados o jogador manda o comprovante do PIX e a entrada se lança sozinha.
+
+O app confere valor, beneficiário, data e o identificador da transação — o mesmo comprovante não passa duas vezes.
+
+O financeiro faz parte do Pro: R$ 39,90/mês pelo clube todo.
+
+👉 Link na bio.
+📲 Manda pro tesoureiro do seu grupo. Ele soma isso na mão hoje.
+
+#pelada #mensalidade #futebolamador #appdepelada
+```
+
+---
+
+### R12 — "De quem é a vez" · pilar 3 + 1 · 35–45s · *admin*
+
+**Gancho (0–4s):** grelha apagada, carne na bancada, ninguém por perto. Voz: *"De quem é o
+churrasco da semana que vem?"*
+**Texto na tela:** `DE QUEM É A VEZ?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Grelha apagada, carne na bancada | `DE QUEM É A VEZ?` |
+| 2 (4–11s) | Grupo: "acho que é do Marcão", "não, eu fiz mês passado", "foi o Léo" | *"Toda semana essa conversa. E sempre tem um que jura que já fez."* |
+| 3 (11–19s) | Tela: montando o rodízio, as duplas em sequência | *"Você monta as duplas uma vez e diz em que semana começa."* `RODÍZIO DO CHURRASCO` |
+| 4 (19–25s) | Tela do jogo, com a dupla da vez em destaque | *"Pronto. O app diz de quem é a vez, toda semana, sem ninguém puxar assunto."* |
+| 5 (25–31s) | Número ímpar de integrantes, e o "Grupo" entrando como par | *"Sobrou um sem dupla? O grupo inteiro vira o par dele."* `SOBROU UM = O GRUPO` |
+| 6 (31–38s) | Tela da nota do churrasco | *"E no dia seguinte todo mundo dá nota. Anônimo. Prepara o coração."* |
+| 7 (38–45s) | Volta pra grelha, rindo | *"Manda no grupo e vê quem reclama primeiro. É esse que tá devendo churrasco."* |
+
+**Áudio:** música de tendência, animada — mesma pegada da R8.
+**Atenção de gravação:**
+- A palavra na tela é **Churrasco**. "Carnê" é nome interno e **não aparece para o
+  usuário** — mas aparece no código e na branch do Harmonia, então confira o print antes
+  de publicar. Um frame escrito "carnê" num reel do Convocados é erro de produto, não de
+  edição.
+- **Não filme o ranking das duplas** prometendo "ciclo atual do rodízio". O recorte do
+  ranking tem uma pendência conhecida (está nas Pendências do `CLAUDE.md`) e o cartão pode
+  mostrar mais jogos do que o texto promete. Filme o rodízio e a nota, que estão certos.
+- **Não prometa que a média acompanha a dupla.** Trocar um integrante cria uma dupla nova,
+  e ela recomeça do zero no ranking. É o comportamento real; dizer o contrário vira
+  reclamação.
+**Vale dizer, e diferencia:** no churrasco **qualquer integrante do clube vota**, tenha
+confirmado o jogo ou não — quem foi só comer vota igual. A janela é das 23h do dia do jogo
+às 12h do dia seguinte.
+**Legenda:**
+```
+Rodízio do churrasco da pelada: você monta as duplas uma vez e o app diz de quem é a vez, toda semana. Acabou o "eu já fiz mês passado".
+
+Número ímpar? Quem sobrar tem o grupo inteiro como dupla. E no dia seguinte todo mundo dá nota, anônimo.
+
+👉 Link na bio.
+🔥 Manda no grupo e vê quem reclama primeiro.
+
+#pelada #churrasco #futebolamador #resenha
+```
+
+### R13 — "E o caixa, como tá?" · pilar 2 · ~70s · **o Financeiro no celular e no computador**
+
+> **Peça do recurso novo**, a tela do Financeiro no computador, no ar desde 24/12 na
+> v1.230.0. Não substitui a **R11**, que é a mesma aba no celular e tem o PIX com IA
+> como razão de existir. Esta é a outra metade: a R11 mostra o dinheiro **entrando**
+> sozinho, a R13 mostra o admin **prestando conta** dele. Se for produzir as duas,
+> produza a R11 primeiro — a baixa automática é o diferencial mais forte.
+
+**Gancho (0–4s):** o celular na mão, o grupo do zap rolando com prints de comprovante
+soltos. Voz: *"Você cuida do dinheiro da pelada. E se alguém pedir a conta?"*
+**Texto na tela:** `E SE PEDIREM A CONTA?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4,7s) | `discussao.mp4` — a roda cobrando na beira da quadra | *"Aí alguém solta no grupo: e o caixa, como é que tá?"* `E O CAIXA, COMO É QUE TÁ?` · selo `SEMPRE TEM UM QUE PERGUNTA` |
+| 2 (4,7–10,0s) | `c1_planilha.mp4` — o tesoureiro à noite, mão na cara, planilha no notebook | *"E lá vai você, domingo à noite, atrás de um comprovante de meses atrás."* `ATRÁS DE UM COMPROVANTE DE MESES ATRÁS` |
+| 3 (10,0–16,4s) | `comemoracao.mp4` atrás; o caixa do jogador em moldura de celular | *"No Convocados, o clube inteiro vê o caixa pelo celular. Ninguém te pede print."* `O CLUBE INTEIRO VÊ O CAIXA` · selo `NINGUÉM TE PEDE PRINT` |
+| 4 (16,4–24,4s) | A tabela do ano no computador, em três tomadas | *"E você, que administra, abre no computador e vê o ano inteiro numa tela só: quem pagou e quem não pagou, mês a mês."* `E QUEM ADMINISTRA VÊ O ANO INTEIRO` |
+| 5 (24,4–33,1s) | Recorte do extrato do jogador com as linhas `PIX-IA` ao lado das `manual` | *"Quem paga por PIX nem te dá trabalho: manda o comprovante no aplicativo, a inteligência artificial lê, e a entrada cai no caixa sozinha."* `A ENTRADA CAI SOZINHA` · selo `SEM VOCÊ CONFERIR NADA` |
+| 6 (33,1–39,8s) | O mês em aberto; depois o carimbo `Pago fora do caixa` e o botão de ouro `Lançar no caixa` | *"Quem pagou na mão você marca ali mesmo. E o saldo só muda quando você lança no caixa."* `VOCÊ MARCA ALI MESMO` · selo `O SALDO SÓ MUDA QUANDO VOCÊ LANÇA` |
+| 7 (39,4–48,8s) | O campo do extrato do banco, depois o aviso da diferença | *"No fim do mês você digita o saldo do banco. E se não bater, ele não fica calado: é o mesmo valor dos pagos que você ainda não lançou."* `E QUANDO NÃO BATE?` · selo `ELE DIZ O PORQUÊ` |
+| 8 (48,8–53,7s) | `churras3_brinde.mp4` | *"Convocados. Convoca, joga, resenha."* `CONVOCA. JOGA. RESENHA.` |
+| 9 (53,7–61,2s) | Dois cartões: Google Play e, embaixo, o caminho do iPhone | *"No Android, está no Google Play. E no iPhone, é só abrir no navegador e adicionar à tela de início."* `NOS DOIS, SEM MISTÉRIO` |
+| 10 (61,7–68,4s) | Escudo, o plano e o preço em ouro, CTA. Os três primeiros segundos são **sem voz**: é o tempo de ler o cartão | *"Manda pro tesoureiro do seu grupo."* (só isso na voz) · na tela `O financeiro faz parte do Pro` · `R$ 39,90/mês` · `pelo clube todo` |
+
+**Áudio:** **só voz**, sem música. É a peça de credibilidade — música a enfraquece.
+**Atenção de gravação:** cobrir valor e nome de terceiro. Use um comprovante de teste.
+**Legenda:**
+```
+Conferir comprovante de mensalidade de pelada na mão é a parte mais chata de organizar. No Convocados o jogador manda o comprovante do PIX e o app lê e dá baixa sozinho.
+
+Você abre e vê quem tá em dia. Pronto.
+
+👉 Link na bio.
+📲 Manda pro tesoureiro do seu grupo.
+
+#pelada #mensalidade #futebolamador #appdepelada
+```
+
+---
+
+### R3 — "O sorteio" · pilar 2 · 30–40s · *o que é grátis*
+
+**Gancho (0–3s):** duas mãos puxando o mesmo colete. Voz: *"Sorteio de time é onde a
+pelada começa a brigar."*
+**Texto na tela:** `TIME DESBALANCEADO = RESENHA RUIM`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–3s) | Disputa de colete / roda de jogadores escolhendo | `TODA PELADA BRIGA POR ISSO` |
+| 2 (3–8s) | Papel ou zap: times escritos na mão, rabiscados | *"Alguém sorteia, alguém reclama, alguém sai."* |
+| 3 (8–15s) | Tela do app: lista de convocados → botão de sorteio | *"No Convocados você aperta um botão."* |
+| 4 (15–22s) | **Sem corte.** Times aparecendo, equilibrados por posição, duplas fixas mantidas | *"Ele sorteia pelo equilíbrio, respeita goleiro e mantém dupla fixa."* `EQUILIBRADO POR POSIÇÃO` |
+| 5 (22–28s) | Botão de compartilhar → times caindo no grupo do zap | *"E joga pronto no grupo."* |
+| 6 (28–38s) | Rosto, campo ao fundo | *"E o sorteio é, e sempre vai ser, de graça. Manda no grupo da sua pelada."* |
+
+**Áudio:** música de tendência + voz. Esta aceita trilha.
+**Legenda:**
+```
+Sortear time de pelada sem ninguém reclamar: equilíbrio por posição, goleiro na conta, dupla fixa respeitada — e o time pronto no grupo do zap.
+
+O sorteio de times no Convocados é, e sempre vai ser, de graça.
+
+👉 Link na bio.
+⚽ Manda no grupo da sua pelada.
+
+#pelada #sorteiodetimes #futebolamador #appdepelada
+```
+
+---
+
+### R4 — "23h47" · pilar 1 · 40–50s · *a peça mais mandável*
+
+**Gancho (0–3s):** tela de celular no escuro, 23h47 no relógio, notificações
+empilhando. Voz: *"Vinte e três e quarenta e sete. E você ainda tá contando gente."*
+**Texto na tela:** `23:47`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Celular no escuro, 23h47, grupo com 87 não lidas | `23:47` · `87 MENSAGENS NÃO LIDAS` |
+| 2 (4–12s) | Rolagem do grupo: "vou", "acho que vou", "se der vou", "tô fora", "vou levar um amigo" | *"'Vou', 'acho que vou', 'se der eu vou'. Conta isso aí."* |
+| 3 (12–18s) | Caderno ou notas do celular, riscos e números | *"E o goleiro? Confirmou dois goleiros ou dois zagueiros?"* |
+| 4 (18–24s) | **Corte seco.** Tela do Convocados: convocação aberta com números | *"Ou você abre e já tá contado."* `12/14 LINHA · 2/2 GOL` |
+| 5 (24–32s) | Lotando → o próximo entra na fila de espera | *"Lotou? O próximo entra na fila. Desistiu alguém? O app promove e avisa."* |
+| 6 (32–42s) | Rosto, meia-luz | *"Você não precisa ser o secretário da pelada. Link na bio — e manda pro admin do seu grupo, porque ele tá acordado agora fazendo isso."* |
+
+**Áudio:** só voz, tom baixo, quase cúmplice.
+**Legenda:**
+```
+Quem organiza pelada conhece o 23h47: contando quem confirmou no grupo do zap, no meio de 87 mensagens.
+
+Confirmação de presença, vaga de goleiro e fila de espera automática no Convocados — e isso é de graça.
+
+👉 Link na bio.
+📲 Manda pro admin do seu grupo. Ele tá acordado agora fazendo isso.
+
+#pelada #futebolamador #organizarpelada #appdepelada
+```
+
+---
+
+### R5 — "Os 5 tipos" · pilar 3 · 25–35s · *alcance frio*
+
+**Gancho (0–3s):** você de costas apontando pro campo. Voz: *"Os cinco jogadores que
+toda pelada do Brasil tem."* **Texto:** `TODA PELADA TEM ESSES 5`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–3s) | Campo, apontando | `TODA PELADA TEM ESSES 5` |
+| 2 (3–8s) | Corte rápido | `1. O QUE CONFIRMA E NÃO VEM` |
+| 3 (8–13s) | Corte rápido | `2. O GOLEIRO QUE RECLAMA DA DEFESA` |
+| 4 (13–18s) | Corte rápido | `3. O QUE NUNCA PAGOU A MENSALIDADE` |
+| 5 (18–23s) | Corte rápido | `4. O QUE CHEGA NO SEGUNDO TEMPO` |
+| 6 (23–28s) | Corte rápido | `5. O COITADO QUE FAZ O CHURRASCO TODA SEMANA` |
+| 7 (28–34s) | Rosto, rindo | *"O número 3 tem nome. Marca ele aí embaixo."* `MARCA O NÚMERO 3` |
+
+**Áudio:** música de tendência, corte no beat.
+**Observação:** esta é a peça de alcance do plano. Não enfia o app no meio — só a
+assinatura `@convocados.app` no canto. O produto entra pelo perfil.
+**Legenda:**
+```
+Os 5 jogadores que toda pelada tem. O número 3 você já sabe quem é.
+
+(Se você é o admin que cobra o número 3 todo mês: tem um app pra isso. Link na bio.)
+
+⚽ Marca o número 3 da sua pelada.
+
+#pelada #futebolamador #resenha #peladadefimdesemana
+```
+
+---
+
+### R6 — "A fila de espera" · pilar 2 · 30–40s
+
+**Gancho (0–3s):** celular mostrando convocação lotada. Voz: *"Lotou a pelada. Agora
+vem a pior parte de organizar."* **Texto:** `LOTOU. E OS 4 QUE FICARAM DE FORA?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Convocação cheia: 14/14 | `14/14 · LOTOU` |
+| 2 (4–11s) | Grupo do zap: "e eu?", "me avisa se vagar", "fiquei de fora de novo" | *"Quatro na espera. E quem desistir na véspera, quem avisa os quatro? Você."* |
+| 3 (11–18s) | Tela do app: fila de espera com ordem de chegada | *"No Convocados a fila é automática, por ordem de chegada."* `FILA DE ESPERA` |
+| 4 (18–26s) | Alguém cancela → o primeiro da fila é promovido → push na tela | *"Desistiu um? O próximo sobe e recebe o aviso. Você não faz nada."* |
+| 5 (26–36s) | Rosto | *"Isso é de graça. Link na bio — e manda pro admin que ainda avisa um por um no particular."* |
+
+**Áudio:** só voz, ou trilha baixa.
+**Legenda:**
+```
+Fila de espera de pelada automática: lotou, entrou na fila; desistiu alguém, o próximo sobe e recebe o aviso no celular. Por ordem de chegada, sem você mexer.
+
+Isso é de graça no Convocados.
+
+👉 Link na bio.
+📲 Manda pro admin que ainda avisa um por um no particular.
+
+#pelada #futebolamador #organizarpelada #appdepelada
+```
+
+---
+
+**Montado e agendado em 08/12.** A composição é `R6FilaEspera` no projeto
+Remotion (`src/R6FilaEspera.tsx`), **33s** em 1080×1920, seis cenas na ordem acima,
+com locução. As telas do app não são mockup: saem de
+`marketing/instagram/render-telas.mjs`, que carrega o `css/app.css` de verdade e o
+markup dos templates do `app.js`; nomes e fotos são do clube de demonstração. O
+texto do push é o literal da Edge Function `notify-waitlist-promotion`.
+
+As seis falas estão exportadas em `FALAS`, no topo do arquivo, e em
+`~/Downloads/convocados-r6/locucao-r6.txt`. Cada uma toca dentro da sua cena e é
+cortada no fim dela — só a **duração** de cada cena é escrita no código (lista
+`CENAS`), o início sai da soma, então esticar uma não quebra as outras. Foi o que
+aconteceu aqui: a cena 3 encolheu de 210 para 150 frames porque a locução dela é
+curta, e o reel fechou em 33s em vez de 35s.
+
+---
+
+### R7 — "Por que eu fiz" · pilar 4 · 40–60s · *confiança*
+
+> **Produzido em 15/12 como `ManifestoApp.mp4`** (31,7s, 1080×1920, com áudio),
+> fora do Remotion. Não é o roteiro abaixo filmado: é um vídeo de anúncio com
+> atores e cenas geradas, mesma tese e mesmos três incômodos, sem rosto do
+> William. Os cartões são `Preço escrito na tela`, `Sorteio grátis pra sempre` e
+> `Gente de verdade`, e o fecho traz escudo, assinatura, `Baixe grátis · Google
+> Play`, domínio e arroba. Passa na régua do §10: "grátis pra sempre" aparece
+> colado no **sorteio**, que é um dos itens que podem ser prometidos para
+> sempre, e não solto sobre o app.
+>
+> **Atenção à camisa da seleção.** Aos ~6s o ator usa camisa da CBF, com escudo
+> e as cinco estrelas. É uniforme licenciado aparecendo em anúncio de produto —
+> risco de marca, não de régua. Se for reaproveitar o vídeo, vale trocar esse
+> plano.
+>
+> As duas outras versões continuam de pé e sem conflito: o roteiro abaixo (rosto
+> na câmera, para quando houver equipamento e tempo) e o **R7b** (texto na tela,
+> montado em `R7bCarta.tsx`, 40s, renderizado mas não publicado).
+
+**Gancho (0–3s):** você sentado na beira do campo, de chuteira, suado.
+Voz: *"Já existia um app de pelada. Eu fiz outro. Vou te contar por quê."*
+**Texto:** `POR QUE EU FIZ OUTRO APP DE PELADA`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Beira do campo, chuteira na mão | `POR QUE EU FIZ OUTRO APP DE PELADA` |
+| 2 (4–14s) | Mesma cena, falando | *"Eu jogo pelada. E eu era o cara que organizava: a planilha, a cobrança, o churrasco. Usei o que tinha."* |
+| 3 (14–26s) | Falando, mais sério | *"Três coisas me incomodaram. O preço não estava na tela, estava num WhatsApp. Coisa que era de graça virou paga. E ninguém respondia o que eu perguntava."* |
+| 4 (26–40s) | Falando | *"Então o Convocados tem o preço escrito, o sorteio de times é de graça e sempre vai ser — e eu respondo todo comentário e toda DM. Eu, não um robô."* |
+| 5 (40–52s) | Tela do app rapidinho, volta pro rosto | *"O resto é o app: presença, fila de espera, mensalidade que se confere sozinha, campeonato, churrasco."* |
+| 6 (52–58s) | Rosto | *"Tá na Play. Pergunta o que quiser nos comentários — eu respondo."* |
+
+**Áudio:** só voz. Som ambiente de campo é bem-vindo.
+**Atenção:** não citar o concorrente pelo nome. Nunca
+([marca-comunicacao.md](marca-comunicacao.md), seção 3).
+**Legenda:**
+```
+Eu jogo pelada e eu era o cara que organizava. Fiz o Convocados porque o que existia escondia o preço, cobrou pelo que era de graça e não respondia ninguém.
+
+Aqui: preço escrito, sorteio de times de graça pra sempre, e eu respondendo todo comentário.
+
+👉 Link na bio. Pergunta o que quiser aqui 👇
+
+#pelada #futebolamador #appdepelada #feitonobrasil
+```
+
+---
+
+### R7b — "A carta" · pilar 4 · 30–40s · *confiança, sem rosto e sem voz*
+
+**Mesma tese do R7, outro formato.** Existe porque o R7 pede câmera, tempo e
+disposição de aparecer, e nem sempre os três coincidem. Aqui não há rosto nem
+locução: é texto na tela, trilha baixa, montado no Remotion com os prints que já
+existem. Quando sobrar tempo para gravar, o R7 continua de pé — um não substitui
+o outro, são a mesma peça em dois orçamentos.
+
+**Por que funciona sem rosto.** O formato vira o argumento. A primeira linha
+assume a limitação, e assumir prova a tese melhor do que um vídeo bem produzido
+provaria: um app feito por uma pessoa só tem um vídeo feito por uma pessoa só.
+
+**Não usar voz sintética nesta peça.** Nos outros reels a locução gerada é
+narração de produto e não incomoda. Aqui o conteúdo é "sou uma pessoa de
+verdade" — dizer isso com voz gerada é a única peça do plano em que a ferramenta
+contradiz a mensagem. Sem voz é melhor que com voz falsa.
+
+**Gancho (0–4s):** fundo navy, escudo pequeno, texto entrando.
+**Texto:** `ESSE VÍDEO É SÓ TEXTO.` / `NÃO TENHO EQUIPE PRA FAZER OUTRA COISA.`
+
+| Cena | Imagem | Texto na tela |
+|---|---|---|
+| 1 (0–4s) | Fundo navy, escudo pequeno | `ESSE VÍDEO É SÓ TEXTO.` · `NÃO TENHO EQUIPE PRA FAZER OUTRA COISA.` |
+| 2 (4–11s) | Texto entrando linha a linha | `Eu jogo pelada toda semana.` · `E eu era o cara que organizava: a planilha, a cobrança, o churrasco.` · `Usei o que tinha.` |
+| 3 (11–20s) | Três cartões entrando, um por vez | `O preço não estava na tela.` · `O que era de graça virou pago.` · `Ninguém respondia o que eu perguntava.` |
+| 4 (20–28s) | Preço grande, em ouro | `R$ 39,90/mês pelo clube todo.` · `O sorteio de times é de graça e sempre vai ser.` · `Preço combinado é preço mantido.` |
+| 5 (28–34s) | Prints do app passando | `O resto é o app: presença, fila de espera, mensalidade, campeonato, churrasco.` |
+| 6 (34–40s) | Escudo + CTA | `Tá na Play desde 21 de novembro.` · `Pergunta o que quiser nos comentários.` · `Eu respondo. Eu, não um robô.` |
+
+**Áudio:** só trilha, baixa. Nada de locução — nem gravada, nem gerada.
+**Atenção:** não citar o concorrente pelo nome, como no R7. As três frases da
+cena 4 são as da régua de preço (§10), palavra por palavra.
+**Upgrade barato, se um dia sobrarem quinze minutos:** filmar **só as mãos** — o
+celular na mesa, você mexendo no app, a chuteira do lado. Não precisa de luz nem
+de enquadrar rosto, e dá a textura que texto puro não dá. Entra no lugar das
+cenas 2 e 5, sem reescrever nada.
+**Montagem:** `R7bCarta.tsx` no projeto Remotion, 1200 frames a 30fps.
+**Legenda:**
+```
+Eu jogo pelada e eu era o cara que organizava: a planilha, a cobrança, o churrasco.
+
+Fiz o Convocados porque o que eu usava escondia o preço, cobrou pelo que era de graça e não respondia ninguém.
+
+Aqui o preço está escrito: R$ 39,90/mês pelo clube todo. O sorteio de times é de graça e sempre vai ser. Preço combinado é preço mantido.
+
+Esse vídeo é só texto porque eu não tenho equipe pra fazer outra coisa. É um cara só.
+
+👉 Link na bio. Pergunta o que quiser aqui 👇
+
+#pelada #futebolamador #appdepelada #feitonobrasil
+```
+
+---
+
+### R8 — "O churrasco" · pilar 3 + 2 · 30–45s
+
+**Gancho (0–3s):** grelha acesa, carne. Voz: *"É sempre o mesmo coitado que faz o
+churrasco, né?"* **Texto:** `É SEMPRE O MESMO, NÉ?`
+
+> **As telas do app já estão geradas** (15/12), em `marketing/instagram/saida/`
+> e copiadas para o `public/` do projeto Remotion: `tela-r8-01-rodizio.png`
+> (cena 3), `tela-r8-02-nota.png` e `tela-r8-03-ranking.png` (cena 4). Gerar de
+> novo: `node marketing/instagram/render-telas.mjs --telas=telas-r8.mjs`.
+>
+> **A locução foi reescrita em 15/12** depois de ouvida: a primeira versão
+> "parecia de velório" e descrevia a tela em vez de vender o que ela resolve.
+> Três coisas mudaram, e valem para os próximos roteiros. **A voz neural lê
+> plano**: sem subir tom e velocidade (`TOM_PADRAO` e `VELOCIDADE_PADRAO` no
+> arquivo de falas, hoje +25Hz e +8%) o anúncio sai fúnebre. **O locutor tem de
+> dizer o nome do produto e a assinatura** — "Convocados: convoca, joga,
+> resenha" agora está na boca dele, não só no cartão do fim. E **"fica escrito
+> de quem é a vez" saiu**: descrevia a interface; "o aplicativo mostra de quem é
+> a vez, e acabou a discussão" diz o que o cliente ganha. A briga do churrasco
+> nunca foi não saber, foi discutir.
+>
+> **A locução está gerada** (15/12), na voz neural `pt-BR-AntonioNeural`,
+> em `marketing/instagram/saida/locucao-r8/` e já copiada para o `public/` do
+> Remotion como `r8-f1.mp3` … `r8-f5.mp3` — uma por cena, na ordem da tabela
+> abaixo. Durações: 3,79s / 5,28s / 6,60s / 6,26s / 9,91s, todas dentro do teto.
+> As falas vivem em
+> `marketing/instagram/locucao-r8.mjs`: mexeu na tabela abaixo, mexa lá, senão a
+> voz diz uma coisa e o texto na tela promete outra. Gerar de novo, ou trocar de
+> voz: `node marketing/instagram/gerar-locucao.mjs --falas=locucao-r8.mjs
+> --voz=pt-BR-FranciscaNeural`.
+>
+> A folga encolheu com as falas novas: a cena 5 tem 12s para uma fala de 9,91s,
+> e a 3 tem 7s para 6,60s. Continua cabendo, mas não sobra mais para esticar
+> frase — mexeu numa fala, rode o gerador e confira o teto antes de renderizar.
+>
+> **Agendado para quinta, 17/12, às 19h** (job `1fafc64046854625866149ea172e3450`
+> no Upload-Post, perfil `default`, como Reel compartilhado no feed). Cai entre o
+> R6, que saiu em 15/12, e o ManifestoApp, marcado para 22/12 — a cadência
+> ter-qua-qui do plano, sem dois reels no mesmo dia.
+>
+> **O reel está montado e renderizado** (15/12): composição `R8Churrasco` em
+> `~/Downloads/convocados-video/src/R8Churrasco.tsx`, 38,02s, 1080×1920, em
+> `out/R8Churrasco.mp4`. As cinco cenas seguem as janelas da tabela abaixo
+> (120/210/210/240/360 frames a 30 fps), e as durações saem de `CENAS` no topo
+> do arquivo — esticar uma cena é mudar um número lá, o resto se acerta sozinho.
+>
+> **Com footage do Google Flow** (15/12). Três clipes em `public/`, um por cena
+> de imagem, nenhum repetido: `churras1_grelha.mp4` (grelha e fumaça, cena 1),
+> `churras2_galera.mp4` (a galera comendo e um sofrendo na grelha, cena 2) e
+> `churras3_brinde.mp4` (resenha e brinde final, cena 5). 720×1280 a 24 fps,
+> ~4s cada; sobem para 1080×1920 por `cover` e entram **mudos**, porque o áudio
+> próprio brigaria com a locução. Como cada clipe cobre 4s e as cenas 2 e 5 são
+> mais longas, o vídeo abre a cena e dá lugar ao gráfico, que é onde ficam os
+> números e a chamada — o que precisa ser lido. Texto sobre vídeo leva véu
+> escuro por baixo, senão o branco some na brasa.
+>
+> **O clipe do brinde foi regerado em 15/12 por causa do escudo da CBF.** A
+> primeira versão trazia a camisa da seleção com o brasão e as cinco estrelas, à
+> mostra quase o clipe inteiro — marca registrada de terceiro em vídeo de
+> divulgação. A troca custou uma geração e nada mais: mesmo nome de arquivo,
+> mesma duração, nenhuma linha de código mexida.
+>
+> **O que funcionou no prompt, para a próxima vez:** pedir **camiseta lisa de cor
+> sólida**, nomeando as cores, e fechar com uma lista de "não incluir" (camisa de
+> futebol, uniforme, escudo, brasão, estrelas, bandeira, marca, logotipo, texto
+> na roupa). Pedir "camisa de time genérica" não resolve — o modelo inventa um
+> escudo do mesmo jeito, e inventar escudo de time é o que ele faz de melhor.
+> Vale conferir ampliado o peito das camisas de todo clipe com gente antes de
+> montar: os outros dois do R8 passaram limpos, com avental e camisas lisas.
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Grelha, carne, fumaça | `É SEMPRE O MESMO, NÉ?` |
+| 2 (4–11s) | Roda de gente comendo, uma pessoa só na grelha | *"Um compra, um assa… e doze comem. Toda santa semana."* |
+| 3 (11–18s) | Tela do app: aba Churrasco com o rodízio | *"No Convocados tem rodízio. O aplicativo mostra de quem é a vez, e acabou a discussão."* `CHURRASCO` |
+| 4 (18–26s) | Tela da nota do churrasco | *"E depois o grupo dá nota. Anônima, hein? Então prepara o coração."* `NOTA DO CHURRASCO` |
+| 5 (26–38s) | Volta pra grelha, rindo | *"Pelada não é só jogo. Convocados: convoca, joga, resenha. Manda pro coitado que fez o churrasco das últimas cinco."* |
+
+**Áudio:** música de tendência, animada.
+**Legenda:**
+```
+O app mostra de quem é a vez do churrasco, e acabou a discussão. Depois o grupo dá nota — anônima, então prepara o coração.
+
+Pelada não é só o jogo. O Convocados organiza o resto também.
+
+👉 Link na bio.
+🔥 Manda pro coitado que fez o churrasco das últimas cinco.
+
+#pelada #churrasco #futebolamador #resenha
+```
+
+---
+
+### A série do admin — R9 a R12
+
+**Por que estas quatro são diferentes das oito de cima.** R1 a R8 falam com o jogador: a
+dor é do grupo. R9 a R12 falam com **quem administra** — é ele que decide, que apanha e
+que instala. São peças de alta intenção e alcance frio baixo: rendem pouca visualização e
+muita **conversa no comentário**, que é onde um admin se reconhece. Não troque uma delas
+por uma de alcance esperando os dois efeitos.
+
+Duas cruzam com peças que já existem, e nenhuma substitui:
+
+| Nova | Cruza com | O que muda |
+|---|---|---|
+| R11 — O caixa | R2 — O comprovante | R2 é o **jogador** mandando o print; R11 é o **admin** olhando o caixa que aquele print encheu |
+| R12 — De quem é a vez | R8 — O churrasco | R8 é a piada do coitado da grelha; R12 é o **rodízio montado uma vez**, e o app lembrando por você |
+
+**Nunca grave as quatro na mesma semana.** São do mesmo registro e cansam. O encaixe é
+uma por semana, alternando com uma peça de alcance frio (R5, R8) na outra data.
+
+---
+
+### R9 — "Abre sozinha" · pilar 1 · 30–40s · *admin*
+
+**Gancho (0–3s):** o relógio do celular virando 21:00 numa segunda. Voz: *"Toda segunda,
+nove da noite, alguém tem que abrir a lista da pelada."*
+**Texto na tela:** `21h00 DE SEGUNDA`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–3s) | Relógio do celular virando 21:00 | `21h00 DE SEGUNDA` |
+| 2 (3–10s) | Grupo do WhatsApp: "abriu?", "abre aí", "tô esperando" | *"Se esse alguém esquece, o grupo cobra. Se abre atrasado, reclamam. Se abre cedo, lota antes de todo mundo ver."* |
+| 3 (10–16s) | Tela do app: novo jogo — data, hora, máximo de jogadores | *"No Convocados você marca o jogo uma vez: data, hora e quantas vagas."* `14 VAGAS` |
+| 4 (16–24s) | Marcando "Abrir inscrições automaticamente no horário" e escolhendo segunda, 21h | *"E deixa marcado a hora que abre."* `ABRE SOZINHA · SEG 21:00` |
+| 5 (24–33s) | Celular largado na mesa; a notificação chega sozinha: "Inscrições abertas ⚽" | *"Na segunda, nove da noite, o app abre e avisa o grupo. Você pode estar dormindo."* |
+| 6 (33–40s) | Rosto, câmera na mão | *"Marcar o jogo e agendar a abertura são de graça. Manda pro cara que abre a lista da sua pelada."* |
+
+**Áudio:** voz original; música instrumental baixa (−18 dB).
+**Variante que vale gravar depois:** o clube que usa **presença automática** — o jogo abre
+e os fixos **já entram confirmados**; quem não vai é que avisa. A notificação muda para
+*"Jogo aberto ⚽ — quem é fixo já está no jogo. Não vai? Avise no app."* É outro reel, não
+uma cena a mais: misturar os dois modos num vídeo só confunde quem nunca viu o app.
+**Por que dá para dizer "de graça":** marcar o jogo, confirmar, a fila de espera e
+**agendar a abertura** são Free por desenho — é a régua "diversão no Free, controle no
+Pro" do `CLAUDE.md`. Não estique isso para o resto.
+**Legenda:**
+```
+Abrir a lista da pelada toda segunda às 21h é tarefa de alguém — e esse alguém sempre esquece. No Convocados você agenda a abertura e o app avisa o grupo sozinho.
+
+Marcar o jogo, agendar a abertura e a fila de espera são de graça.
+
+👉 Link na bio.
+📲 Manda pro cara que abre a lista da sua pelada. É pra ele que eu fiz.
+
+#pelada #futebolamador #appdepelada #organizarpelada
+```
+
+---
+
+### R10 — "Quem tá devendo joga?" · pilar 1 + 2 · 35–45s · **a peça de comentário**
+
+**Gancho (0–4s):** rosto, direto na câmera, sem introdução. Voz: *"Na sua pelada, quem tá
+devendo a mensalidade joga?"*
+**Texto na tela:** `QUEM TÁ DEVENDO JOGA?`
+
+Esta é a única das quatro desenhada para **comentário**, não para envio. A pergunta divide
+qualquer grupo de pelada, e é a resposta do comentário que carrega o vídeo.
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Rosto, direto na câmera | `QUEM TÁ DEVENDO JOGA?` |
+| 2 (4–10s) | Grupo do WhatsApp, a cobrança constrangida rolando | *"Porque alguém tem que falar. E quem fala vira o chato da pelada."* |
+| 3 (10–17s) | Tela: "Regra para inadimplentes", as três opções lado a lado | *"O Convocados não decide isso por você. Ele te dá três."* `SEM BLOQUEIO · PARCIAL · TOTAL` |
+| 4 (17–28s) | Zoom em cada opção, uma por vez | *"Sem bloqueio: só fica marcado quem tá devendo. Parcial: quem tá devendo não entra, mas quem já tava confirmado fica. Total: não entra e sai da lista — a vaga vai pra fila."* |
+| 5 (28–36s) | Toque em "Quem está em dia tem preferência na fila de espera" | *"E tem o meio-termo: ninguém é barrado, mas quando abre vaga, quem tá em dia entra na frente."* |
+| 6 (36–44s) | Rosto | *"Só vale depois do vencimento, e o admin sempre pode pôr quem ele quiser. Qual dessas é a da sua pelada? Comenta — e manda pro grupo, que isso aí vai dar pano."* |
+
+**Áudio:** **só voz.** É uma pergunta, não um clipe.
+**Atenção de gravação:** não mostre nome de inadimplente real — nem borrado, nem de
+relance na rolagem. Use o clube de teste. Isto é dado pessoal e financeiro de terceiro, a
+pior combinação possível de vazar.
+**O que não dizer:** que o app "cobra" ou "bloqueia o devedor". Ele aplica a regra que o
+clube escolheu, **só depois do vencimento**, e o administrador nunca é bloqueado. Quem for
+isento — goleiro que não paga, perfil só do churrasco — nunca entra na conta.
+**Resposta pronta para o comentário que vai aparecer** ("isso é ruim, vai afastar gente"):
+*"Por isso são três opções e o padrão é a mais leve — sem bloqueio. Tem clube que só quer
+ver quem tá devendo, e tem clube que precisa da vaga. A regra é do grupo, não minha."*
+**Legenda:**
+```
+Mensalidade atrasada na pelada: quem tá devendo joga? No Convocados a regra é sua — sem bloqueio, bloqueio parcial ou total — e só passa a valer depois do vencimento.
+
+Tem também o meio-termo: ninguém barrado, mas quem está em dia entra na frente quando abre vaga.
+
+👉 Link na bio.
+💬 Comenta qual é a regra da sua pelada. Essa discussão existe em todo grupo.
+
+#pelada #mensalidade #futebolamador #organizarpelada
+```
+
+---
+
+### R11 — "O caixa" · pilar 2 · 35–45s · **o diferencial, lado admin**
+
+**Gancho (0–4s):** um caderninho ou o bloco de notas do celular com contas de pelada
+rabiscadas. Voz: *"Quanto tem no caixa da sua pelada agora?"*
+**Texto na tela:** `QUANTO TEM NO CAIXA?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Caderninho/bloco de notas com contas rabiscadas | `QUANTO TEM NO CAIXA?` |
+| 2 (4–10s) | Rolagem no grupo: prints de comprovante soltos entre mensagens | *"Se a resposta é 'tenho que somar', isso não é um caixa. É um palpite."* |
+| 3 (10–17s) | Tela Financeiro: saldo em caixa, entradas e saídas do mês, em atraso | *"Saldo, o que entrou, o que saiu e quem tá em atraso. Uma tela."* `SALDO EM CAIXA` |
+| 4 (17–23s) | Novo lançamento: despesa — aluguel da quadra | *"Aluguel da quadra, bola nova, água: você lança e sai do saldo."* |
+| 5 (23–33s) | **Sem corte.** Comprovante compartilhado do app do banco direto para o Convocados; o status vira Pago | *"E a entrada se lança sozinha. O jogador compartilha o comprovante do banco aqui dentro, e o app lê: valor, quem recebeu, data."* `BAIXA AUTOMÁTICA` |
+| 6 (33–39s) | Zoom no identificador da transação no comprovante | *"E confere o identificador do PIX. O mesmo comprovante não passa duas vezes."* `MESMO PRINT, 2× = NÃO` |
+| 7 (39–45s) | Rosto | *"Manda pro tesoureiro do seu grupo."* · rodapé `Alguns recursos fazem parte do plano Pro.` |
+
+**Áudio:** **só voz**, sem música. É a peça de credibilidade, igual à R2.
+> **A cena 4 mudou na gravação, e para melhor.** A fala dizia "marca pago e já
+> lança no caixa". A tela não faz isso: marcar como pago e lançar no caixa são
+> dois passos, e o app avisa em letra miúda que *"está marcado como pago, mas o
+> dinheiro não entrou no saldo"*. Em vez de maquiar, a peça virou essa separação
+> em argumento — ela é justamente o que faz a cena 6 existir, porque a diferença
+> que o app explica é o dinheiro que está marcado e ainda não entrou. A frase do
+> app aparece em tamanho de ler, entre aspas, com o painel por baixo como prova.
+>
+> **A regra que fica:** fala de reel se confere na tela antes de virar locução. O
+> servidor de demonstração existe para isso, e custa um comando.
+
+**A cena 6 é a razão de existir deste reel.** "O app lê o comprovante" qualquer um promete;
+"o mesmo print não passa duas vezes" é específico, verificável e ninguém mais diz. Se
+precisar cortar o vídeo, corte a 4, nunca a 6.
+**Atenção de gravação:**
+- Comprovante de **teste**, sempre. Valor e nome de terceiro cobertos, inclusive na
+  pré-visualização do app do banco.
+- O caminho "compartilhar direto do banco" é **Android**. No iPhone o caminho é copiar no
+  banco e tocar em **"Colar comprovante"** no app — se gravar com iPhone, grave o Colar,
+  não invente a folha de compartilhamento.
+- Pode dizer, e é verdade: **a imagem do comprovante não fica guardada.**
+**O que não dizer, em nenhuma hipótese:** que o PIX com IA é grátis, ou de graça, ou grátis
+para sempre. É o gancho do Pro. A frase é a da seção 10, literal: *"hoje tá liberado pra
+quem está começando com a gente"*.
+**Legenda:**
+```
+Controle financeiro de pelada: saldo em caixa, o que entrou, o que saiu e quem tá em atraso, numa tela só. No Convocados o jogador manda o comprovante do PIX e a entrada se lança sozinha.
+
+O app confere valor, beneficiário, data e o identificador da transação — o mesmo comprovante não passa duas vezes.
+
+O financeiro faz parte do Pro: R$ 39,90/mês pelo clube todo.
+
+👉 Link na bio.
+📲 Manda pro tesoureiro do seu grupo. Ele soma isso na mão hoje.
+
+#pelada #mensalidade #futebolamador #appdepelada
+```
+
+---
+
+### R12 — "De quem é a vez" · pilar 3 + 1 · 35–45s · *admin*
+
+**Gancho (0–4s):** grelha apagada, carne na bancada, ninguém por perto. Voz: *"De quem é o
+churrasco da semana que vem?"*
+**Texto na tela:** `DE QUEM É A VEZ?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4s) | Grelha apagada, carne na bancada | `DE QUEM É A VEZ?` |
+| 2 (4–11s) | Grupo: "acho que é do Marcão", "não, eu fiz mês passado", "foi o Léo" | *"Toda semana essa conversa. E sempre tem um que jura que já fez."* |
+| 3 (11–19s) | Tela: montando o rodízio, as duplas em sequência | *"Você monta as duplas uma vez e diz em que semana começa."* `RODÍZIO DO CHURRASCO` |
+| 4 (19–25s) | Tela do jogo, com a dupla da vez em destaque | *"Pronto. O app diz de quem é a vez, toda semana, sem ninguém puxar assunto."* |
+| 5 (25–31s) | Número ímpar de integrantes, e o "Grupo" entrando como par | *"Sobrou um sem dupla? O grupo inteiro vira o par dele."* `SOBROU UM = O GRUPO` |
+| 6 (31–38s) | Tela da nota do churrasco | *"E no dia seguinte todo mundo dá nota. Anônimo. Prepara o coração."* |
+| 7 (38–45s) | Volta pra grelha, rindo | *"Manda no grupo e vê quem reclama primeiro. É esse que tá devendo churrasco."* |
+
+**Áudio:** música de tendência, animada — mesma pegada da R8.
+**Atenção de gravação:**
+- A palavra na tela é **Churrasco**. "Carnê" é nome interno e **não aparece para o
+  usuário** — mas aparece no código e na branch do Harmonia, então confira o print antes
+  de publicar. Um frame escrito "carnê" num reel do Convocados é erro de produto, não de
+  edição.
+- **Não filme o ranking das duplas** prometendo "ciclo atual do rodízio". O recorte do
+  ranking tem uma pendência conhecida (está nas Pendências do `CLAUDE.md`) e o cartão pode
+  mostrar mais jogos do que o texto promete. Filme o rodízio e a nota, que estão certos.
+- **Não prometa que a média acompanha a dupla.** Trocar um integrante cria uma dupla nova,
+  e ela recomeça do zero no ranking. É o comportamento real; dizer o contrário vira
+  reclamação.
+**Vale dizer, e diferencia:** no churrasco **qualquer integrante do clube vota**, tenha
+confirmado o jogo ou não — quem foi só comer vota igual. A janela é das 23h do dia do jogo
+às 12h do dia seguinte.
+**Legenda:**
+```
+Rodízio do churrasco da pelada: você monta as duplas uma vez e o app diz de quem é a vez, toda semana. Acabou o "eu já fiz mês passado".
+
+Número ímpar? Quem sobrar tem o grupo inteiro como dupla. E no dia seguinte todo mundo dá nota, anônimo.
+
+👉 Link na bio.
+🔥 Manda no grupo e vê quem reclama primeiro.
+
+#pelada #churrasco #futebolamador #resenha
+```
+
+### R13 — "E o caixa, como tá?" · pilar 2 · ~70s · **o Financeiro no celular e no computador**
+
+> **Peça do recurso novo**, a tela do Financeiro no computador, no ar desde 24/12 na
+> v1.230.0. Não substitui a **R11**, que é a mesma aba no celular e tem o PIX com IA
+> como razão de existir. Esta é a outra metade: a R11 mostra o dinheiro **entrando**
+> sozinho, a R13 mostra o admin **prestando conta** dele. Se for produzir as duas,
+> produza a R11 primeiro — a baixa automática é o diferencial mais forte.
+
+**Gancho (0–4s):** o celular na mão, o grupo do zap rolando com prints de comprovante
+soltos. Voz: *"Você cuida do dinheiro da pelada. E se alguém pedir a conta?"*
+**Texto na tela:** `E SE PEDIREM A CONTA?`
+
+| Cena | Imagem | Fala / texto na tela |
+|---|---|---|
+| 1 (0–4,7s) | Grupo do zap desenhado, cobrando o caixa | *"Você cuida do dinheiro da pelada. E se pedirem a conta?"* `E SE PEDIREM A CONTA?` |
+| 2 (4,7–9,2s) | A conversa rolando para cima, procurando o print antigo | *"Trinta caras pagando, e você procurando um print de março."* `ROLANDO ATRÁS DE UM PRINT DE MARÇO` |
+| 3 (9,2–16,2s) | **Corta pro computador.** A tabela do ano, com a câmera passeando dos nomes até dezembro | *"Abre no computador: o ano inteiro numa tela, quem pagou e quem não pagou, mês a mês."* `O ANO INTEIRO, MÊS A MÊS` |
+| 4 (16,2–24,2s) | O painel do mês em aberto; depois, o aviso de "pago fora do caixa" | *"Clica no mês em aberto e marca como pago. O caixa só muda quando você lança: são dois toques, de propósito."* `FALTA PAGAR` → `SÃO DOIS TOQUES, DE PROPÓSITO` |
+| 5 (24,2–30,2s) | Saldo em caixa e, embaixo, a conferência: `Bate com o caixa` | *"Você digita o saldo do banco e o app diz se bate com o caixa."* `BATE COM O CAIXA` |
+| 6 (30,2–36,7s) | O caso em que **não** bate, com o aviso explicando a diferença | *"E quando não bate, ele diz o porquê: é o mesmo valor dos pagos que ainda não foram lançados."* `ELE DIZ O PORQUÊ` |
+| 7 (36,7–46,7s) | A despesa entrando no extrato; os dois celulares do jogador, antes e depois; o cartão de marca | *"Você lança aqui, e o caixa de todo mundo já está atualizado."* `BOLA NOVA · −R$ 180,00` |
+
+**Áudio:** voz **e** música, como todo reel produzido aqui — `musica.mp3` a 0,14 por
+baixo da locução. A primeira montagem saiu sem música e foi metade do motivo de soar
+fria.
+**A cena 7 é a razão de existir deste reel.** "Confere com o banco" qualquer planilha faz;
+*dizer por que não bateu* é específico, verificável e ninguém mais promete. Se precisar
+encurtar, corte a 6, nunca a 7 — e nunca a 2, que é a única cena de gente sofrendo e
+foi ela que tirou a peça do tom de slide de software.
+
+**Atenção de gravação:**
+- **Só clube fictício.** A tela mostra nome e pagamento de pessoas de verdade. Vale a
+  regra da seção 10 inteira, e aqui ela é mais dura do que no resto: é dado financeiro
+  nominal.
+- **A tela só existe a partir de 1024px de largura.** É tela de admin no computador; no
+  celular ela não aparece, e prometer que aparece vira reclamação no primeiro toque.
+- **O reel é 9:16 e a tela é larga.** Não mostre a tela inteira espremida: dê zoom em
+  pedaços — a linha de um jogador, o campo da conferência, o aviso. O movimento entre os
+  recortes é o que dá ritmo.
+- O jogador **vê o caixa só para leitura**, com setas para voltar os meses — não a tela
+  do computador, que é do admin. A cena 7 tem de deixar isso claro no corte, senão
+  promete ao convidado uma tela que ele não tem.
+- A cena 7 depende da **v1.231.0**, que tirou o "Publicar resumo" e pôs o caixa sempre
+  atual. Está no ar em `convocados.app.br` desde 24/12, conferido pelo `version.js`
+  publicado — então grave à vontade.
+
+> **A primeira montagem foi reprovada, e a lição vale mais que a peça.** Fundo
+> chapado, nenhuma pessoa, nenhuma música, e a tela do app em fatias finas de
+> tabela que ninguém reconhece como app. Ficou fria. O erro não foi de
+> execução: foi não olhar o que a casa já tinha feito. **R6, R7 e R8 têm um
+> estilo** — clipe de gente em tela cheia com véu por cima, tipografia grande e
+> branca, selo girado em ouro ou brasa, música a 0,14 por baixo da voz, e a tela
+> do app em moldura de celular quando ela é o assunto. Reel novo começa lendo um
+> reel velho.
+>
+> **Os clipes já estavam no `public/`** — nenhum foi gerado para esta peça.
+> `discussao.mp4` é a roda cobrando na beira da quadra, `c1_planilha.mp4` é o
+> tesoureiro à noite com papel, calculadora e planilha (feito para um conceito
+> antigo e nunca usado), `comemoracao.mp4` e `churras3_brinde.mp4` fecham.
+> Antes de pedir geração nova, vale olhar o que está lá.
+>
+> **Tela larga em 9:16 não aceita passeio.** A primeira tentativa foi um recorte
+> que andava na diagonal pela tabela do ano; no meio do caminho o cabeçalho de
+> mês e a coluna de nome saíam de quadro e sobrava uma parede de "80" — textura,
+> não tela de app. Virou **três tomadas**: o conjunto inteiro por dois segundos
+> (que é o que diz "o ano inteiro numa tela só"), os nomes com os primeiros
+> meses, e dezembro com os `Aberto` e `Lançar` em ouro.
+>
+> **A voz acelerada é o que soa artificial.** O gerador aperta a velocidade para
+> caber no teto, e acima de uns +20% a leitura perde a graça. Duas falas saíram
+> a +22% e +34%; a solução foi afrouxar o teto e **partir o fechamento em duas
+> falas** — a assinatura numa, o preço e o CTA noutra. As nove ficaram a +8%.
+
+> **A segunda montagem também foi reprovada, por recado — não por estilo.** O
+> estilo da casa já estava lá; o que faltava era o que a peça diz. As seis
+> correções, todas aplicadas na terceira:
+>
+> 1. **"Print de março" não dizia print do quê, e março era data inventada.** O
+>    que o tesoureiro procura é o **comprovante**, que é a palavra do produto, e
+>    a data vaga ("de meses atrás") é mais honesta que uma precisão fingida.
+> 2. **"Abre no computador" sozinho perde a proposta.** A proposta é a dupla: o
+>    clube inteiro vê pelo **celular** e quem administra resolve no
+>    **computador**. Viraram duas cenas, nessa ordem — a 3 e a 4.
+> 3. **Faltava o PIX.** A leitura automática do comprovante é o gancho do Pro e
+>    é a única parte em que o dinheiro entra no caixa sem ninguém tocar em nada.
+>    Virou a cena 5, e a prova está no próprio print: lançamento vindo de
+>    comprovante sai marcado `PIX-IA` embaixo do nome, no celular, e `PIX` (sem
+>    o botão Editar) no painel. Quem duvidar, é `source: "pix_ia"` em
+>    `supabase/functions/read-pix-receipt/index.ts`, espelhado em
+>    `finance_entries`.
+> 4. **Sumiram o escudo e a loja.** O carimbo de canto agora leva o `logo.png`,
+>    e a cena 9 é só sobre onde baixar. No iPhone não há loja: o Convocados é
+>    PWA, e o caminho é abrir no navegador e **adicionar à tela de início** —
+>    dizer isso não é prometer prazo de loja, que a seção 10 proíbe.
+> 5. **"Pro" a voz lia "prô",** que em português é a preposição. Na locução vai
+>    escrito **"Pró"**; na tela continua "Pro".
+> 6. **A frase do "hoje tá liberado" saiu.** Ela estava na seção 10 como
+>    substituto de "grátis", mas é um **compromisso sobre o gating** que
+>    ninguém tomou — e o William cortou a conversa em 25/12: *"não tem nada de
+>    não paga hoje que está começando"*. O preço, esse, ficou: veja o bloco
+>    sobre preço mais abaixo.
+
+> **Como esta peça trata preço (fechado em 25/12/2026, depois de três voltas).**
+> O fechamento **mostra, escrito, que o financeiro é do Pro e que são R$ 39,90/mês
+> pelo clube todo** — em ouro, no meio da tela. **A locução não diz nada disso:**
+> a voz fecha só com o convite, *"manda pro tesoureiro do seu grupo"*, e o
+> cartão fica três segundos em silêncio antes dela, que é o tempo de ler. Preço
+> escrito não soa cobrança; preço narrado soa. As duas tentativas de **não
+> mostrar** foram descartadas, cada uma pelo seu motivo:
+>
+> - *"hoje tá liberado pra quem está começando com a gente"* — **aposentada**
+>   (seção 10). Promete grandfathering que ninguém decidiu.
+> - *rodapé miúdo "alguns recursos fazem parte do plano Pro", sem valor* —
+>   descartado em duas horas. Esconder quanto custa numa peça que vende a parte
+>   paga deixa o perfil inteiro sem nunca dizer o valor, e o preço escrito é
+>   justamente o **wedge** contra quem esconde (seção 10). *"Vamos mostrar esse
+>   valor de 39,90, não esconder."*
+>
+> **Nada mudou sobre o financeiro ser pago: ele sempre foi.** O que mudou foi
+> só como a peça fala disso.
+>
+> **Uma tentação a não repetir:** o fechamento chegou a terminar com *"convocar,
+> sortear, fila de espera: de graça, e sempre vai ser"*. A frase é verdadeira e
+> está na lista verde — mas **o reel não fala de sorteio em momento nenhum**, e
+> terminar nele é trocar de assunto no último segundo. A régua
+> `jogo é grátis / dinheiro é pago` é do produto e da conta inteira; não precisa
+> caber dentro de cada peça.
+
+> **"São dois toques, de propósito" saiu da cena 6.** Era mecânica de software
+> dita em voz alta: sem a tela na frente ninguém decifra que toques são esses.
+> O recado agora é o efeito — *"o saldo só muda quando você lança no caixa"* —
+> e a prova na tela são duas peças curtas em vez do painel inteiro, que em 9:16
+> saía com a frase do app cortada no meio: o carimbo `Pago fora do caixa` e o
+> botão de ouro `Lançar no caixa`.
+
+> **Agendada** em 25/12/2026 para **terça, 05/01/2027, 12h** (America/Sao_Paulo) —
+> movida das 19h para o meio-dia em 25/12, porque a única peça que andou na conta saiu
+> ao meio-dia e as três que não andaram saíram às 22h (seção 9),
+> no perfil `default` do Upload-Post, conta `convocados.app`, como Reel com
+> `share_to_feed`. `job_id` `2b88ea5fd4764ee1a4320ba8987baf42`.
+>
+> **A capa vai junto, e isso tem um detalhe que vale guardar.** Ela entra em
+> `platformOptions.instagramCoverUrl`, e a URL do staging **expira em 24h** —
+> o agendamento é 11 dias depois. Não é problema: o `upload_video` copia a
+> capa para o armazenamento durável do agendador. Dá para conferir no
+> `get_scheduled_post`: `kept_files` traz `cover_gcs_path` e o
+> `cover_preview_url` aponta para `upload-post-scheduler/<hash>.png`, não mais
+> para o caminho `mcp-ingest/tmp/`. Se um dia o `kept_files` **não** trouxer a
+> capa, aí sim ela precisa de URL pública durável antes de agendar.
+
+> **Toda peça precisa de capa.** Na grade do perfil o reel aparece parado e
+> cortado: quem passa o olho tem de saber do que é sem apertar play. A
+> composição **`R13Capa`**, no fim do `.tsx`, existe para
+> `npx remotion still R13Capa out/r13-capa.png` e se envia junto do vídeo. Regra
+> de layout: tudo o que importa entre `y=430` e `y=1500`, porque a grade recorta
+> o alto e o pé. Vale o mesmo para os próximos reels.
+
+> **O reel está montado e renderizado** (25/12): composição `R13Financeiro` em
+> `~/Downloads/convocados-video/src/R13Financeiro.tsx`, **68,33s**, 1080×1920,
+> em `out/R13Financeiro.mp4`, com a capa em `out/r13-capa.png`. São dez cenas
+> (140/160/192/240/262/202/282/148/224/200 frames a 30 fps), e as durações saem
+> de `CENAS` no topo do arquivo — cada uma tem de ser mais longa que a sua
+> locução.
+>
+> **As telas saem do app rodando, não de markup copiado.** O `render-telas.mjs`
+> monta tela de celular a partir dos templates; a tela larga tem tabela do ano
+> inteiro e dezenas de células, e copiar isso à mão envelhece em uma semana.
+> Então entrou um irmão dele, `marketing/instagram/render-tela-viva.mjs`: o
+> navegador abre o app no servidor de demonstração, você deixa a tela no estado
+> que quer, despeja o `#app` e o script redesenha o despejo com a folha de
+> estilo do app em 3× — 3300 px de largura, nítido para recortar.
+>
+> **Duas armadilhas desse caminho,** as duas descobertas aqui. O despejo pega só
+> o que está dentro do `#app`: **modal não vem junto**, porque ele é pendurado no
+> `body` — a batida do "Lançar no caixa?" ficou de fora por isso. E **valor que o
+> script digita não aparece no despejo**: mexer no `value` de um `input` por
+> JavaScript não mexe no atributo, e o `outerHTML` sai com o campo vazio. Para
+> campo preenchido, o jeito é digitar de verdade ou gravar o atributo também.
+> (O `1400` do extrato, na cena 7, veio de um campo preenchido de verdade.)
+>
+> **Defeito conhecido dos prints de celular:** `r13-jogador-*.png` foram
+> capturados num viewport mais estreito que o conteúdo, e os valores da direita
+> saem cortados na borda. Na cena 3 passa como recorte de tela; na cena 5 o
+> recorte pega só a coluna dos nomes, onde não aparece. **Na próxima captura,
+> largura maior.**
+
+**Como gravar: há um clube de demonstração pronto.** Não grave em produção e não
+invente um mockup — o servidor em `.claude/demo-server.mjs`, no repositório principal
+(não nesta worktree), serve o app de verdade com um clube fictício de 15 jogadores e um
+ano de lançamentos. Roda só neste computador:
+
+```bash
+node .claude/demo-server.mjs
+```
+
+- **Admin:** `http://localhost:8011/__in` · **Jogador:** `http://localhost:8011/__in?como=jogador`
+  (Bruno Teles). Os dois dividem a mesma sessão, então a ordem importa: grave o
+  lançamento como admin e só depois entre como jogador, para o celular já mostrar o
+  saldo novo. O recorte da cena 7 é 375×812.
+- O servidor está no **`main`** e já traz a tela nova do jogador. As contas da cena 6
+  não mudaram com isso.
+- **A data é congelada em 24/12/2026** de propósito. Gravando em janeiro sem isso, a
+  tabela abriria em 2027 com um mês só — e a cena 3 promete "o ano inteiro". Para mudar:
+  `HOJE=AAAA-MM-DD node .claude/demo-server.mjs`.
+- **A cena 6 só funciona na ordem certa.** O saldo começa em R$ 1.240,00; digite **1400**
+  na conferência e a tela responde "Banco com R$ 160,00 a mais · É o mesmo valor dos
+  pagos fora do caixa" — são o Leandro Matos e o Marcos Vinícius Sá, com "Lançar" em
+  dezembro. Lançando os dois, vira "Bate com o caixa", que é a outra metade da tomada.
+  **Digite o 1400 antes de mexer em qualquer mês:** marcar e lançar um "Aberto" soma
+  R$ 80 ao saldo e a conta de R$ 160 deixa de fechar.
+- **Reiniciar o servidor volta tudo ao começo**, o que torna barato repetir uma tomada.
+
+**O que não dizer, em nenhuma hipótese:**
+- ❌ Que o Financeiro é grátis. É Pro, sempre foi, e a peça mostra isso escrito, com o
+  preço: `R$ 39,90/mês pelo clube todo` — **na tela, nunca na locução**. **O que não se usa mais é
+  "hoje tá liberado pra quem está começando com a gente"** — aposentada em 25/12/2026
+  (seção 10).
+- ❌ Que **sincroniza** com planilha ou com o banco. Não sincroniza com nenhum dos dois:
+  exporta CSV, e o saldo do banco é **digitado à mão** por quem confere. A cena 5 mostra
+  justamente a digitação — filme o dedo digitando, não deixe parecer importação.
+- ❌ **"Publicar resumo".** O botão **deixou de existir** na v1.231.0: o jogador passou a
+  ver o caixa sempre atual, sem ninguém publicar nada. Mostrar ou citar o botão é filmar
+  uma tela que o app não tem mais.
+- ❌ **"Em tempo real"** ou "na hora". A frase é **"sempre atualizado"**. Com a aba aberta,
+  um lançamento novo leva até uns 15 segundos para aparecer — o corte da cena 7 pula essa
+  espera, que é edição normal, mas prometer instantâneo por escrito é outra coisa.
+- ❌ Que o app **avisa** alguém. Continua sem notificação: o jogador vê ao abrir a aba.
+
+**Legenda:**
+```
+Você cuida do dinheiro da pelada. Se alguém pedir a conta hoje, você tem resposta?
+
+O clube inteiro vê o caixa pelo celular — ninguém precisa te pedir print. E quem administra abre no computador e vê o ano inteiro numa tela: quem pagou e quem não pagou, mês a mês.
+
+Quem paga por PIX manda o comprovante no app, a inteligência artificial lê e a entrada cai no caixa sozinha. Quem pagou na mão você marca ali mesmo — e o saldo só muda quando você lança.
+
+Digita o saldo que está no banco e o app diz se bate. Quando não bate, diz o porquê. E dá pra exportar tudo pro Excel.
+
+No Android está no Google Play. No iPhone, abre convocados.app.br no navegador e toca em "Adicionar à Tela de Início".
+
+O financeiro faz parte do Pro: R$ 39,90/mês pelo clube todo.
+
+👉 Link na bio.
+📲 Manda pro tesoureiro do seu grupo. É ele que soma isso na mão hoje.
+```
+
+---
+
+### R14 — "O idioma do grupo de pelada" · **peça fria** · 27s
+
+### R15 — "As 5 desculpas pra furar a pelada" · **peça fria** · 29s
+
+> **O que é uma peça fria, e por que estas duas existem.** A medição de 25/12
+> (seção 9): a única peça que saiu da conta fez **124 views e 103 alcançados,
+> 119 deles de não seguidores** — e não falava do produto. Os três reels de
+> produto da mesma quinzena fizeram 23, 4 e 3. Estas duas copiam o formato que
+> funcionou, não o que a gente gostaria que funcionasse.
+>
+> **A regra que não se quebra:** peça fria **não mostra o produto**. Nem nome
+> falado, nem tela, nem preço, nem "link na bio" na voz. O que ela vende é o
+> reconhecimento — *"é exatamente o meu grupo"* — e o que ela pede é **um
+> envio**. A marca fica no carimbo de canto e na legenda, e basta. Encaixar um
+> "no Convocados..." no fim é o que faz a peça deixar de ser fria.
+>
+> Isso vale porque a Fase 0 está encerrada (seção 3): não há rede pessoal para
+> semear, então o alcance precisa vir de estranho que repassa.
+
+**R14 — a tradução.** Seis cenas. O balão branco diz o que ele escreve, o carimbo
+de ouro ou brasa diz o que quer dizer:
+
+| # | Ele escreve | Quer dizer |
+|---|---|---|
+| 1 | — | `TODO GRUPO DE PELADA TEM IDIOMA PRÓPRIO` · `DEIXA EU TRADUZIR` |
+| 2 | "Tô dentro" | `TÁ DENTRO MESMO` (o único em ouro: é o bom) |
+| 3 | "Vou tentar" | `NÃO VAI` |
+| 4 | "Me avisa se faltar alguém" | `QUER JOGAR, MAS NÃO QUER CONFIRMAR` |
+| 5 | — | `VISUALIZA E NÃO RESPONDE NADA` · `ESSE TEM EM TODO GRUPO` |
+| 6 | — | `MARCA O TRADUTOR OFICIAL DO TEU GRUPO` |
+
+**R15 — as desculpas.** Contagem regressiva, o número gigante e translúcido atrás
+da frase: 5 dor no joelho · 4 surgiu um compromisso · 3 tô sem carro · 2 achei que
+não ia dar número · **1 confirmou, não foi, e não avisou ninguém** (`ESSA NEM
+DESCULPA É`). A número 1 é de propósito a única que não é desculpa: é o que de
+fato estraga a pelada, e é o que o produto resolve — mas a peça não diz isso.
+
+> **Montadas e renderizadas** (25/12): composições `R14Traducao` e `R15Desculpas`
+> em `~/Downloads/convocados-video/src/MemesPelada.tsx`, com `R14Capa` e
+> `R15Capa` no mesmo arquivo. Locuções em `marketing/instagram/locucao-r14.mjs`
+> e `locucao-r15.mjs`. Nenhum clipe novo: tudo saiu do `public/`.
+>
+> **As duas capas não podem usar o mesmo clipe** — na grade ficam lado a lado e
+> parecem a mesma peça. A R14 usa `discussao.mp4`, a R15 `comemoracao.mp4`.
+>
+> **Título de capa cabe em pouco:** "O QUE ELE ESCREVE × O QUE QUER DIZER"
+> quebrava em quatro linhas a 124px e atropelava o subtítulo. Na capa vai o
+> título curto; a piada se explica no subtítulo.
+>
+> **Agendadas** em 25/12/2026, com capa, no fuso America/Sao_Paulo:
+>
+> | Peça | Quando | job_id |
+> |---|---|---|
+> | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `7618b359d43045c7ba1740f613c3425a` |
+> | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `2b88ea5fd4764ee1a4320ba8987baf42` |
+> | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `f587bbac25e34362ad58731995d83f9c` |
+>
+> **A R15 não foi para 31/12 de propósito.** A grade pede terça e quinta, mas a
+> quinta daquela semana é a véspera do Ano Novo, e meio-dia de 31/12 é dos piores
+> horários do ano. Ela pulou para a quinta seguinte, o que também dá o espaçamento
+> certo em volta da R13.
+>
+> As três saem ao **meio-dia**, pelo que a medição mostrou (seção 9). Nas três o
+> `get_scheduled_post` devolveu `kept_files: ["cover_gcs_path"]`: a capa está no
+> armazenamento durável do agendador, não no staging de 24h.
+
+**Legenda da R14:**
+```
+Todo grupo de pelada tem idioma próprio. A tradução oficial:
+
+"Tô dentro" = tô dentro. Esse é o bom.
+"Vou tentar" = não vou.
+"Me avisa se faltar alguém" = quero jogar, mas não quero confirmar.
+"Tô na dúvida" = tô esperando ver quem mais vai.
+
+E o campeão de todos: visualiza e não responde nada.
+
+👇 Marca o tradutor oficial do teu grupo aqui nos comentários.
+
+#pelada #futebolamador #peladadesabado #futebolsociety #resenha
+```
+
+**Legenda da R15:**
+```
+As 5 desculpas pra furar a pelada. Você já usou pelo menos duas, seja honesto.
+
+5️⃣ Tô com dor no joelho (jogou dois tempos no sábado passado)
+4️⃣ Surgiu um compromisso
+3️⃣ Tô sem carro
+2️⃣ Achei que não ia dar número
+1️⃣ Confirmou, não foi, e não avisou ninguém
+
+A número 1 nem desculpa é. É a que deixa o time com 9.
+
+👇 Marca o campeão de desculpa do teu grupo aqui nos comentários.
+
+#pelada #futebolamador #peladadesabado #resenha #futebol
 ```
 
 ---
@@ -648,7 +2057,7 @@ mudar uma palavra.
 É de graça pra organizar o jogo: confirmar presença, fila de espera, sortear os times e
 aprovar quem entra no clube. Isso não vira pago.
 O Pro, pra gestão do clube, é R$39,90/mês pelo clube todo — dá menos de uma água por
-jogador. E hoje, no lançamento, tá liberado pra quem está começando com a gente.
+jogador.
 Qualquer dúvida tô aqui 👊
 ```
 
@@ -731,6 +2140,31 @@ DM com o nome do clube que eu olho agora e volto aqui pra contar no que deu."* �
 Se a semana explodir: **mantenha a terça (reel do pilar 1) e os stories.** Carrossel e a
 peça de quinta são as que podem faltar sem o perfil parecer abandonado.
 
+### Todo reel sai com capa. Sem exceção (regra de 25/12/2026)
+
+Na grade do perfil o reel aparece **parado e cortado**: quem chega pelo perfil decide
+em meio segundo, sem áudio e sem play, se aquilo é pra ele. Reel sem capa entrega um
+quadro qualquer do vídeo, que quase sempre é uma pessoa de boca aberta ou uma tela de
+app ilegível.
+
+**Como se faz:** uma composição `R<n>Capa` no mesmo `.tsx` do reel, renderizada com
+`npx remotion still R<n>Capa out/r<n>-capa.png`, e enviada no agendamento em
+`platformOptions.instagramCoverUrl`.
+
+**O molde, que não muda de peça pra peça:**
+
+| Elemento | Regra |
+|---|---|
+| Fundo | Um quadro do próprio clipe de gente da peça, com véu escuro por cima (~0,75) |
+| Escudo | `logo.png`, ~150 px, acima do título |
+| Título | A pergunta do gancho, 2 linhas, ~130 px, 900, a segunda linha em ouro |
+| Subtítulo | Uma linha do que a peça entrega, ~54 px, metade em ouro |
+| Arroba | `@convocados.app` em pílula vazada de ouro |
+| **Área segura** | **Tudo entre `y=430` e `y=1500`.** A grade recorta o alto e o pé |
+
+**O que não vai na capa:** preço, nome de plano, "grátis". A capa é chamada, não
+condição comercial — o reel e a legenda dizem o resto.
+
 ---
 
 ## 9. Métricas
@@ -772,13 +2206,81 @@ visualização não entram na planilha** — são vaidade para este objetivo. Um
 | **Instalações ok, clube não nasce** | O problema é o onboarding, não o marketing | Esse número é o que importa de verdade. Vira tarefa de produto: onde o admin para no primeiro jogo? |
 | **Tudo parado 3 semanas** | Cadência ou pilar errado | Não aumente volume. Troque a **mistura**: dobre o pilar 1 por 2 semanas e meça |
 
-### Dois marcos
+### A linha de base — 07/12/2026
 
-- **18/12 (semana 4):** trocar os horários do plano pelos seus Insights; eleger os 2
-  ganchos campeões e remixar na semana 5.
-- **15/01 (semana 8):** decidir o ciclo seguinte com 8 semanas de dado próprio. Se o
-  pilar 1 dominar os envios, ele pode virar 40% da grade; se não, mude a mistura, não a
-  frequência.
+Compare com isto, não com benchmark. Duas primeiras semanas, 7 peças de feed:
+
+| Métrica | 07/12/2026 |
+|---|---|
+| Seguidores | 3 |
+| Contas alcançadas (28 dias) | 13 |
+| Envios | 0 |
+| Salvamentos | 0 |
+| **Toques no link** | **0** |
+| Instalações vindas do Instagram | 0 — consequência direta da linha acima |
+
+**Zero toque no link em duas semanas significa que o funil da seção anterior ainda não
+começou.** Não há o que diagnosticar na etapa 3 enquanto a etapa 1 está em 13. É por isso
+que a Fase 0 vem antes de qualquer ajuste de gancho, CTA ou horário.
+
+**Na faixa de até 50 seguidores a métrica-chefe muda:** é **seguidor vindo da rede real**,
+contado à mão, não toque no link. Toque no link volta a ser a chefe quando houver público
+a quem o link possa ser mostrado.
+
+### A medição — 25/12/2026, cinco semanas e 9 peças
+
+Puxada do Upload-Post (conta + post a post). Os números de conta são janela de 28
+dias; os de peça são vida inteira.
+
+| Métrica (conta) | 07/12 | 25/12 |
+|---|---|---|
+| Seguidores | 3 | **13** |
+| Contas alcançadas | 13 | **152** |
+| Visualizações | — | 274 |
+| Curtidas | — | 42 |
+| **Comentários** | 0 | **0** |
+| **Envios** | 0 | **0** |
+| **Salvamentos** | 0 | **0** |
+| Toques no link | 0 | **0** |
+
+Peça a peça, só os reels:
+
+| Data | Peça | Dur. | Views | Alcance | Curtidas | Skip | Watch médio |
+|---|---|---|---|---|---|---|---|
+| 10/12 **12h** | "Toda pelada tem esses 5" | 22s | **124** | **103** | 4 | 57,8% | 6,2s |
+| 15/12 22h | Fila de espera (R6) | 33s | 23 | 9 | 3 | 78,6% | 6,4s |
+| 17/12 22h | Churrasco (R8) | 38s | 4 | 7 | 2 | **25%** | **21,0s** |
+| 22/12 22h | Preço (R12) | 32s | 3 | 3 | 1 | 66,7% | 9,0s |
+
+**O que estes números dizem, sem suavizar:**
+
+1. **A curva é descendente, não ascendente.** 124 → 23 → 4 → 3. Os dois últimos reels
+   praticamente não saíram da conta. Produzir o 14º não resolve o que o 13º não teve.
+2. **A única peça que andou não era sobre o produto.** Lista de tipos de jogador, 22s,
+   CTA de comentário. E o alcance veio de fora: `NON_FOLLOWER 119` contra
+   `FOLLOWER 10`. Quando sai, sai para gente nova — o problema não é a bolha, é o
+   empurrão inicial.
+3. **Zero comentário, zero envio, zero salvamento em 9 peças.** É o alarme de verdade:
+   são exatamente os sinais que o Instagram usa para distribuir conta nova, e são a
+   tese da seção 1 deste plano (conteúdo **mandável**). 42 curtidas não compensam.
+4. **A R8 é a prova de que o conteúdo não é o gargalo.** 21 segundos de retenção média
+   num reel de 38, skip de 25% — de longe o melhor número de atenção da conta. Só que
+   7 pessoas viram.
+5. **Horário:** o único acerto saiu às **12h**; os três fracassos, às **22h**. Um ponto
+   não é prova, mas é a única diferença visível além do tema, e é grátis de testar.
+6. **Cuidado de leitura:** nestes volumes (3, 4, 7 views) qualquer razão é ruído — a
+   R8 chega a reportar alcance maior que views. O que não é ruído é a ordem de
+   grandeza.
+
+**A conclusão é a que já estava no título do PR de 09/12: semear a conta antes de
+produzir mais.** O plano tem uma Fase 0 para isto e ela não foi feita. Enquanto o
+alcance de uma peça for 3, nenhum ajuste de gancho, legenda ou capa é mensurável —
+não há amostra.
+
+**Próxima medição:** depois da R13 (05/01), com pelo menos três peças postadas às 12h,
+para separar horário de tema.
+
+### Dois marcos
 
 **Benchmark externo só como referência frouxa:** a Socialinsider aponta ~0,50% de
 engajamento médio em carrossel e ~0,48% em reel no 3º trimestre de 2026
@@ -809,8 +2311,22 @@ produto usa como bandeira contra o líder do nicho.
 **Nunca escrever, em nenhum formato:**
 
 - ❌ **"O PIX com IA é grátis"** / "grátis pra sempre" / "tudo de graça". É o gancho do
-  Pro. Hoje está liberado; "liberado hoje" e "grátis pra sempre" são frases diferentes.
-  Diga sempre: *"hoje tá liberado pra quem está começando com a gente."*
+  Pro.
+- ❌ **"Hoje tá liberado pra quem está começando com a gente."** Esta frase era, até
+  25/12/2026, o substituto que este plano mandava usar no lugar de "grátis".
+  **Aposentada.** Ela promete grandfathering quando o gating chegar, e ninguém decidiu
+  isso. No lugar dela, duas frases e só:
+  - **a régua, dita em voz alta e escrita grande:** *"o que faz o jogo acontecer —
+    convocar, sortear, fila de espera — é de graça, e sempre vai ser"*;
+  - **a nota de rodapé, miúda:** *"alguns recursos fazem parte do plano Pro."* Sem
+    dizer qual recurso nem quanto custa.
+
+  **Dizer o preço continua não só liberado como preferido.** A régua do produto é
+  `o que é jogo é grátis; o que é dinheiro é do plano pago`, e peça que vende a parte
+  paga mostra o `R$39,90/mês pelo clube todo` — foi o que a R13 acabou fazendo, depois
+  de tentar o rodapé sem valor e descartar. A régua inteira não precisa caber em cada
+  peça: não termine um reel de financeiro falando de sorteio só para dizer a metade
+  grátis.
 - ❌ **"Grátis pra sempre"** sobre qualquer coisa que não esteja na lista verde acima.
 - ❌ **"Sem limite"** / "jogadores ilimitados". O Free tem teto previsto (~25 membros,
   1 admin, histórico de 3 jogos) e multi-admin já é barrado por trigger no banco.
