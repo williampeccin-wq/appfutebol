@@ -45,8 +45,9 @@ python3 .claude/dev-server.py     # http://localhost:8000
 
 Serve `appfutebol_run` sem cache e injeta `?v=mtime` nos imports, então editar um
 arquivo e dar F5 basta. Não abra o `index.html` por `file://` — módulos ES exigem
-HTTP. O `env.js` aponta para o Supabase **dev**; o guard de ambiente bloqueia
-credencial de produção em localhost de propósito.
+HTTP. O `env.js` versionado aponta para **produção** (é o que o Pages publica) e o
+guard de ambiente o bloqueia em localhost de propósito. Para ver tela no local, use o
+`.claude/demo-server.mjs` (clube fictício, ver Pendências).
 
 ## Antes de commitar
 
@@ -101,8 +102,8 @@ curl -s https://www.convocados.app.br/ | grep -o '<title>[^<]*</title>'
 **As branches divergiram.** A `production` tem commits específicos do Harmonia que
 não estão no `main` — nunca faça push force de uma para a outra. Para levar um fix
 do Convocados ao Harmonia, use `cherry-pick` numa branch `port-v<versão>`. O
-conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados diz
-"churrasco".
+conflito quase sempre é vocabulário: o Harmonia diz "carne" na tela ("Dupla da carne")
+onde o Convocados diz "churrasco".
 
 ## Direção de produto (decidido em 13/10/2026)
 
@@ -228,6 +229,13 @@ deixa ler todos os clubes da pessoa, então **quem escolhe o clube é o código*
   06/12/2026, corrigido na migration `20261206120000`, aplicada nos dois projetos).
   Mexeu no trigger, rode `supabase/tests/promove-fila.pglite.mjs` (instruções no
   topo do arquivo).
+- **Churrasco adiado mora em `carne_rotation.skips`** (17/12/2026, v1.221.0 e Harmonia
+  v1.206.0). A dupla de uma data é `semana % N`, sem limite: só empurrar o `start_date`
+  faz a quarta pulada cair na **última** dupla do ciclo e abrir votação para ela. Por
+  isso "Adiar uma semana" também anota a data em `skips`. A regra está em
+  `domain/carne.js` e no `submit-rating`, e têm de bater. No servidor, dupla `null` quer
+  dizer "aceita qualquer alvo", então a data adiada precisa da recusa explícita
+  (`churrascoAdiado`). Teste: `tests/churrasco-adiamento.regression.mjs`.
 - **Comprovante "já foi usado antes" sem estar pago.** O `read-pix-receipt` deduplica
   pelo `e2e_id` que a visão lê, e a Chave Pix aleatória do recebedor (UUID) fica logo
   acima do "ID da transação" no print. Quando a visão devolvia a chave, ela entrava em

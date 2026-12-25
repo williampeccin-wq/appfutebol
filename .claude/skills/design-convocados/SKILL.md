@@ -288,7 +288,7 @@ Duas notas para não tropeçar em documentação antiga:
   No código, `modules.carne` existe no perfil padrão mas **nunca é consultado** —
   só `campeonato`, `votacao_desempenho` e `churrasco` são. O doc descreve plano,
   não o que está implementado.
-- Na branch `production` (Harmonia FC) a palavra de interface é **"carnê"**, não
+- Na branch `production` (Harmonia FC) a palavra de interface é **"carne"**, não
   "churrasco". Ao portar um commit para lá, mantenha a palavra da branch de
   destino — é o conflito mais comum do cherry-pick.
 
