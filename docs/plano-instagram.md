@@ -1016,7 +1016,7 @@ soltos. Voz: *"Você cuida do dinheiro da pelada. E se alguém pedir a conta?"*
 | 4 (18–24s) | Zoom num mês em **Aberto**, clique, vira pago e cai no caixa | *"Clica no mês que está aberto: marca pago e já lança no caixa."* `ABERTO = FALTA PAGAR` |
 | 5 (24–32s) | Campo da conferência: digita o saldo do extrato → `Bate com o caixa` | *"Você digita o saldo que está no banco e o app diz se bate com o caixa."* `BATE COM O CAIXA` |
 | 6 (32–38s) | Caso em que **não** bate: o aviso explicando a diferença | *"E quando não bate, ele diz o porquê: é o mesmo valor dos pagos que ainda não foram lançados."* `E DIZ O PORQUÊ` |
-| 7 (38–45s) | Clique em **Publicar resumo**; corta pro celular de um jogador na aba Financeiro | *"Publicou, todo mundo vê o saldo no próprio celular quando abre o app. Isso é do Pro — e hoje tá liberado pra quem está começando com a gente."* `PRESTAÇÃO DE CONTAS` |
+| 7 (38–45s) | O admin lança uma despesa no computador; **corta** pro celular de um jogador na aba Financeiro, com o saldo já sendo o novo | *"Você lança aqui, e no celular de todo mundo o caixa já está atualizado. Isso é do Pro — e hoje tá liberado pra quem está começando com a gente."* `PRESTAÇÃO DE CONTAS` |
 
 **Áudio:** **só voz**, sem música — é peça de credibilidade, como a R2 e a R11.
 **A cena 6 é a razão de existir deste reel.** "Confere com o banco" qualquer planilha faz;
@@ -1032,8 +1032,12 @@ encurtar, corte a 2, nunca a 6.
 - **O reel é 9:16 e a tela é larga.** Não mostre a tela inteira espremida: dê zoom em
   pedaços — a linha de um jogador, o campo da conferência, o aviso. O movimento entre os
   recortes é o que dá ritmo.
-- O jogador **vê só o resumo publicado**, não a tela do computador. A cena 7 tem de
-  deixar isso claro no corte, senão promete uma tela que o convidado não tem.
+- O jogador **vê o caixa só para leitura**, com setas para voltar os meses — não a tela
+  do computador, que é do admin. A cena 7 tem de deixar isso claro no corte, senão
+  promete ao convidado uma tela que ele não tem.
+- **Grave a cena 7 só depois da v1.231.0 estar no ar.** É ela que tira o "Publicar
+  resumo" e põe o caixa sempre atual. Gravar antes é filmar uma versão que ninguém tem
+  — e o reel iria ao ar mostrando um botão que já não existe.
 
 **Como gravar: há um clube de demonstração pronto.** Não grave em produção e não
 invente um mockup — o servidor em `.claude/demo-server.mjs`, no repositório principal
@@ -1045,9 +1049,11 @@ node .claude/demo-server.mjs
 ```
 
 - **Admin:** `http://localhost:8011/__in` · **Jogador:** `http://localhost:8011/__in?como=jogador`
-  (Bruno Teles). Os dois dividem a mesma sessão, então a ordem importa: entre como
-  admin, **publique o resumo**, e só depois entre como jogador. O resumo aparece certo
-  em 375×812, que é o recorte da cena 7.
+  (Bruno Teles). Os dois dividem a mesma sessão, então a ordem importa: grave o
+  lançamento como admin e só depois entre como jogador, para o celular já mostrar o
+  saldo novo. O recorte da cena 7 é 375×812.
+- O servidor está na branch **`feat/caixa-sempre-atual`**, já adaptado à tela nova do
+  jogador. As contas da cena 6 não mudaram com isso.
 - **A data é congelada em 24/12/2026** de propósito. Gravando em janeiro sem isso, a
   tabela abriria em 2027 com um mês só — e a cena 3 promete "o ano inteiro". Para mudar:
   `HOJE=AAAA-MM-DD node .claude/demo-server.mjs`.
@@ -1065,11 +1071,13 @@ node .claude/demo-server.mjs
 - ❌ Que **sincroniza** com planilha ou com o banco. Não sincroniza com nenhum dos dois:
   exporta CSV, e o saldo do banco é **digitado à mão** por quem confere. A cena 5 mostra
   justamente a digitação — filme o dedo digitando, não deixe parecer importação.
-- ❌ Que publicar o resumo **avisa** alguém. Não manda notificação: o jogador vê quando
-  abre a aba Financeiro. "Todo mundo vê quando abre o app" é a frase certa. *(Há uma
-  proposta de 24/12 para o "Publicar resumo" passar a avisar os jogadores. Enquanto ela
-  não estiver no ar, a regra acima vale como está — se entrar antes da gravação, a cena 7
-  muda e a fala é outra.)*
+- ❌ **"Publicar resumo".** O botão **deixou de existir** na v1.231.0: o jogador passou a
+  ver o caixa sempre atual, sem ninguém publicar nada. Mostrar ou citar o botão é filmar
+  uma tela que o app não tem mais.
+- ❌ **"Em tempo real"** ou "na hora". A frase é **"sempre atualizado"**. Com a aba aberta,
+  um lançamento novo leva até uns 15 segundos para aparecer — o corte da cena 7 pula essa
+  espera, que é edição normal, mas prometer instantâneo por escrito é outra coisa.
+- ❌ Que o app **avisa** alguém. Continua sem notificação: o jogador vê ao abrir a aba.
 
 **Legenda:**
 ```
@@ -1077,7 +1085,7 @@ Você cuida do dinheiro da pelada. Se alguém pedir a conta hoje, você tem resp
 
 No computador, o Convocados abre o ano inteiro numa tela: quem pagou e quem não pagou, mês a mês. Clica no mês em aberto e ele marca pago e lança no caixa.
 
-Digita o saldo que está no banco e o app diz se bate. Quando não bate, diz o porquê. Dá pra exportar tudo pro Excel, e publicar o resumo do mês pro grupo ver no celular.
+Digita o saldo que está no banco e o app diz se bate. Quando não bate, diz o porquê. Dá pra exportar tudo pro Excel — e o grupo vê o caixa no celular, sempre atualizado, sem você mandar nada.
 
 O financeiro faz parte do Pro, R$39,90/mês pelo clube todo, e hoje tá liberado pra quem está começando com a gente.
 
