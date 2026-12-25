@@ -11,6 +11,7 @@
 //   action:"delete_game"-> admin apaga os votos de um jogo: { action, game_key }
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { cadastroNoClube } from "../_shared/clube.js";
 
 // CORS restrito às origens do app (Cloudflare Pages do projeto + domínio próprio
 // futuro + localhost). Origem não reconhecida não recebe Allow-Origin → o
@@ -132,23 +133,23 @@ Deno.serve(async (req) => {
 
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
+  let body: Record<string, unknown> = {};
+  try { body = await req.json(); } catch (_) { /* corpo inválido */ }
+
   let singleTenant = false;
-  const voterRead = await admin
-    .from("players").select("id, is_admin, club_id, data").eq("auth_user_id", userId).maybeSingle();
-  let voter = voterRead.data as Voter | null;
+  const voterRead = await cadastroNoClube(admin, userId, body.club_id, "id, is_admin, club_id, data");
+  let voter = voterRead.player as Voter | null;
   if (voterRead.error && isMissingColumn(voterRead.error)) {
     singleTenant = true;
     const fallback = await admin
       .from("players").select("id, is_admin, data").eq("auth_user_id", userId).maybeSingle();
     voter = fallback.data as Voter | null;
   }
+  if (voterRead.motivo === "club_required") return json({ ok: false, error: "club_required" }, 409);
   if (!voter) return json({ ok: false, error: "player_not_found" }, 403);
   const voterId = String(voter.id);
   const clubId = String(voter.club_id || "");        // multi-tenant: clube do votante
   if (!clubId && !singleTenant) return json({ ok: false, error: "player_not_found" }, 403);
-
-  let body: Record<string, unknown> = {};
-  try { body = await req.json(); } catch (_) { /* corpo inválido */ }
 
   // ----- Admin: apaga votos de um jogo (limpeza ao excluir o jogo) -----
   if (body.action === "delete_game") {

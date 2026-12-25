@@ -22,6 +22,7 @@
 // A decisão de onde ele joga é do admin.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { cadastroNoClube } from "../_shared/clube.js";
 import webpush from "npm:web-push@3.6.7";
 
 const ALLOWED_ORIGIN = (o: string): boolean =>
@@ -91,7 +92,7 @@ Deno.serve(async (req) => {
 
   if (!VAPID_PUBLIC || !VAPID_PRIVATE) return json({ error: "vapid_not_configured" }, 500);
 
-  let payload: { game_key?: string; player_id?: string };
+  let payload: { club_id?: string; game_key?: string; player_id?: string };
   try {
     payload = await req.json();
   } catch {
@@ -113,8 +114,8 @@ Deno.serve(async (req) => {
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
   // Clube do chamador (multi-tenant): tudo abaixo opera dentro deste clube.
-  const { data: caller } = await admin
-    .from("players").select("club_id").eq("auth_user_id", userData.user.id).maybeSingle();
+  const { player: caller, motivo } = await cadastroNoClube(admin, userData.user.id, payload.club_id, "club_id");
+  if (motivo === "club_required") return json({ error: "club_required" }, 409);
   const clubId = String(caller?.club_id || "");
   if (!clubId) return json({ error: "unauthorized" }, 401);
 
@@ -202,12 +203,12 @@ Deno.serve(async (req) => {
   if (!adminIds.length) return json({ ok: true, notified: 0, skipped: "sem_admin" });
 
   const { data: subs } = await admin
-    .from("push_subscriptions").select("endpoint, p256dh, auth, player_id").in("player_id", adminIds);
+    .from("push_subscriptions").select("endpoint, p256dh, auth, player_id").in("player_id", adminIds).eq("club_id", clubId);
   if (!subs || !subs.length) return json({ ok: true, notified: 0, skipped: "sem_inscricao" });
 
   webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC, VAPID_PRIVATE);
   const receiptUrl = `${SUPABASE_URL}/functions/v1/send-overdue-reminders`;
-  const notification = JSON.stringify({ title, body, url: "./", logId, receiptUrl, anonKey: ANON });
+  const notification = JSON.stringify({ title, body, url: `./?clube=${clubId}`, logId, receiptUrl, anonKey: ANON });
 
   let sent = 0, failed = 0, removed = 0;
   for (const sub of subs) {

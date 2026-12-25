@@ -112,8 +112,8 @@ Deno.serve(async (req) => {
   let singleTenant = false;
 
   // Envia uma notificação para uma lista de inscrições; remove as mortas.
-  async function pushTo(subs: Array<{ endpoint: string; p256dh: string; auth: string }>, title: string, body: string) {
-    const payload = JSON.stringify({ title, body, url: "./" });
+  async function pushTo(subs: Array<{ endpoint: string; p256dh: string; auth: string }>, title: string, body: string, clubId: string) {
+    const payload = JSON.stringify({ title, body, url: `./?clube=${clubId}` });
     let sent = 0, removed = 0;
     // 04/09/2026: os erros que não fossem 404/410 eram engolidos e o resultado do
     // envio era descartado pelo chamador. O push_log gravava status "sent" ANTES
@@ -215,6 +215,7 @@ Deno.serve(async (req) => {
     subs: Array<{ endpoint: string; p256dh: string; auth: string; player_id?: string | null }>,
     fixos: { dentro: string[]; fila: string[] },
     quando: string,
+    clubId: string,
   ) {
     const dentro = new Set(fixos.dentro);
     const fila = new Set(fixos.fila);
@@ -223,9 +224,9 @@ Deno.serve(async (req) => {
       return grupo ? grupo.has(id) : !dentro.has(id) && !fila.has(id);
     });
     const partes = [
-      await pushTo(de(dentro), "Você está no jogo ⚽", `Jogo${quando}: você já está confirmado. Não vai? Avise no app.`),
-      await pushTo(de(fila), "Você está na fila ⏳", `O jogo${quando} abriu cheio e você entrou na fila de espera. Abrindo vaga, você entra.`),
-      await pushTo(de(null), "Jogo aberto ⚽", `O jogo${quando} abriu com os fixos já dentro. Quer jogar? Confirme no app.`),
+      await pushTo(de(dentro), "Você está no jogo ⚽", `Jogo${quando}: você já está confirmado. Não vai? Avise no app.`, clubId),
+      await pushTo(de(fila), "Você está na fila ⏳", `O jogo${quando} abriu cheio e você entrou na fila de espera. Abrindo vaga, você entra.`, clubId),
+      await pushTo(de(null), "Jogo aberto ⚽", `O jogo${quando} abriu com os fixos já dentro. Quer jogar? Confirme no app.`, clubId),
     ];
     return {
       sent: partes.reduce((n, p) => n + p.sent, 0),
@@ -392,8 +393,8 @@ Deno.serve(async (req) => {
                   : `Já dá para confirmar presença no jogo${quando}.`;
                 if (await claim(KIND_OPEN, gameKey, title, body, clubId)) {
                   const r = fixos
-                    ? await pushDeFixos(subs || [], fixos, quando)
-                    : await pushTo(subs || [], title, body);
+                    ? await pushDeFixos(subs || [], fixos, quando, clubId)
+                    : await pushTo(subs || [], title, body, clubId);
                   out.push_sent = (out.push_sent as number || 0) + r.sent;
                   out.push_failed = (out.push_failed as number || 0) + r.errors.length;
                   if (r.errors.length) out.push_error = r.errors[0];
@@ -421,7 +422,7 @@ Deno.serve(async (req) => {
           const title = "Vote no churrasco 🥩🔥";
           const body = `Dê a nota da dupla da carne${g.game_date ? ` do jogo de ${formatGameDate(String(g.game_date))}` : ""}.`;
           if (!(await claim(KIND_CHURR, gameKey, title, body, clubId))) continue;
-          await pushTo(await subsOfChurrasco(clubId, gameKey), title, body);
+          await pushTo(await subsOfChurrasco(clubId, gameKey), title, body, clubId);
           out.churrasco = (out.churrasco as number) + 1;
         }
       }
@@ -446,7 +447,7 @@ Deno.serve(async (req) => {
           const title = "Votação encerrada ⭐";
           const body = `Saíram as notas do jogo${g.game_date ? ` de ${formatGameDate(String(g.game_date))}` : ""}. Veja quem foi o craque.`;
           if (!(await claimUmaVez(KIND_NOTAS, gameKey, title, body, clubId))) continue;
-          const r = await pushTo(await subsOfClub(clubId), title, body);
+          const r = await pushTo(await subsOfClub(clubId), title, body, clubId);
           out.notas = (out.notas as number) + 1;
           const upd = admin.from("push_log")
             .update({ status: r.sent > 0 ? "sent" : "failed",

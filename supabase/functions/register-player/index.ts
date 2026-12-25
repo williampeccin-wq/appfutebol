@@ -6,9 +6,13 @@
 // todos SEM login. Aqui a validação e a criação ocorrem no servidor; o cliente
 // anônimo só chama esta função. Depois disso as policies anon podem ser dropadas.
 //
-// Fluxo: valida input → checa telefone duplicado → decide isFirstPlayer (count) →
-// cria o usuário no Auth (email_confirm) → insere a linha em players → loga com a
-// senha e DEVOLVE a sessão (o cliente adota via loginWithPasskeySession).
+// Fluxo: valida input → resolve o clube → cria o usuário no Auth (email_confirm) →
+// insere a linha em players → loga com a senha e DEVOLVE a sessão (o cliente adota
+// via loginWithPasskeySession).
+//
+// Uma pessoa pode estar em vários clubes com a MESMA conta. O telefone só é
+// recusado se já estiver naquele clube; se já é conta em outro, entra com a senha
+// dela. Quem está logado usa `mode: "add_club"` e não digita senha nem ficha.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import webpush from "npm:web-push@3.6.7";
@@ -82,7 +86,7 @@ async function notifyAdminsOfRegistration(admin: any, playerName: string, clubId
     const notification = JSON.stringify({
       title: "Novo cadastro 📝",
       body: `${playerName} quer entrar no grupo. Toque para aprovar.`,
-      url: "./",
+      url: `./?clube=${clubId}`,
     });
     for (const sub of subs) {
       try {
@@ -164,31 +168,56 @@ Deno.serve(async (req) => {
   let payload: Record<string, unknown> = {};
   try { payload = await req.json(); } catch (_) { return json({ ok: false, error: "bad_request" }, 400); }
 
+  const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
+
+  // --- Já está logado e quer entrar em (ou criar) OUTRO clube ---
+  // A sessão é a prova de quem é: nada de senha, e a ficha vem do cadastro que a
+  // pessoa já tem, não do corpo. O telefone é o da CONTA (o e-mail técnico).
+  let logado: { id: string } | null = null;
+  let ficha: Record<string, unknown> = payload;
+  if (payload.mode === "add_club") {
+    const token = (req.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "").trim();
+    if (!token || token === ANON) return json({ ok: false, error: "unauthorized", message: "Faça login de novo." }, 401);
+    const { data: quem, error: quemErr } = await createClient(SUPABASE_URL, ANON).auth.getUser(token);
+    if (quemErr || !quem?.user?.id) return json({ ok: false, error: "unauthorized", message: "Faça login de novo." }, 401);
+    logado = { id: quem.user.id };
+    const { data: atuais, error: atuaisErr } = await admin
+      .from("players").select("data").eq("auth_user_id", logado.id);
+    if (atuaisErr) { console.error("[register] ficha:", atuaisErr.message); return json({ ok: false, error: "lookup_failed" }, 500); }
+    const d = ((atuais || [])[0]?.data || {}) as Record<string, unknown>;
+    ficha = {
+      name: d.name, birthDate: d.birthDate, position: d.position,
+      role: d.role === "carne" || d.plays_football === false ? "carne" : "player",
+      phone: String(quem.user.email || "").split("@")[0],
+      guardianName: d.guardian_name, guardianPhone: d.guardian_phone,
+    };
+  }
+
   // --- Validação (espelha o cliente) ---
-  const name = String(payload.name || "").trim();
-  const phone = normalizePhone(payload.phone);
-  const birthDate = String(payload.birthDate || "").trim();
-  const role = payload.role === "carne" ? "carne" : "player";
-  const position = role === "player" ? normalizePosition(payload.position) : null;
+  const name = String(ficha.name || "").trim();
+  const phone = normalizePhone(ficha.phone);
+  const birthDate = String(ficha.birthDate || "").trim();
+  const role = ficha.role === "carne" ? "carne" : "player";
+  const position = role === "player" ? normalizePosition(ficha.position) : null;
   const password = String(payload.password || "").trim();
 
   if (!name) return json({ ok: false, error: "missing_name", message: "Informe o nome." });
   if (phone.length < 10 || phone.length > 11) return json({ ok: false, error: "bad_phone", message: "Informe um telefone válido." });
-  if (!birthDate) return json({ ok: false, error: "missing_birthdate", message: "Informe a data de nascimento." });
-  if (role === "player" && !position) return json({ ok: false, error: "missing_position", message: "Selecione a posição em campo." });
-  if (password.length < 6) return json({ ok: false, error: "weak_password", message: "A senha precisa ter pelo menos 6 caracteres." });
+  // Quem já está dentro pode ter sido cadastrado pelo admin, sem a data.
+  if (!logado && !birthDate) return json({ ok: false, error: "missing_birthdate", message: "Informe a data de nascimento." });
+  if (role === "player" && !position) return json({ ok: false, error: "missing_position", message: logado ? "Escolha sua posição em campo no Perfil e tente de novo." : "Selecione a posição em campo." });
+  if (!logado && password.length < 6) return json({ ok: false, error: "weak_password", message: "A senha precisa ter pelo menos 6 caracteres." });
 
   // Menor de 18: exige responsável legal (LGPD art. 14 / ECA). Revalida no servidor.
   const age = ageFromBirthDate(birthDate);
   const isMinor = age !== null && age < 18;
-  const guardianName = String(payload.guardianName || "").trim();
-  const guardianPhone = normalizePhone(payload.guardianPhone);
+  const guardianName = String(ficha.guardianName || "").trim();
+  const guardianPhone = normalizePhone(ficha.guardianPhone);
   if (isMinor && (!guardianName || guardianPhone.length < 10)) {
     return json({ ok: false, error: "guardian_required", message: "Cadastro de menor: informe o responsável legal (nome e telefone)." });
   }
 
   const technicalEmail = `${phone}@${TECHNICAL_EMAIL_DOMAIN}`;
-  const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
   // --- Onboarding multi-tenant: criar um clube OU entrar por código ---
   const clubMode = payload.clubMode === "create" ? "create"
@@ -210,13 +239,7 @@ Deno.serve(async (req) => {
     return json({ ok: false, error: "rate_limited", message: "Muitas tentativas deste dispositivo. Aguarde alguns minutos e tente de novo." }, 429);
   }
 
-  // --- 1) Telefone duplicado? (MVP: telefone é GLOBAL = 1 conta = 1 clube) ---
-  const { data: dup, error: dupErr } = await admin
-    .from("players").select("id").eq("data->>phone", phone).limit(1).maybeSingle();
-  if (dupErr) { console.error("[register] dup check:", dupErr.message); return json({ ok: false, error: "lookup_failed" }, 500); }
-  if (dup?.id) return json({ ok: false, error: "duplicate_phone", message: "Esse telefone já está cadastrado." });
-
-  // --- 2) Entrar por código: resolve o clube ANTES de criar a conta (fail fast) ---
+  // --- 1) Entrar por código: resolve o clube ANTES de criar a conta (fail fast) ---
   let joinClubId: string | null = null;
   if (clubMode === "join") {
     const { data: found, error: findErr } = await admin
@@ -233,23 +256,66 @@ Deno.serve(async (req) => {
     }
   }
 
-  // --- 3) Cria o usuário no Auth (já confirmado) ---
-  const { data: created, error: createErr } = await admin.auth.admin.createUser({
-    email: technicalEmail,
-    password,
-    email_confirm: true,
-    user_metadata: { name, phone, birthDate, login_type: "phone_password" },
-  });
-  if (createErr || !created?.user?.id) {
-    // Corrida/duplicado no Auth (email único) → trata como telefone já usado.
-    const msg = String(createErr?.message || "");
-    if (/already|exists|registered|duplicate/i.test(msg)) {
-      return json({ ok: false, error: "duplicate_phone", message: "Esse telefone já está cadastrado." });
+  // --- 2) Esse telefone já está NESTE clube? Em outro, pode: é a mesma pessoa. ---
+  // `semLogin` é o cadastro que o admin fez à mão e ninguém assumiu ainda.
+  let semLogin: { id: string; data: Record<string, unknown> } | null = null;
+  if (joinClubId) {
+    const { data: mesmos, error: dupErr } = await admin
+      .from("players").select("id, auth_user_id, data").eq("club_id", joinClubId).eq("data->>phone", phone);
+    if (dupErr) { console.error("[register] dup check:", dupErr.message); return json({ ok: false, error: "lookup_failed" }, 500); }
+    if ((mesmos || []).some((p) => p.auth_user_id)) {
+      return json({ ok: false, error: "already_member", message: logado ? "Você já está nesse clube." : "Esse telefone já está cadastrado nesse clube. Entre com a sua senha." });
     }
-    console.error("[register] createUser:", msg);
-    return json({ ok: false, error: "create_user_failed" }, 500);
+    semLogin = (mesmos || [])[0] || null;
+    // Excluído pelo admin: voltar é decisão dele, não de quem tem o código.
+    if (semLogin?.data?.deleted === true) {
+      return json({ ok: false, error: "removed_from_club", message: "Seu cadastro foi removido desse clube. Fale com o administrador." });
+    }
   }
-  const authUserId = created.user.id;
+
+  // --- 3) A conta: a da sessão, a que já existe (com a senha dela) ou uma nova ---
+  const DUPLICADO = { ok: false, error: "duplicate_phone", message: "Esse telefone já está cadastrado." };
+  let authUserId = logado?.id || "";
+  let contaNova = false;
+  if (!authUserId && !semLogin) {
+    const { data: created, error: createErr } = await admin.auth.admin.createUser({
+      email: technicalEmail,
+      password,
+      email_confirm: true,
+      user_metadata: { name, phone, birthDate, login_type: "phone_password" },
+    });
+    if (created?.user?.id) {
+      authUserId = created.user.id;
+      contaNova = true;
+    } else if (!/already|exists|registered|duplicate/i.test(String(createErr?.message || ""))) {
+      console.error("[register] createUser:", createErr?.message);
+      return json({ ok: false, error: "create_user_failed" }, 500);
+    }
+  }
+  if (!authUserId) {
+    // O telefone já é uma conta. Só a senha DELA prova que é a mesma pessoa.
+    const { data: entrou } = await createClient(SUPABASE_URL, ANON).auth.signInWithPassword({ email: technicalEmail, password });
+    if (!entrou?.user?.id) {
+      // Cadastro feito pelo admin: sem a senha, segue a regra de sempre (ele cria o acesso).
+      return json(semLogin ? DUPLICADO : {
+        ok: false, error: "account_exists",
+        message: "Esse telefone já tem conta no Convocados. Use a senha dessa conta para entrar no novo clube.",
+      });
+    }
+    authUserId = entrou.user.id;
+  }
+  // Desfaz só o que ESTA chamada criou: apagar uma conta que já existia tiraria a
+  // pessoa dos outros clubes.
+  const desfazConta = async () => {
+    if (contaNova) await admin.auth.admin.deleteUser(authUserId).catch(() => {});
+  };
+
+  if (joinClubId) {
+    // Mesma conta com outro telefone no cadastro (o admin pode ter corrigido).
+    const { data: ja } = await admin
+      .from("players").select("id").eq("club_id", joinClubId).eq("auth_user_id", authUserId).limit(1);
+    if (ja?.length) return json({ ok: false, error: "already_member", message: "Você já está nesse clube." });
+  }
 
   // --- 4) Resolve o clube final: CRIA um novo OU usa o do código ---
   let clubId: string;
@@ -268,11 +334,11 @@ Deno.serve(async (req) => {
       if (!error && data) { newClub = data as { id: string; invite_code: string }; break; }
       if (error && error.code === "23505") continue; // colisão de code/slug → tenta outro
       console.error("[register] create club:", error?.message);
-      await admin.auth.admin.deleteUser(authUserId).catch(() => {});
+      await desfazConta();
       return json({ ok: false, error: "create_club_failed" }, 500);
     }
     if (!newClub) {
-      await admin.auth.admin.deleteUser(authUserId).catch(() => {});
+      await desfazConta();
       return json({ ok: false, error: "create_club_failed" }, 500);
     }
     clubId = newClub.id;
@@ -286,8 +352,11 @@ Deno.serve(async (req) => {
   const isPending = clubMode === "join";
 
   // --- 5) Insere a linha em players (club_id explícito p/ o clube resolvido) ---
-  const playerId = `p${Date.now()}`;
+  const playerId = semLogin?.id || `p${Date.now()}`;
   const playerData = {
+    // Assumindo o cadastro que o admin já tinha feito: o que ele anotou fica (foto,
+    // mensalidade), e a ficha da pessoa entra por cima. Volta a pender de aprovação.
+    ...(semLogin?.data || {}),
     id: playerId,
     auth_user_id: authUserId,
     email: technicalEmail,
@@ -299,7 +368,7 @@ Deno.serve(async (req) => {
     plays_football: role === "player",
     in_carne_group: true,
     position,
-    mens_ok: false,
+    mens_ok: semLogin?.data?.mens_ok === true,
     is_admin: isAdmin,
     // Entrar por código NÃO dá acesso ao grupo: entra pendente de aprovação do
     // admin do clube. Quem cria o clube (dono) já entra aprovado.
@@ -312,19 +381,20 @@ Deno.serve(async (req) => {
       parental_consent_at: new Date().toISOString(),
     } : {}),
   };
-  const { error: insErr } = await admin.from("players").insert({
-    id: playerId,
+  const linha = {
     auth_user_id: authUserId,
     is_admin: isAdmin,
-    club_id: clubId,
     data: playerData,
     updated_at: new Date().toISOString(),
-  });
+  };
+  const { error: insErr } = semLogin
+    ? await admin.from("players").update(linha).eq("id", semLogin.id).eq("club_id", clubId).is("auth_user_id", null)
+    : await admin.from("players").insert({ id: playerId, club_id: clubId, ...linha });
   if (insErr) {
     // Não deixa órfãos: desfaz o usuário do Auth e, se criamos um clube só pra
     // este dono, remove o clube órfão também.
     console.error("[register] insert player:", insErr.message);
-    await admin.auth.admin.deleteUser(authUserId).catch(() => {});
+    await desfazConta();
     if (clubMode === "create") { try { await admin.from("clubs").delete().eq("id", clubId); } catch (_) { /* best-effort */ } }
     return json({ ok: false, error: "insert_player_failed" }, 500);
   }
@@ -351,17 +421,23 @@ Deno.serve(async (req) => {
   // Entrar por código = pendente: avisa os admins DAQUELE clube (best-effort).
   if (isPending) await notifyAdminsOfRegistration(admin, name, clubId);
 
-  // --- 5) Loga com a senha e devolve a sessão (cliente adota) ---
+  // Já estava logado: a sessão dele segue valendo, só muda o clube aberto.
+  if (logado) {
+    return json({ ok: true, club_id: clubId, pending: isPending, club: createdInviteCode ? { invite_code: createdInviteCode } : null });
+  }
+
+  // --- 6) Loga com a senha e devolve a sessão (cliente adota) ---
   try {
     const anonClient = createClient(SUPABASE_URL, ANON);
     const { data: signIn, error: signErr } = await anonClient.auth.signInWithPassword({ email: technicalEmail, password });
     if (signErr || !signIn?.session) {
       // Cadastro OK, mas login automático falhou → cliente cai no login manual.
-      return json({ ok: true, session: null, club: createdInviteCode ? { invite_code: createdInviteCode } : null, message: "Cadastro realizado. Faça login." });
+      return json({ ok: true, session: null, club_id: clubId, club: createdInviteCode ? { invite_code: createdInviteCode } : null, message: "Cadastro realizado. Faça login." });
     }
     const s = signIn.session;
     return json({
       ok: true,
+      club_id: clubId,
       // Ao CRIAR um clube, devolve o invite_code p/ a UI mostrar e o dono compartilhar.
       club: createdInviteCode ? { invite_code: createdInviteCode } : null,
       session: { access_token: s.access_token, refresh_token: s.refresh_token, expires_at: s.expires_at, user: s.user },

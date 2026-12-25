@@ -9,6 +9,7 @@
 //   3) envia o push e registra (enviada/entregue/aberta via send-overdue-reminders).
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { cadastroNoClube } from "../_shared/clube.js";
 import webpush from "npm:web-push@3.6.7";
 
 const ALLOWED_ORIGIN = (o: string): boolean =>
@@ -53,7 +54,7 @@ Deno.serve(async (req) => {
 
   if (!VAPID_PUBLIC || !VAPID_PRIVATE) return json({ error: "vapid_not_configured" }, 500);
 
-  let payload: { game_key?: string; player_ids?: string[] };
+  let payload: { club_id?: string; game_key?: string; player_ids?: string[] };
   try {
     payload = await req.json();
   } catch {
@@ -79,8 +80,8 @@ Deno.serve(async (req) => {
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
 
   // Clube do chamador (multi-tenant): tudo abaixo opera dentro deste clube.
-  const { data: caller } = await admin
-    .from("players").select("club_id").eq("auth_user_id", userData.user.id).maybeSingle();
+  const { player: caller, motivo } = await cadastroNoClube(admin, userData.user.id, payload.club_id, "club_id");
+  if (motivo === "club_required") return json({ error: "club_required" }, 409);
   const clubId = String(caller?.club_id || "");
   if (!clubId) return json({ error: "unauthorized" }, 401);
 
@@ -116,7 +117,7 @@ Deno.serve(async (req) => {
     if (!confirmed) { skippedNotConfirmed += 1; continue; }
 
     // Nome (para personalizar).
-    const { data: pRow } = await admin.from("players").select("data").eq("id", playerId).maybeSingle();
+    const { data: pRow } = await admin.from("players").select("data").eq("id", playerId).eq("club_id", clubId).maybeSingle();
     const firstName = String((pRow?.data as Record<string, unknown> | null)?.name || "").split(" ")[0] || "jogador";
 
     const title = "Você está dentro! ⚽";
@@ -137,10 +138,10 @@ Deno.serve(async (req) => {
 
     // 3) Envia para todas as inscrições do jogador.
     const { data: subs } = await admin
-      .from("push_subscriptions").select("endpoint, p256dh, auth").eq("player_id", playerId);
+      .from("push_subscriptions").select("endpoint, p256dh, auth").eq("player_id", playerId).eq("club_id", clubId);
     if (!subs || !subs.length) continue;
 
-    const notification = JSON.stringify({ title, body, url: "./", logId, receiptUrl, anonKey: ANON });
+    const notification = JSON.stringify({ title, body, url: `./?clube=${clubId}`, logId, receiptUrl, anonKey: ANON });
     for (const sub of subs) {
       try {
         await webpush.sendNotification(

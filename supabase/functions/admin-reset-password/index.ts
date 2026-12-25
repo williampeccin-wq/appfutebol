@@ -13,7 +13,7 @@
 //
 //   1. Autentica o chamador pelo Bearer token (getUser).
 //   2. O chamador tem de ser ADMIN e ter club_id.
-//   3. O jogador-alvo tem de ser DO MESMO CLUBE. Alvo vem por player_id; o
+//   3. O jogador-alvo tem de ser DO MESMO CLUBE, e SÓ dele (a senha abre todos). Alvo vem por player_id; o
 //      auth_user_id é resolvido no servidor, nunca aceito do corpo.
 //
 // Modos:
@@ -21,6 +21,7 @@
 //   create_access   — cria o usuário no Auth e vincula ao jogador.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { cadastroNoClube, temOutroClube } from "../_shared/clube.js";
 
 // CONGELADO. Toda conta do app foi criada com este domínio; trocar sem migrar
 // o Auth desloga todo mundo. Espelha js/services/auth.service.js.
@@ -107,12 +108,13 @@ Deno.serve(async (req) => {
   });
 
   // --- 2) O chamador é admin de um clube? ---
-  const { data: caller, error: callerErr } = await admin
-    .from("players").select("id, is_admin, club_id").eq("auth_user_id", callerAuthId).maybeSingle();
+  const { player: caller, motivo, error: callerErr } = await cadastroNoClube(
+    admin, callerAuthId, body.club_id, "id, is_admin, club_id");
   if (callerErr) {
     console.error("[admin-reset-password] lookup caller:", callerErr.message);
     return json({ ok: false, error: "lookup_failed" }, 500);
   }
+  if (motivo === "club_required") return json({ ok: false, error: "club_required" }, 409);
   if (!caller?.is_admin) return json({ ok: false, error: "not_admin" }, 403);
   if (!caller.club_id) return json({ ok: false, error: "caller_without_club" }, 403);
 
@@ -137,6 +139,13 @@ Deno.serve(async (req) => {
   // --- 4) Executa ---
   if (mode === "reset_password") {
     if (!target.auth_user_id) return json({ ok: false, error: "player_without_access" }, 400);
+
+    // A senha é da PESSOA, não do clube: trocá-la aqui abriria a conta dela nos
+    // outros clubes. Quem está em mais de um pede ao suporte
+    // (supabase/ADHOC_redefinir_senha_multi_clube.sql).
+    if (await temOutroClube(admin, String(target.auth_user_id), String(caller.club_id))) {
+      return json({ ok: false, error: "multi_club_player" }, 409);
+    }
 
     const { error } = await admin.auth.admin.updateUserById(String(target.auth_user_id), {
       password: newPassword,
@@ -182,6 +191,11 @@ Deno.serve(async (req) => {
       if (!existing?.id) {
         console.error("[admin-reset-password] create user:", createErr?.message);
         return json({ ok: false, error: "auth_create_failed" }, 500);
+      }
+      // O telefone já é a conta de alguém em outro clube. Trocar a senha daqui
+      // entregaria essa conta a qualquer admin que cadastrasse o número.
+      if (await temOutroClube(admin, existing.id, String(caller.club_id))) {
+        return json({ ok: false, error: "phone_has_account" }, 409);
       }
       const { error: pwErr } = await admin.auth.admin.updateUserById(existing.id, { password: newPassword });
       if (pwErr) {

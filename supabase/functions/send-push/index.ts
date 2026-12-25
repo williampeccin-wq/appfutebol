@@ -1,4 +1,5 @@
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { cadastroNoClube } from "../_shared/clube.js";
 import webpush from "npm:web-push@3.6.7";
 
 const ALLOWED_ORIGIN = (o: string): boolean =>
@@ -59,20 +60,25 @@ Deno.serve(async (req) => {
   const user = userData?.user;
   if (!user) return json({ error: "unauthorized" }, 401);
 
+  // 2) Payload (antes da autorização: é ele que diz de qual clube se trata)
+  let payload: { action?: string; target?: string; title?: string; body?: string; url?: string; game_key?: string; kind?: string; club_id?: string };
+  try {
+    payload = await req.json();
+  } catch {
+    return json({ error: "invalid_json" }, 400);
+  }
+
   const admin = createClient(SUPABASE_URL, SERVICE_ROLE);
   let singleTenant = false;
-  const playerRead = await admin
-    .from("players")
-    .select("is_admin, club_id")
-    .eq("auth_user_id", user.id)
-    .maybeSingle();
-  let player = playerRead.data as { is_admin?: boolean; club_id?: string } | null;
+  const playerRead = await cadastroNoClube(admin, user.id, payload.club_id, "is_admin, club_id");
+  let player = playerRead.player as { is_admin?: boolean; club_id?: string } | null;
   if (playerRead.error && isMissingColumn(playerRead.error)) {
     singleTenant = true;
     const fallback = await admin
       .from("players").select("is_admin").eq("auth_user_id", user.id).maybeSingle();
     player = fallback.data as { is_admin?: boolean } | null;
   }
+  if (playerRead.motivo === "club_required") return json({ error: "club_required" }, 409);
 
   if (!player?.is_admin) return json({ error: "forbidden" }, 403);
 
@@ -83,13 +89,8 @@ Deno.serve(async (req) => {
   const callerClubId = player.club_id;
   if (!callerClubId && !singleTenant) return json({ error: "club_not_resolved" }, 403);
 
-  // 2) Payload
-  let payload: { action?: string; target?: string; title?: string; body?: string; url?: string; game_key?: string; kind?: string };
-  try {
-    payload = await req.json();
-  } catch {
-    return json({ error: "invalid_json" }, 400);
-  }
+  // Quem está em mais de um clube tem de cair no clube do aviso, não no último aberto.
+  const abrirNoClube = singleTenant ? "./" : `./?clube=${callerClubId}`;
 
   webpush.setVapidDetails(VAPID_SUBJECT, VAPID_PUBLIC, VAPID_PRIVATE);
 
@@ -175,7 +176,7 @@ Deno.serve(async (req) => {
       subs = s || [];
     }
 
-    const notif = JSON.stringify({ title, body, url: "./" });
+    const notif = JSON.stringify({ title, body, url: abrirNoClube });
     const r = await pushTo(subs, notif);
     return json({ ok: true, ...r, total: subs.length });
   }
@@ -187,7 +188,7 @@ Deno.serve(async (req) => {
   const notification = JSON.stringify({
     title: payload.title || "Convocados",
     body: payload.body || "",
-    url: payload.url || "./",
+    url: payload.url && payload.url !== "./" ? payload.url : abrirNoClube,
   });
 
   let query = admin.from("push_subscriptions").select("endpoint, p256dh, auth, player_id");

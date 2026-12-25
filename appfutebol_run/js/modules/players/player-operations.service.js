@@ -7,6 +7,12 @@ import {
   restoreDeletedPlayerByPhone,
 } from '../../services/storage.supabase.js';
 import { assertCriticalOperationAllowed } from '../../services/environment.guard.js';
+import { comClube } from '../../services/clube-ativo.js';
+
+const RECUSAS = {
+  multi_club_player: 'Este jogador também está em outro clube, então a senha dele não pode ser trocada por aqui. Peça ao suporte do Convocados.',
+  phone_has_account: 'Este telefone já tem conta no Convocados. Passe o código do clube: a pessoa entra com a senha que já usa.',
+};
 
 function normalizePhone(value) {
   return String(value || '').replace(/\D/g, '');
@@ -36,7 +42,7 @@ async function callAdminPasswordFunction(payload) {
       'Content-Type': 'application/json',
       Authorization: `Bearer ${getStoredAccessToken()}`,
     },
-    body: JSON.stringify(payload),
+    body: JSON.stringify({ ...comClube(), ...payload }),
   });
 
   const data = await response.json().catch(() => ({}));
@@ -46,7 +52,7 @@ async function callAdminPasswordFunction(payload) {
       ok: false,
       reason: `admin_password_function_failed_${response.status}`,
       status: response.status,
-      message: data?.error || 'Falha na operação de acesso.',
+      message: RECUSAS[data?.error] || data?.error || 'Falha na operação de acesso.',
       data,
     };
   }

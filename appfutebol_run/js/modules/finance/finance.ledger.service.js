@@ -3,6 +3,8 @@
 // Leitura via REST (RLS: só admin do clube lê/escreve). Cache preenchido async,
 // UI lê o cache síncrono (mesmo padrão de ratings.service). Ver docs/finance-design.md.
 
+import { comClube, filtroDoClube } from '../../services/clube-ativo.js';
+
 function getSupabase() {
   const cfg = window.HARMONIA_SUPABASE || {};
   return { url: String(cfg.url || '').replace(/\/+$/, ''), anonKey: cfg.anonKey || '' };
@@ -46,7 +48,7 @@ export async function loadLedgerCache(force = false) {
   }
   try {
     const sel = 'select=id,kind,category,amount,date,description,player_id,source,created_at';
-    const resp = await fetch(`${url}/rest/v1/finance_entries?${sel}&order=date.desc,created_at.desc`, { headers: headers() });
+    const resp = await fetch(`${url}/rest/v1/finance_entries?${sel}${filtroDoClube()}&order=date.desc,created_at.desc`, { headers: headers() });
     if (!resp.ok) { _cache.failed = true; return { ok: false, rows: _cache.rows }; }
     const rows = await resp.json();
     _cache = { rows: Array.isArray(rows) ? rows : [], loadedAt: Date.now(), ok: true, failed: false };
@@ -121,6 +123,7 @@ export async function chargeMember(playerId, name = '', amount = 0) {
       method: 'POST',
       headers: headers(),
       body: JSON.stringify({
+        ...comClube(),
         target: String(playerId),
         title: 'Falta pagar a mensalidade',
         body: `Opa${primeiro ? ', ' + primeiro : ''}! Sua mensalidade${valor} está em aberto. Manda o PIX quando puder. 🙏`,

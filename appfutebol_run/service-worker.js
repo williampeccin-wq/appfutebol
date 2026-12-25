@@ -111,7 +111,12 @@ self.addEventListener('notificationclick', (event) => {
       sendPushReceipt(info.receiptUrl, info.anonKey, info.logId, 'opened'),
       self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clientList) => {
         for (const client of clientList) {
-          if ('focus' in client) return client.focus();
+          if ('focus' in client) {
+            // App já aberto, talvez em outro clube: ele troca sozinho.
+            const clube = new URL(targetUrl, self.location.href).searchParams.get('clube');
+            if (clube) client.postMessage({ tipo: 'abrir-clube', clube });
+            return client.focus();
+          }
         }
         if (self.clients.openWindow) return self.clients.openWindow(targetUrl);
         return undefined;

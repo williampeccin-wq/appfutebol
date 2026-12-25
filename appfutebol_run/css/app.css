@@ -7842,3 +7842,114 @@ body.vote-open { overflow: hidden; }
 .notas-rodada-linha.is-craque .notas-rodada-nota { color: var(--hfc-gold-200); }
 .notas-rodada-nota.is-poucos { font-size: 13px; font-weight: 600; color: var(--hfc-text-muted); }
 .notas-rodada-modal .perf-vote-actions { margin-top: 12px; }
+
+/* ---- Vários clubes: seletor no cabeçalho, lista no perfil e no modal ---- */
+.header-clube {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: -8px 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--hfc-gold-200);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.header-clube-nome {
+  max-width: 52vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.header-clube-seta {
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(45deg);
+}
+.clubes-perfil {
+  display: grid;
+  gap: 8px;
+  margin: 16px 0;
+}
+.clubes-titulo {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hfc-text-muted);
+}
+.clubes-lista {
+  display: grid;
+  gap: 8px;
+}
+.clubes-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 1px solid var(--hfc-glass-border);
+  border-radius: 12px;
+  background: var(--hfc-glass-2);
+  color: var(--hfc-text);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.clubes-item:disabled { cursor: default; }
+.clubes-item.is-ativo { border-color: var(--hfc-gold); }
+.clubes-item-nome {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+.clubes-item-estado {
+  flex-shrink: 0;
+  font-size: 13px;
+  color: var(--hfc-text-muted);
+}
+.clubes-item.is-ativo .clubes-item-estado { color: var(--hfc-gold-200); }
+.clubes-form {
+  display: grid;
+  gap: 16px;
+}
+.clubes-codigo { text-transform: uppercase; }
+.clubes-criar summary {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 13px;
+  cursor: pointer;
+}
+.clubes-saida {
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.clubes-saida .checkbox-line { min-height: 44px; }
+/* O .confirm-modal é uma superfície clara: aqui o vidro e o texto claro somem. */
+.clubes-modal .clubes-item {
+  border-color: rgba(13, 31, 60, 0.14);
+  background: rgba(13, 31, 60, 0.05);
+  color: var(--hfc-navy-800);
+}
+.clubes-modal .clubes-item.is-ativo { border-color: var(--hfc-gold); }
+.clubes-modal .clubes-item-estado,
+.clubes-modal .clubes-item.is-ativo .clubes-item-estado,
+.clubes-modal .clubes-criar summary,
+.clubes-modal .footer-note { color: var(--hfc-navy-700); }
+.clubes-perfil .btn-secondary {
+  border: 1px solid var(--hfc-glass-border);
+  background: var(--hfc-glass-2);
+  color: var(--hfc-text);
+}
+.self-delete-zone .form-label { color: var(--hfc-text); }

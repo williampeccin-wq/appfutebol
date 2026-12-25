@@ -2,6 +2,7 @@ import { SUPABASE_CONFIG } from '../config/supabase.config.js';
 import { assertCriticalOperationAllowed } from './environment.guard.js';
 import { validateAndRepairState } from '../domain/state.guard.js';
 import { ocultarContatos, temContatoOculto } from '../domain/contato-privado.js';
+import { clubeAtivo, filtroDoClube, fixarClube } from './clube-ativo.js';
 
 let lastRemoteUpdatedAt = null;
 // Baseline SEPARADO dos objetos compartilhados (game_state + app_meta).
@@ -15,6 +16,10 @@ let lastRemoteUpdatedAt = null;
 let lastSharedUpdatedAt = null;
 let lastSplitSnapshot = null;
 let lastSplitFingerprint = '';
+// De qual clube veio o lastSplitSnapshot. Sair e entrar com outra conta não
+// recarrega a página: sem isto, os guards de "preservar o último estado bom"
+// completariam o clube novo com dados do anterior, e um save os gravaria lá.
+let lastSplitClub = null;
 let gameStateHadVolatileDraw = false;
 
 const SPLIT_TABLES = {
@@ -73,23 +78,42 @@ function getCurrentAuthUserId() {
 // ou sem player row → cai no fallback config.stateKey ('default'), preservando o
 // comportamento single-tenant durante a transição.
 let clubKeyCache = { uid: null, key: null };
+// Clubes da pessoa (id, nome, pendente), para o seletor. Preenchido na resolução.
+let meusClubes = [];
+
+export function getMeusClubes() {
+  return clubKeyCache.uid === getCurrentAuthUserId() ? meusClubes : [];
+}
 
 async function resolveClubKey(config) {
   const uid = getCurrentAuthUserId();
   if (!uid) return config.stateKey || 'default';
   if (clubKeyCache.uid === uid && clubKeyCache.key) return clubKeyCache.key;
+  const escolhido = clubeAtivo();
   try {
     const res = await requestJson(
       config,
-      tableUrl(config, SPLIT_TABLES.players, `auth_user_id=eq.${encodeURIComponent(uid)}&select=club_id&limit=1`),
+      tableUrl(config, SPLIT_TABLES.players, `auth_user_id=eq.${encodeURIComponent(uid)}&select=club_id,pending:data->pending,deleted:data->deleted&order=club_id`),
       { method: 'GET' }
     );
-    const cid = Array.isArray(res.data) ? res.data[0]?.club_id : null;
+    // Sem resposta, o clube da última vez: o RLS barra se ele não for mais da
+    // pessoa. Não cacheia, para conferir na próxima.
+    if (!res.ok && escolhido) return escolhido;
+    const linhas = (Array.isArray(res.data) ? res.data : []).filter((l) => l?.club_id);
+    // Clube em que a pessoa foi excluída, ou que ainda não a aprovou, só abre se
+    // não houver outro.
+    const vivas = linhas.filter((l) => l.deleted !== true);
+    const aprovadas = vivas.filter((l) => l.pending !== true);
+    const candidatas = aprovadas.length ? aprovadas : (vivas.length ? vivas : linhas);
+    const cid = (candidatas.find((l) => l.club_id === escolhido) || candidatas[0])?.club_id;
     if (cid) {
       clubKeyCache = { uid, key: cid };
+      meusClubes = vivas.map((l) => ({ id: l.club_id, name: '', pending: l.pending === true }));
+      fixarClube(cid);
       return cid;
     }
   } catch (_error) {
+    if (escolhido) return escolhido;
     // rede/leitura falhou — usa fallback, não cacheia
   }
   return config.stateKey || 'default';
@@ -113,6 +137,7 @@ export function isLegacyBlobKey() {
 
 export function resetClubKeyCache() {
   clubKeyCache = { uid: null, key: null };
+  meusClubes = [];
   clubInfoCache = { uid: null, info: null };
 }
 
@@ -142,11 +167,17 @@ async function loadClubInfo(config, clubKey) {
   try {
     const res = await requestJson(
       config,
-      tableUrl(config, 'clubs', `id=eq.${encodeURIComponent(clubKey)}&select=name,invite_code,plan&limit=1`),
+      tableUrl(config, 'clubs', 'select=id,name,invite_code,plan'),
       { method: 'GET' }
     );
-    const row = Array.isArray(res.data) ? res.data[0] : null;
+    // A RLS devolve só os clubes da pessoa. Vêm todos: o seletor mostra os nomes.
+    const clubes = Array.isArray(res.data) ? res.data : [];
+    const row = clubes.find((c) => c.id === clubKey);
     if (row) clubInfoCache = { uid, info: { name: row.name, inviteCode: row.invite_code, plan: row.plan } };
+    meusClubes = meusClubes
+      .map((c) => ({ ...c, name: clubes.find((x) => x.id === c.id)?.name || c.name }))
+      .sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+    if (meusClubes.length > 1) window.dispatchEvent(new CustomEvent('harmonia:clubes'));
   } catch (_error) {
     // best-effort; a área admin só não mostra o código nesta carga
   }
@@ -665,7 +696,8 @@ async function requestNoContent(config, url, options = {}) {
 // migration 20261224120000 não estiver no banco a view dá 404 e a leitura volta
 // para a tabela. NÃO guardar esse 404: com o app aberto na hora em que a
 // migration entra, a lista encolheria para uma pessoa só.
-async function requestPlayersDoClube(config, query) {
+async function requestPlayersDoClube(config, busca) {
+  const query = `${busca}${filtroDoClube()}`;
   const daView = await requestJson(config, tableUrl(config, 'players_visiveis', query), { method: 'GET' });
   if (daView.ok || daView.status !== 404) return daView;
   return requestJson(config, tableUrl(config, SPLIT_TABLES.players, query), { method: 'GET' });
@@ -710,9 +742,14 @@ async function loadSplitState(config) {
   const normalizedGame = normalizeGameForPresenceCutover(stripVolatileDrawFields(rawGameData));
   const activeGameKey = getActiveGameKey(normalizedGame);
 
+  if (lastSplitClub && lastSplitClub !== clubKey) {
+    lastSplitSnapshot = null;
+    lastSplitFingerprint = '';
+  }
+
   const presenceResult = await requestJson(
     config,
-    tableUrl(config, SPLIT_TABLES.presence, `game_key=eq.${encodeURIComponent(activeGameKey)}&select=game_key,player_id,status,confirmed_at,cancelled_at,removed_by_admin,data,updated_at`),
+    tableUrl(config, SPLIT_TABLES.presence, `game_key=eq.${encodeURIComponent(activeGameKey)}&select=game_key,player_id,status,confirmed_at,cancelled_at,removed_by_admin,data,updated_at${filtroDoClube()}`),
     { method: 'GET' }
   );
 
@@ -807,6 +844,7 @@ async function loadSplitState(config) {
   }
 
   rememberSplitSnapshot(state, lastRemoteUpdatedAt);
+  lastSplitClub = clubKey;
 
   return {
     ok: true,
@@ -1100,6 +1138,10 @@ async function saveSplitState(config, state) {
 
   if (!parts.game) {
     return { ok: false, conflict: false, reason: 'split_save_invalid_state' };
+  }
+
+  if (lastSplitClub && lastSplitClub !== currentClubKey(config)) {
+    return { ok: false, conflict: false, reason: 'estado_de_outro_clube' };
   }
 
   const nextFingerprint = snapshotFingerprint(parts);
@@ -1406,7 +1448,7 @@ export async function fetchRemoteHeartbeat(activeGameKey = null) {
   // lastRemoteUpdatedAt. Filtrar por outro jogo (ou todos) faria o heartbeat
   // divergir do baseline e disparar full-load a cada ciclo.
   if (activeGameKey) {
-    requests.push(requestJson(config, tableUrl(config, SPLIT_TABLES.presence, `game_key=eq.${encodeURIComponent(activeGameKey)}&select=updated_at&order=updated_at.desc&limit=1`), { method: 'GET' }));
+    requests.push(requestJson(config, tableUrl(config, SPLIT_TABLES.presence, `game_key=eq.${encodeURIComponent(activeGameKey)}&select=updated_at&order=updated_at.desc&limit=1${filtroDoClube()}`), { method: 'GET' }));
   }
   const reqs = await Promise.all(requests);
   const bad = reqs.find((r) => !r.ok);
@@ -1520,7 +1562,7 @@ export async function fetchConfirmationsForGame(gameKey) {
   const config = getConfig();
   const res = await requestJson(
     config,
-    tableUrl(config, SPLIT_TABLES.presence, `game_key=eq.${encodeURIComponent(key)}&select=game_key,player_id,status,confirmed_at,cancelled_at,removed_by_admin,data,updated_at`),
+    tableUrl(config, SPLIT_TABLES.presence, `game_key=eq.${encodeURIComponent(key)}&select=game_key,player_id,status,confirmed_at,cancelled_at,removed_by_admin,data,updated_at${filtroDoClube()}`),
     { method: 'GET' }
   );
   if (!res.ok) return { ok: false, rows: [] };
@@ -1539,7 +1581,7 @@ export async function fetchPromovidosPeloBanco(gameKey, desdeIso) {
   const config = getConfig();
   const res = await requestJson(
     config,
-    tableUrl(config, SPLIT_TABLES.presence, `game_key=eq.${encodeURIComponent(key)}&status=eq.confirmed&data->>source=eq.banco_promove_fila&updated_at=gte.${encodeURIComponent(desdeIso)}&select=player_id`),
+    tableUrl(config, SPLIT_TABLES.presence, `game_key=eq.${encodeURIComponent(key)}&status=eq.confirmed&data->>source=eq.banco_promove_fila&updated_at=gte.${encodeURIComponent(desdeIso)}&select=player_id${filtroDoClube()}`),
     { method: 'GET' }
   );
   return res.ok && Array.isArray(res.data) ? res.data.map((row) => String(row.player_id)).filter(Boolean) : [];
@@ -2003,7 +2045,7 @@ export async function restoreDeletedPlayerByPhone(phone, updates = {}) {
   const [playersResult, metaResult] = await Promise.all([
     requestJson(
       config,
-      tableUrl(config, SPLIT_TABLES.players, `data->>phone=eq.${encodeURIComponent(normalizedPhone)}&select=id,auth_user_id,is_admin,data,updated_at`),
+      tableUrl(config, SPLIT_TABLES.players, `data->>phone=eq.${encodeURIComponent(normalizedPhone)}&select=id,auth_user_id,is_admin,data,updated_at${filtroDoClube()}`),
       { method: 'GET' }
     ),
     requestJson(
