@@ -54,9 +54,9 @@ let championshipLineup = null;
 let championshipResultCardOpen = false;
 // "Último jogo" recolhido no Jogo da semana: mesmo motivo do card acima.
 let ultimoJogoAberto = false;
-let selfProfileOpen = false;      // painel de perfil aberto (modo visualização)
-let selfProfileEditOpen = false;  // dentro do painel, formulário de edição aberto
-let selfDeleteOpen = false;       // dentro do painel, zona de exclusão de conta aberta
+let abaAntesDoPerfil = 'home';    // para onde o "Voltar" do perfil leva
+let selfProfileEditOpen = false;  // dentro do perfil, formulário de edição aberto
+let selfDeleteOpen = false;       // dentro do perfil, zona de exclusão de conta aberta
 // Índice da dupla em edição inline no rodízio (-1 = nenhuma). É o único estado
 // transitório da edição do rodízio — todo o resto é auto-salvo no estado.
 let editingCarnePairIndex = -1;
@@ -1577,29 +1577,21 @@ document.addEventListener("click", async (e) => {
   if (action === "open-profile") {
     const currentPlayer = getCurrentSnapshotPlayer(snapshot);
     if (!currentPlayer) { showToast("Sessão inválida. Faça login novamente.", "error"); return; }
-    selfProfileOpen = true;
-    selfProfileEditOpen = false;
-    selfPhotoPending = '';
-    if (snapshot.ui?.currentTab !== 'home') {
-      patchState({ ui: { ...(snapshot.ui || {}), currentTab: 'home' } });
-    } else {
-      render(snapshot);
-    }
-    setTimeout(() => document.getElementById('self-profile-card')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 0);
+    abrirPerfil();
     return;
   }
 
   if (action === "close-profile") {
-    selfProfileOpen = false;
-    selfProfileEditOpen = false;
-    selfPhotoPending = '';
-    selfDeleteOpen = false;
-    render(snapshot);
+    // Do formulário volta para o perfil; do perfil, para a aba de onde veio.
+    const doFormulario = selfProfileEditOpen;
+    fecharFormulariosDoPerfil();
+    if (doFormulario) render(snapshot);
+    else patchState({ ui: { currentTab: abaAntesDoPerfil } });
+    window.scrollTo({ top: 0 });
     return;
   }
 
   if (action === "toggle-self-delete") {
-    selfProfileOpen = true;
     selfDeleteOpen = !selfDeleteOpen;
     render(snapshot);
     if (selfDeleteOpen) {
@@ -1618,7 +1610,6 @@ document.addEventListener("click", async (e) => {
       return;
     }
 
-    selfProfileOpen = true;
     selfProfileEditOpen = !selfProfileEditOpen;
     render(snapshot);
 
@@ -1633,9 +1624,9 @@ document.addEventListener("click", async (e) => {
 
   if (action === "register-passkey") {
     if (!isPasskeyEnabled()) return;
-    showToast('Siga as instruções do aparelho para criar a passkey…', 'info');
+    showToast('Siga as instruções do aparelho.', 'info');
     const res = await registerPasskeyForCurrentUser();
-    showToast(res.ok ? 'Passkey ativada! Na próxima vez, é só tocar no campo de telefone e escolher a passkey.' : res.message, res.ok ? 'success' : 'error');
+    showToast(res.ok ? 'Pronto. Na próxima vez, toque no campo de telefone e use a digital ou o rosto.' : res.message, res.ok ? 'success' : 'error');
     return;
   }
 
@@ -3087,6 +3078,10 @@ import { getMensalidadeMode, MENSALIDADE_MODES, isMensOkEffective, reconcileMens
 import { APP_VERSION } from "./version.js";
 import { renderAcaoPresenca } from '../modules/game/presenca.view.js';
 import { jogadoresPagantes, mesDasMarcas, nomeDoMes } from '../domain/mensalidade.js';
+import { renderBottomNav, renderMaisScreen } from '../modules/nav/nav.view.js';
+import { renderPerfil, renderPerfilTopo } from '../modules/players/perfil.view.js';
+import { aniversariantesDaSemana } from '../domain/aniversarios.js';
+import { euPrimeiro } from '../domain/nomes.js';
 import { renderSemJogoVigente } from '../modules/game/proximo-jogo.view.js';
 import { situacaoDoJogo, rotuloDoDia, horarioDeMadrugada, diaLocalIso } from '../domain/proximo-jogo.js';
 import { getState, patchState, replaceState, subscribe } from './state.js';
@@ -4458,7 +4453,7 @@ function renderInner(snapshot) {
     </div>
 
     <main class="content content--${activeTab}">
-      ${activeTab === 'finance' ? '' : `<div style="padding:10px;font-weight:bold;">
+      ${['finance', 'mais', 'perfil'].includes(activeTab) ? '' : `<div style="padding:10px;font-weight:bold;">
 ${confirmedCount} / ${maxPlayers} jogadores de linha confirmados
 </div>`}
 ${renderTab(snapshot, activeTab, currentPlayer)}
@@ -4864,7 +4859,7 @@ function bindCarneRotationDrag() {
 }
 
 function bindAppEvents(currentPlayer) {
-  appElement.querySelector('#logout-button')?.addEventListener('click', async () => { selfProfileOpen = false; selfProfileEditOpen = false; selfDeleteOpen = false; selfPhotoPending = ''; resetCarneRotationDraft(); await logout(); });
+  appElement.querySelector('#logout-button')?.addEventListener('click', async () => { selfProfileEditOpen = false; selfDeleteOpen = false; selfPhotoPending = ''; resetCarneRotationDraft(); await logout(); });
 
   appElement.querySelector('#self-delete-confirm')?.addEventListener('click', async (event) => {
     const button = event.currentTarget;
@@ -4879,7 +4874,7 @@ function bindAppEvents(currentPlayer) {
     }
     if (result.accountDeleted === false) { window.location.reload(); return; }
     // Sucesso: deleteOwnAccount já limpou a sessão e mudou p/ login; força o reset local.
-    selfProfileOpen = false; selfProfileEditOpen = false; selfDeleteOpen = false; selfPhotoPending = '';
+    selfProfileEditOpen = false; selfDeleteOpen = false; selfPhotoPending = '';
     showToast('Conta excluída.', 'success');
   });
   bindPushOptin(currentPlayer);
@@ -4942,6 +4937,8 @@ function bindAppEvents(currentPlayer) {
     button.addEventListener('click', () => {
       const previousTab = getState().ui?.currentTab;
       const nextTab = button.dataset.tab;
+      if (nextTab === 'perfil') { abrirPerfil(); return; }
+      if (previousTab === 'perfil') fecharFormulariosDoPerfil();
       patchState({ ui: { currentTab: nextTab } });
       // Ao trocar de aba, volta ao topo (padrão de navegação web/SPA).
       if (previousTab !== nextTab) {
@@ -5489,45 +5486,8 @@ function bindAppEvents(currentPlayer) {
   }
 }
 
-function renderNavButton(tab, label, activeTab) {
-  const activeClass = tab === activeTab ? 'is-active' : '';
-  return `<button class="nav-button ${activeClass}" type="button" data-tab="${tab}">${label}</button>`;
-}
 
-const BOTTOM_NAV_ICONS = {
-  home: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg>',
-  weekly_game: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="12,8.8 15,11 13.9,14.6 10.1,14.6 9,11" fill="currentColor" stroke="currentColor"/><path d="M12 8.8V3"/><path d="M15 11l5.6-1.8"/><path d="M13.9 14.6l3.4 4.7"/><path d="M10.1 14.6l-3.4 4.7"/><path d="M9 11 3.4 9.2"/></svg>',
-  players: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0"/><path d="M16 5.2a3.2 3.2 0 0 1 0 5.6"/><path d="M18 13.7a5.5 5.5 0 0 1 3.5 6.3"/></svg>',
-  carne: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="translate(6.9 0.4) scale(0.42)"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></g><path d="M16.5 21.5 8 11"/><path d="M8 11 5.4 9.8M8 11 6.4 9M8 11 7.4 8.2"/><path d="M7.5 21.5 16 11"/><path d="M16 11 18.2 8.4 16.7 12 Z"/></svg>',
-  championship: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11"/><path d="M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11"/><path d="M9 21h6"/><path d="M12 14v7"/></svg>',
-  finance: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="M21 12h-5a2 2 0 0 0 0 4h5a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1z"/></svg>',
-  config: '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
-};
 
-function renderBottomNav(activeTab, currentPlayer, snapshot) {
-  // Nem todo clube faz churrasco toda semana nem roda campeonato. O que o clube
-  // não usa some da navegação em vez de virar uma aba vazia que ele precisa
-  // aprender a ignorar. Clube sem perfil = tudo ligado, como sempre foi.
-  const items = [
-    ['home', 'Home'],
-    ['weekly_game', 'Jogo da semana'],
-    ['players', 'Jogadores'],
-  ];
-  if (isModuleOn(snapshot, 'churrasco')) items.push(['carne', 'Churrasco']);
-  if (campeonatoDisponivel(snapshot).ok) items.push(['championship', 'Campeonato']);
-  if (canManageFinance(currentPlayer) || isPro()) items.push(['finance', 'Financeiro']);
-  if (canAccessConfig(currentPlayer)) items.push(['config', 'Config']);
-
-  return `
-    <nav class="bottom-nav" aria-label="Navegação principal">
-      ${items.map(([tab, label]) => `
-        <button class="bnav-btn ${tab === activeTab ? 'is-active' : ''}" type="button" data-tab="${tab}" aria-label="${label}" title="${label}">
-          ${BOTTOM_NAV_ICONS[tab] || ''}
-        </button>
-      `).join('')}
-    </nav>
-  `;
-}
 
 function renderTab(snapshot, activeTab, currentPlayer) {
   switch (activeTab) {
@@ -5552,6 +5512,10 @@ function renderTab(snapshot, activeTab, currentPlayer) {
       if (!isPro()) return renderProLock({ title: 'Controle financeiro', benefit: 'Livro-caixa do clube: mensalidade, despesas e demonstrativo — tudo num lugar só. Disponível no Pro.' });
       if (!canManageFinance(currentPlayer)) return renderPublicFinanceScreen(snapshot);
       return renderFinanceScreen(snapshot, currentPlayer, financeEffectiveYm());
+    case 'mais':
+      return renderMaisScreen(snapshot, currentPlayer);
+    case 'perfil':
+      return renderPerfilScreen(currentPlayer);
     case 'config':
       return renderConfig(snapshot, currentPlayer);
     case 'home':
@@ -5618,6 +5582,42 @@ function estadoDaPresenca(snapshot, currentPlayer) {
     avisouQueNaoVai,
     rotulo: !temVaga ? 'Entrar na fila' : (avisouQueNaoVai ? 'Voltar pro jogo' : 'Confirmar presença'),
   };
+}
+
+function renderBlocoPix(activePlayer) {
+  if (jogadoresPagantes([activePlayer]).length === 0 || isMensOkEffective(activePlayer)) return '';
+  return `
+        <div class="self-pix-block">
+          ${activePlayer.mens_review ? `
+            <p class="footer-note">📨 Comprovante enviado — aguardando o administrador confirmar.</p>
+          ` : isPro() ? `
+            <p class="footer-note">Pague o PIX e envie o comprovante: a confirmação é automática.</p>
+            <button class="btn btn-primary self-pix-submit-btn" type="button" id="self-pix-btn">📷 Enviar comprovante PIX</button>
+            <input id="self-pix-file" type="file" accept="image/*" hidden />
+            ${isClipboardImageSupported() ? `<button class="btn btn-secondary self-pix-submit-btn" type="button" id="self-pix-paste-btn">📋 Colar comprovante copiado</button>` : ''}
+            ${renderSelfPixShortcutHint()}
+            <div id="self-pix-result" class="self-pix-result" hidden></div>
+          ` : `
+            <p class="footer-note">Pague o PIX e avise o administrador — ele confirma seu pagamento.</p>
+          `}
+        </div>
+  `;
+}
+
+function renderPerfilScreen(currentPlayer) {
+  const jogador = getCurrentSnapshotPlayer(getState()) || currentPlayer;
+  if (selfProfileEditOpen) return `<section class="section-stack">${renderPerfilTopo()}${renderSelfProfileEditCardForHome(jogador)}</section>`;
+  const clubes = dadosDosClubes();
+  const papel = getPlayerRole(jogador) === 'carne' ? 'Somente churrasco' : getPositionLabel(jogador.position);
+  return `<section class="section-stack">${renderPerfil(jogador, {
+    avatar: renderAvatarForApp(jogador, 'profile-view-avatar'),
+    papel: authzIsAdmin(jogador) ? `Administrador · ${papel}` : papel,
+    blocoPix: renderBlocoPix(jogador),
+    podeEntrarComDigital: isPasskeyEnabled() && passkeySupported(),
+    excluindo: selfDeleteOpen,
+    meusClubes: renderMeusClubes(clubes),
+    exclusao: `${renderAvisoDeExclusao(clubes)}${renderEscolhaDeSaida(clubes)}`,
+  })}</section>`;
 }
 
 function renderHome(snapshot, currentPlayer) {
@@ -5693,79 +5693,8 @@ function renderHome(snapshot, currentPlayer) {
       }
     : null;
 
-  const allGamesForBirthdays = getCurrentGames(workingSnapshot)
-    .map((game) => ({ ...game, dateForBirthday: game.game_date || game.date || null }))
-    .filter((game) => !!game.dateForBirthday)
-    .sort((a,b) => String(a.dateForBirthday).localeCompare(String(b.dateForBirthday)));
-
-  let birthdayNotifications = [];
-
-  try {
-    const parseBirthMonthDay = (birthDate) => {
-      const raw = String(birthDate || '').trim();
-
-      let match = raw.match(/^(\d{4})-(\d{2})-(\d{2})$/);
-      if (match) {
-        return { month: Number(match[2]), day: Number(match[3]) };
-      }
-
-      match = raw.match(/^(\d{2})\/(\d{2})(?:\/(\d{4}))?$/);
-      if (match) {
-        return { day: Number(match[1]), month: Number(match[2]) };
-      }
-
-      return null;
-    };
-
-    const today = new Date();
-    today.setHours(0, 0, 0, 0);
-
-    const nextGameEntry = allGamesForBirthdays.find((game) => {
-      const gameDate = new Date(`${game.dateForBirthday}T00:00:00`);
-      return gameDate >= today;
-    });
-
-    if (nextGameEntry?.dateForBirthday) {
-      const nextGameIndex = allGamesForBirthdays.findIndex((game) => String(game.dateForBirthday) === String(nextGameEntry.dateForBirthday));
-      const previousGameEntry = nextGameIndex > 0 ? allGamesForBirthdays[nextGameIndex - 1] : null;
-
-      const end = new Date(`${nextGameEntry.dateForBirthday}T00:00:00`);
-      const start = previousGameEntry?.dateForBirthday
-        ? new Date(`${previousGameEntry.dateForBirthday}T00:00:00`)
-        : new Date(end);
-
-      if (previousGameEntry?.dateForBirthday) {
-        start.setDate(start.getDate() + 1);
-      } else {
-        start.setDate(start.getDate() - 6);
-      }
-
-      birthdayNotifications = (workingSnapshot.players || [])
-        .filter((player) => player?.birthDate)
-        .map((player) => {
-          const parsed = parseBirthMonthDay(player.birthDate);
-          if (!parsed?.month || !parsed?.day) return null;
-
-          const birthday = new Date(end.getFullYear(), parsed.month - 1, parsed.day);
-
-          return {
-            player,
-            birthday,
-            inRange: birthday >= start && birthday <= end,
-          };
-        })
-        .filter((entry) => entry?.inRange)
-        .sort((a,b) => a.birthday - b.birthday || String(a.player.name || '').localeCompare(String(b.player.name || ''), 'pt-BR'))
-        .map((entry) => ({
-          type: 'birthday',
-          playerName: entry.player.name,
-          birthDate: entry.player.birthDate,
-          birthdayDate: formatDate(entry.birthday.toISOString().slice(0, 10)),
-        }));
-    }
-  } catch (e) {
-    console.warn('birthday notification failed', e);
-  }
+  const birthdayNotifications = aniversariantesDaSemana(workingSnapshot.players)
+    .map(({ player, dia }) => ({ type: 'birthday', playerName: player.name, birthdayDate: formatDate(dia) }));
 
   const notifications = [
     ...(carneNotification ? [carneNotification] : []),
@@ -5949,85 +5878,25 @@ function renderHome(snapshot, currentPlayer) {
         </div>
       </section>
 
-      ${renderProfilePanel(activePlayer, game)}
     </section>
   `;
 }
 
-// Painel de perfil (abre pelo avatar do header). Modo VER por padrão; o botão
-// "Editar cadastro" abre o formulário (renderSelfProfileEditCardForHome).
-function renderProfilePanel(activePlayer, game) {
-  if (!selfProfileOpen) return '';
-  if (selfProfileEditOpen) return renderSelfProfileEditCardForHome(activePlayer);
-
-  const carneOnly = activePlayer.plays_football === false;
-  const roleLabel = authzIsAdmin(activePlayer)
-    ? 'Administrador · ' + getPositionLabel(activePlayer.position)
-    : (getPlayerRole(activePlayer) === 'carne' ? 'Somente churrasco' : getPositionLabel(activePlayer.position));
-
-  return `
-    <section class="card self-profile-card profile-view-card" id="self-profile-card">
-      <div class="profile-view-head">
-        ${renderAvatarForApp(activePlayer, 'profile-view-avatar')}
-        <div class="profile-view-id">
-          <strong>${escapeHtml(activePlayer.name || '')}</strong>
-          <span>${roleLabel}</span>
-        </div>
-        <button class="home-v2-link" type="button" data-action="close-profile">Fechar</button>
-      </div>
-
-      <div class="profile-view-rows">
-        <div class="profile-view-row"><span>Telefone</span><strong>${escapeHtml(formatPhone(activePlayer.phone || '')) || '—'}</strong></div>
-        <div class="profile-view-row"><span>Nascimento</span><strong>${(() => { const m = String(activePlayer.birthDate || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : (escapeHtml(activePlayer.birthDate || '') || '—'); })()}</strong></div>
-        ${carneOnly ? '' : `<div class="profile-view-row"><span>Mensalidade</span>${tagMensalidade(activePlayer)}</div>`}
-      </div>
-
-      ${(!carneOnly && !isMensOkEffective(activePlayer, game)) ? `
-        <div class="self-pix-block">
-          ${activePlayer.mens_review ? `
-            <p class="footer-note">📨 Comprovante enviado — aguardando o administrador confirmar.</p>
-          ` : isPro() ? `
-            <p class="footer-note">Pague o PIX e envie o comprovante: a confirmação é automática.</p>
-            <button class="btn btn-primary self-pix-submit-btn" type="button" id="self-pix-btn">📷 Enviar comprovante PIX</button>
-            <input id="self-pix-file" type="file" accept="image/*" hidden />
-            ${isClipboardImageSupported() ? `<button class="btn btn-secondary self-pix-submit-btn" type="button" id="self-pix-paste-btn">📋 Colar comprovante copiado</button>` : ''}
-            ${renderSelfPixShortcutHint()}
-            <div id="self-pix-result" class="self-pix-result" hidden></div>
-          ` : `
-            <p class="footer-note">Pague o PIX e avise o administrador — ele confirma seu pagamento.</p>
-          `}
-        </div>
-      ` : ''}
-
-      ${renderMeusClubes(dadosDosClubes())}
-
-      <div class="profile-view-actions">
-        <button class="btn btn-primary" type="button" data-action="toggle-self-profile-edit">Editar cadastro</button>
-        ${isPasskeyEnabled() && passkeySupported() ? `<button class="btn btn-secondary" type="button" data-action="register-passkey">🔑 Ativar passkey neste aparelho</button>` : ''}
-        <button class="btn btn-secondary" type="button" id="logout-button">Sair</button>
-        <button class="btn btn-danger" type="button" data-action="toggle-self-delete">Excluir minha conta</button>
-      </div>
-
-      ${selfDeleteOpen ? `
-        <div class="self-delete-zone" id="self-delete-zone">
-          ${renderAvisoDeExclusao(dadosDosClubes())}
-          ${renderEscolhaDeSaida(dadosDosClubes())}
-          <label class="form-label" for="self-delete-password">Confirme com sua senha</label>
-          <input class="input" id="self-delete-password" type="password" autocomplete="current-password" placeholder="Sua senha" />
-          <div class="self-delete-actions">
-            <button class="btn btn-secondary" type="button" data-action="toggle-self-delete">Cancelar</button>
-            <button class="btn btn-danger" type="button" id="self-delete-confirm">Excluir definitivamente</button>
-          </div>
-        </div>
-      ` : ''}
-
-      <p class="footer-note profile-legal">
-        <a href="./privacidade.html" target="_blank" rel="noopener">Política de Privacidade</a>
-        · <a href="./termos.html" target="_blank" rel="noopener">Termos de Uso</a>
-      </p>
-    </section>
-  `;
+function fecharFormulariosDoPerfil() {
+  selfProfileEditOpen = false;
+  selfDeleteOpen = false;
+  selfPhotoPending = '';
 }
+
+function abrirPerfil() {
+  const aba = getState().ui?.currentTab || 'home';
+  if (aba !== 'perfil') abaAntesDoPerfil = aba;
+  fecharFormulariosDoPerfil();
+  if (aba === 'perfil') render(getState());
+  else patchState({ ui: { currentTab: 'perfil' } });
+  window.scrollTo({ top: 0 });
+}
+
 function abrirConfigEm(seletor) {
   patchState({ ui: { currentTab: 'config' } });
   requestAnimationFrame(() => {
@@ -6516,15 +6385,7 @@ async function deliverSharedReceipt() {
     }
 
     // Abre o perfil: é lá que o resultado do envio aparece.
-    const snapshot = getState();
-    selfProfileOpen = true;
-    selfProfileEditOpen = false;
-    selfPhotoPending = '';
-    if (snapshot.ui?.currentTab !== 'home') {
-      patchState({ ui: { ...(snapshot.ui || {}), currentTab: 'home' } });
-    } else {
-      render(snapshot);
-    }
+    abrirPerfil();
 
     // Quem decide se há envio é a tela: se o botão não foi desenhado
     // (mensalidade em dia, comprovante já em revisão, clube sem leitura
@@ -6592,12 +6453,15 @@ function renderPresenceList(snapshot, currentPlayer) {
     return game?.open && !jogoJaComecou(game) ? 'Falta confirmar' : 'Não confirmou';
   };
 
+  const souEu = (player) => String(player?.id) === String(currentPlayer?.id);
+  const nomeNaLista = (player) => `${escapeHtml(player.name)}${souEu(player) ? ' · você' : ''}`;
+
   const renderWeeklyRow = (player, confirmed = false) => `
     <div class="weekly-player-row">
       <div class="players-switch-player">
         ${renderAvatarForApp(player)}
         <div>
-          <div class="row-title">${escapeHtml(player.name)}</div>
+          <div class="row-title">${nomeNaLista(player)}</div>
           <div class="row-subtitle">${getPositionLabel(player.position)}${adminMode ? ` · ${formatPhone(player.phone)}` : ''}</div>
         </div>
       </div>
@@ -6628,7 +6492,7 @@ function renderPresenceList(snapshot, currentPlayer) {
       <div class="players-switch-player">
         ${renderAvatarForApp(player)}
         <div>
-          <div class="row-title">🧤 ${escapeHtml(player.name)}</div>
+          <div class="row-title">🧤 ${nomeNaLista(player)}</div>
           <div class="row-subtitle">Goleiro confirmado · não ocupa vaga de linha</div>
         </div>
       </div>
@@ -6656,7 +6520,7 @@ function renderPresenceList(snapshot, currentPlayer) {
       <div class="players-switch-player">
         ${renderAvatarForApp(player)}
         <div>
-          <div class="row-title">${escapeHtml(player.name)}</div>
+          <div class="row-title">${nomeNaLista(player)}</div>
           <div class="row-subtitle">Goleiro${adminMode ? ` · ${formatPhone(player.phone)}` : ''}</div>
         </div>
       </div>
@@ -6739,7 +6603,7 @@ function renderPresenceList(snapshot, currentPlayer) {
         <div class="weekly-presence-title">Convocados na linha (${confirmedPlayers.length})</div>
         <div class="weekly-presence-stack">
           ${confirmedPlayers.length
-            ? confirmedPlayers.map((player) => renderWeeklyRow(player, true)).join('')
+            ? euPrimeiro(confirmedPlayers, souEu).map((player) => renderWeeklyRow(player, true)).join('')
             : '<div class="empty-inline">Nenhum jogador de linha confirmado ainda.</div>'}
         </div>
         <div class="weekly-copy-presence-actions">
@@ -6777,7 +6641,7 @@ function renderPresenceList(snapshot, currentPlayer) {
                 <div class="players-switch-player">
                   ${renderAvatarForApp(player)}
                   <div>
-                    <div class="row-title">#${index + 1} · ${escapeHtml(player.name)}</div>
+                    <div class="row-title">#${index + 1} · ${nomeNaLista(player)}</div>
                     <div class="row-subtitle">${getPositionLabel(player.position)} · ${cedeVezNaFilaPorMensalidade(player, game, snapshot.settings) ? 'cede a vez a quem está em dia' : 'aguardando vaga'}</div>
                   </div>
                 </div>
@@ -6794,7 +6658,7 @@ function renderPresenceList(snapshot, currentPlayer) {
         <div class="weekly-presence-title">Não confirmados linha (${pendingLinePlayers.length})</div>
         <div class="weekly-presence-stack">
           ${pendingLinePlayers.length
-            ? pendingLinePlayers.map((player) => renderWeeklyRow(player, false)).join('')
+            ? euPrimeiro(pendingLinePlayers, souEu).map((player) => renderWeeklyRow(player, false)).join('')
             : '<div class="empty-inline">Todos os jogadores de linha confirmaram.</div>'}
         </div>
       </div>
@@ -7315,7 +7179,7 @@ function renderConfig(snapshot, currentPlayer) {
             <p class="footer-note">Mudar a pontuação recalcula a classificação inteira, inclusive as rodadas já lançadas.</p>
           </div>
 
-          <button class="btn-primary" type="submit">Salvar</button>
+          <button class="btn btn-primary" type="submit">Salvar</button>
         </form>
       </section>
 

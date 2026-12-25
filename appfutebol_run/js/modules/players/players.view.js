@@ -21,6 +21,7 @@ import { isPro } from '../../domain/gating.js';
 import { presencaAutomatica } from '../../domain/club-profile.js';
 import { isMensOkEffective } from '../../domain/rules.engine.js';
 import { jogadoresPagantes, mensalidadeDefinida, mesDasMarcas, nomeDoMes, oQueFaltaDefinir } from '../../domain/mensalidade.js';
+import { euPrimeiro, nomesCurtos } from '../../domain/nomes.js';
 import { CARNE_GROUP_ID, CARNE_GROUP_NAME, isCarneGroupId } from '../../domain/carne.js';
 
 function isCarneOnly(player) {
@@ -244,7 +245,8 @@ export function renderPlayersScreen(snapshot, currentPlayer, projectedPlayers = 
     { key: 'in_game', label: 'Dentro do jogo', tone: 'is-ok', list: dentroDoJogoList },
   ];
   const currentFilter = FILTERS.some((f) => f.key === activeFilter) ? activeFilter : 'all';
-  const visibleJogadores = (FILTERS.find((f) => f.key === currentFilter) || FILTERS[0]).list;
+  const souEu = (player) => isCurrentPlayer(player, currentPlayer);
+  const visibleJogadores = euPrimeiro((FILTERS.find((f) => f.key === currentFilter) || FILTERS[0]).list, souEu);
   const isFiltered = currentFilter !== 'all';
   const emptyFilterMessages = {
     paid: 'Ningu\u00e9m com a mensalidade em dia neste per\u00edodo.',
@@ -303,7 +305,7 @@ export function renderPlayersScreen(snapshot, currentPlayer, projectedPlayers = 
           <div class="players-carne-only">
             <div class="players-subhead">Somente churrasco <strong>${carneOnly.length}</strong></div>
             <div class="player-compact-list" role="table" aria-label="Somente churrasco">
-              ${carneOnly.map((player) => renderPlayerRow(player, snapshot, currentPlayer, editingPlayerId)).join('')}
+              ${euPrimeiro(carneOnly, souEu).map((player) => renderPlayerRow(player, snapshot, currentPlayer, editingPlayerId)).join('')}
             </div>
           </div>
         ` : ''}
@@ -529,13 +531,13 @@ function renderCarneScheduleTable(schedule, orderedPlayers, currentPlayer) {
 }
 
 
-function renderCarneMemberRow(player) {
+function renderCarneMemberRow(player, souEu = false) {
   return `
     <div class="carne-member-row">
       <div class="carne-member-main">
         ${getAvatarHtml(player)}
         <div>
-          <div class="row-title">${escapeHtml(player.name)}</div>
+          <div class="row-title">${escapeHtml(player.name)}${souEu ? ' · você' : ''}</div>
           <div class="row-subtitle">
             ${player.plays_football === false ? 'Somente churrasco' : getRoleLabel(player)}
             ${player.birthDate ? ` · Nasc. ${formatBirthDate(player.birthDate)}` : ''}
@@ -556,6 +558,18 @@ function renderCarneSchedule(currentPlayer, orderedPlayers, rotation, dates, dir
   const pairs = Array.isArray(rotation?.pairs) ? rotation.pairs : [];
   const isoDates = Array.isArray(dates) ? dates : [];
   const dateFor = (index) => isoDates[index] || '';
+  const curtos = nomesCurtos(orderedPlayers);
+  const nomeCurto = (id) => curtos.get(String(id)) || getPlayerName(playersById, id);
+  const souEu = (id) => !!currentPlayer && String(id) === String(currentPlayer.id);
+  const nomeNaDupla = (id) => `<span class="carne-nome">${souEu(id) ? 'Você' : escapeHtml(nomeCurto(id))}</span>`;
+  // A ordem do rodízio é a das datas, então a sua linha não sobe: a sua próxima
+  // data é que aparece em cima da lista.
+  const minha = pairs.findIndex((pair) => souEu(pair.player1_id) || souEu(pair.player2_id));
+  const minhaVez = minha < 0 ? '' : (() => {
+    const { player1_id: a, player2_id: b } = pairs[minha];
+    const parceiro = souEu(a) ? b : a;
+    return `<p class="carne-minha-vez">Sua vez: <strong>${formatScheduleDate(dateFor(minha))}</strong>, com ${escapeHtml(nomeCurto(parceiro))}</p>`;
+  })();
 
   // Jogadores que aparecem em mais de uma dupla (concorrência) — para alertar.
   const counts = new Map();
@@ -591,9 +605,9 @@ function renderCarneSchedule(currentPlayer, orderedPlayers, rotation, dates, dir
     }
     const dup = dupIds.has(String(pair.player1_id)) || dupIds.has(String(pair.player2_id));
     return `
-      <div class="carne-rotation-item ${index === 0 ? 'is-next' : ''} ${dup ? 'is-conflict' : ''} ${admin ? '' : 'no-actions'}" data-pair-index="${index}">
+      <div class="carne-rotation-item ${index === 0 ? 'is-next' : ''} ${index === minha ? 'is-minha' : ''} ${dup ? 'is-conflict' : ''} ${admin ? '' : 'no-actions'}" data-pair-index="${index}">
         ${dateCell(index)}
-        <span class="carne-rotation-names">${escapeHtml(getPlayerName(playersById, pair.player1_id))} <small>e</small> ${escapeHtml(getPlayerName(playersById, pair.player2_id))}${dup ? ' <span class="carne-conflict-flag" title="Jogador repetido no rodízio">⚠️</span>' : ''}</span>
+        <span class="carne-rotation-names">${nomeNaDupla(pair.player1_id)} <small>e</small> ${nomeNaDupla(pair.player2_id)}${dup ? ' <span class="carne-conflict-flag" title="Jogador repetido no rodízio">⚠️</span>' : ''}</span>
         ${admin ? `
         <span class="carne-rotation-item-actions">
           <button class="icon-action-button" type="button" data-action="carne-pair-edit" data-id="${index}" title="Editar dupla" aria-label="Editar dupla">✎</button>
@@ -619,7 +633,8 @@ function renderCarneSchedule(currentPlayer, orderedPlayers, rotation, dates, dir
         <div class="card-title">Calendário do churrasco</div>
         <p class="footer-note">Rodízio semanal automático. A dupla do topo é a próxima responsável.</p>
         ${adiadoNote}
-        <div class="carne-rotation-list">${listHtml}</div>
+        ${minhaVez}
+      <div class="carne-rotation-list">${listHtml}</div>
       </section>
     `;
   }
@@ -645,6 +660,7 @@ function renderCarneSchedule(currentPlayer, orderedPlayers, rotation, dates, dir
         </div>
       </div>` : ''}
 
+      ${minhaVez}
       <div class="carne-rotation-list">${listHtml}</div>
 
       <div class="carne-rotation-add">
@@ -672,7 +688,7 @@ export function renderCarneScreen(snapshot, currentPlayer, projectedPlayers = nu
     <section class="section-stack">
       ${renderCarneSchedule(currentPlayer, orderedPlayers, carneRotation, carneDates, dirty, editingPairIndex)}
 
-      ${renderChurrascoRanking(snapshot)}
+      ${renderChurrascoRanking(snapshot, currentPlayer)}
 
       <section class="card">
         <div class="card-title">Resumo do churrasco</div>
@@ -699,7 +715,7 @@ export function renderCarneScreen(snapshot, currentPlayer, projectedPlayers = nu
       <section class="card">
         <div class="card-title">Somente churrasco</div>
         <div class="placeholder-list">
-          ${carneOnly.length ? carneOnly.map((player) => renderCarneMemberRow(player)).join('') : '<div class="empty-inline">Nenhum perfil somente churrasco cadastrado.</div>'}
+          ${carneOnly.length ? euPrimeiro(carneOnly, (p) => isCurrentPlayer(p, currentPlayer)).map((player) => renderCarneMemberRow(player, isCurrentPlayer(player, currentPlayer))).join('') : '<div class="empty-inline">Nenhum perfil somente churrasco cadastrado.</div>'}
         </div>
       </section>
     </section>
@@ -710,7 +726,7 @@ export function renderCarneScreen(snapshot, currentPlayer, projectedPlayers = nu
 // churrasco (10/12/2026). Ex-dupla não aparece — o voto dela continua no banco —
 // e dupla que ainda não teve churrasco votado fica no fim, sem posição.
 // Vive na aba Carne (lar natural do rodízio de duplas).
-function renderChurrascoRanking(snapshot) {
+function renderChurrascoRanking(snapshot, currentPlayer) {
   if (!isVotingEnabled()) return '';
   const pairs = (snapshot.carne || []).find((e) => e.type === 'carne_rotation')?.pairs || [];
   const keys = [...new Set(pairs
@@ -726,28 +742,32 @@ function renderChurrascoRanking(snapshot) {
           : 'Monte o rodízio de duplas para o ranking aparecer.'}</div>
       </section>`;
   }
+  const curtos = nomesCurtos(snapshot.players);
+  const souEu = (id) => !!currentPlayer && String(id) === String(currentPlayer.id);
+  const minha = (d) => d.key.split('|').some(souEu);
   const name = (id) => (isCarneGroupId(id)
     ? CARNE_GROUP_NAME
-    : (snapshot.players || []).find((p) => String(p.id) === String(id))?.name || 'Jogador');
+    : souEu(id) ? 'Você' : curtos.get(String(id)) || 'Jogador');
   const nomes = (key) => { const [a, b] = key.split('|'); return `${name(a)} e ${name(b)}`; };
   const diaMes = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
   const comNota = keys.filter((k) => notas[k])
-    .map((k) => ({ names: nomes(k), ...notas[k] }))
-    .sort((x, y) => (y.avg - x.avg) || y.gameKey.localeCompare(x.gameKey));
-  const semNota = keys.filter((k) => !notas[k]).map((k) => ({ names: nomes(k) }));
+    .map((k) => ({ ...notas[k], key: k, names: nomes(k) }))
+    .sort((x, y) => (y.avg - x.avg) || y.gameKey.localeCompare(x.gameKey))
+    .map((d, i) => ({ ...d, posicao: i + 1 }));
+  const semNota = keys.filter((k) => !notas[k]).map((k) => ({ key: k, names: nomes(k) }));
   return `
     <section class="card">
       <div class="card-title">Ranking dos churrascos 🥩</div>
       <p class="footer-note">Nota do último churrasco de cada dupla do rodízio.</p>
       <div class="churrasco-rank-list">
-        ${comNota.map((d, i) => `
-          <div class="churrasco-rank-row">
-            <span class="churrasco-rank-pos">${i + 1}</span>
+        ${euPrimeiro(comNota, minha).map((d) => `
+          <div class="churrasco-rank-row${minha(d) ? ' is-minha' : ''}">
+            <span class="churrasco-rank-pos">${d.posicao}</span>
             <span class="churrasco-rank-name">${escapeHtml(d.names)}</span>
             <span class="churrasco-rank-avg">${d.avg.toFixed(1)} <small>${diaMes(d.date)} · ${d.votes} voto${d.votes === 1 ? '' : 's'}</small></span>
           </div>`).join('')}
-        ${semNota.map((d) => `
-          <div class="churrasco-rank-row is-sem-nota">
+        ${euPrimeiro(semNota, minha).map((d) => `
+          <div class="churrasco-rank-row is-sem-nota${minha(d) ? ' is-minha' : ''}">
             <span class="churrasco-rank-pos">–</span>
             <span class="churrasco-rank-name">${escapeHtml(d.names)}</span>
             <span class="churrasco-rank-avg"><small>ainda sem nota</small></span>

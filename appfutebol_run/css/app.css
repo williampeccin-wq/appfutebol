@@ -2207,6 +2207,13 @@ button.filter-pill:focus-visible {
   font: inherit;
 }
 
+/* O desenho segue pequeno; quem cresce é a área que responde ao dedo. */
+.switch-control {
+  min-width: 44px;
+  min-height: 44px;
+  justify-content: center;
+}
+
 .switch-control:disabled {
   opacity: 0.6;
   cursor: not-allowed;
@@ -3356,15 +3363,13 @@ button.filter-pill:focus-visible {
 
   .player-admin-actions .icon-action-button,
   .icon-action-button {
-    width: 38px !important;
-    height: 38px !important;
-    flex: 0 0 38px !important;
+    width: 44px !important;
+    height: 44px !important;
+    flex: 0 0 44px !important;
   }
 
   .switch-control {
     flex: 0 0 auto !important;
-    transform: scale(.88) !important;
-    transform-origin: left center !important;
   }
 
   .switch-label {
@@ -5646,7 +5651,9 @@ body {
 }
 
 /* ---------- HOME (Stadium Glass) ---------- */
-.content--home {
+.content--home,
+.content--perfil,
+.content--mais {
   /* Camadas: (1) grande área + entrada da área ("D") no rodapé, em proporção
      com o círculo central (raio do D = raio do círculo, 150px); (2) o gradiente
      de fundo. Tamanho fixo em px = não estica, mantém a proporção. */
@@ -5659,7 +5666,9 @@ body {
   position: relative;
   overflow: hidden;
 }
-.content--home::before {
+.content--home::before,
+.content--perfil::before,
+.content--mais::before {
   content: '';
   position: absolute;
   top: 64px;
@@ -5671,7 +5680,9 @@ body {
   border-radius: 50%;
   pointer-events: none;
 }
-.content--home::after {
+.content--home::after,
+.content--perfil::after,
+.content--mais::after {
   content: '';
   position: absolute;
   top: 214px;
@@ -5681,7 +5692,9 @@ body {
   background: var(--hfc-line);
   pointer-events: none;
 }
-.content--home > * {
+.content--home > *,
+.content--perfil > *,
+.content--mais > * {
   position: relative;
   z-index: 1;
 }
@@ -5720,6 +5733,7 @@ body {
 }
 .content--home .home-v2-metric strong { color: var(--hfc-text); }
 .content--home .home-v2-metric span { color: var(--hfc-text-muted); }
+.content--perfil .home-v2-card,
 .content--home .home-v2-card,
 .content--home .home-v2-profile {
   background: var(--hfc-glass);
@@ -5729,8 +5743,10 @@ body {
   box-shadow: none;
 }
 .content--home .home-v2-goalkeepers { background: var(--hfc-glass-2); }
+.content--perfil .home-v2-card-head strong,
 .content--home .home-v2-card-head strong,
 .content--home .home-v2-profile strong { color: var(--hfc-text); }
+.content--perfil .home-v2-card-head span,
 .content--home .home-v2-card-head span,
 .content--home .home-v2-profile span { color: var(--hfc-text-muted); }
 .content--home .home-v2-link {
@@ -5839,44 +5855,44 @@ body {
 
 /* Edição do próprio cadastro na home: alinhar ao tema escuro (Stadium Glass).
    Antes herdava .card branco do tema claro e ficava toda branca. */
-.content--home .self-profile-card {
+.content--perfil .self-profile-card {
   background: var(--hfc-glass);
   border: 1px solid var(--hfc-glass-border);
   -webkit-backdrop-filter: blur(12px);
   backdrop-filter: blur(12px);
   box-shadow: none;
 }
-.content--home .self-profile-card .card-title { color: var(--hfc-text-muted); }
-.content--home .self-profile-form .form-label { color: var(--hfc-text); }
-.content--home .self-profile-form .input,
-.content--home .password-change-card .input {
+.content--perfil .self-profile-card .card-title { color: var(--hfc-text-muted); }
+.content--perfil .self-profile-form .form-label { color: var(--hfc-text); }
+.content--perfil .self-profile-form .input,
+.content--perfil .password-change-card .input {
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--hfc-glass-border);
   color: var(--hfc-text);
 }
-.content--home .self-profile-form .input::placeholder,
-.content--home .password-change-card .input::placeholder { color: #6b7691; }
-.content--home .self-profile-form .input:focus,
-.content--home .password-change-card .input:focus { border-color: var(--hfc-gold); outline: none; }
-.content--home .self-profile-note { color: var(--hfc-text-muted); }
-.content--home .self-photo-upload {
+.content--perfil .self-profile-form .input::placeholder,
+.content--perfil .password-change-card .input::placeholder { color: #6b7691; }
+.content--perfil .self-profile-form .input:focus,
+.content--perfil .password-change-card .input:focus { border-color: var(--hfc-gold); outline: none; }
+.content--perfil .self-profile-note { color: var(--hfc-text-muted); }
+.content--perfil .self-photo-upload {
   background: var(--hfc-glass-2);
   border: 1px dashed var(--hfc-glass-border);
 }
-.content--home .self-photo-upload .player-photo-upload-copy strong { color: var(--hfc-text); }
-.content--home .self-photo-upload .player-photo-upload-copy small { color: var(--hfc-text-muted); }
-.content--home .password-change-card {
+.content--perfil .self-photo-upload .player-photo-upload-copy strong { color: var(--hfc-text); }
+.content--perfil .self-photo-upload .player-photo-upload-copy small { color: var(--hfc-text-muted); }
+.content--perfil .password-change-card {
   background: var(--hfc-glass-2);
   border: 1px solid var(--hfc-glass-border);
 }
-.content--home .password-change-title { color: var(--hfc-text); }
-.content--home .self-profile-actions .btn-secondary,
-.content--home .password-change-card .btn-secondary {
+.content--perfil .password-change-title { color: var(--hfc-text); }
+.content--perfil .self-profile-actions .btn-secondary,
+.content--perfil .password-change-card .btn-secondary {
   background: var(--hfc-glass);
   color: var(--hfc-text);
   border: 1px solid var(--hfc-glass-border);
 }
-.content--home .self-profile-actions .btn-primary {
+.content--perfil .self-profile-actions .btn-primary {
   background: linear-gradient(180deg, var(--hfc-gold-200), var(--hfc-gold));
   color: #1a1200;
 }
@@ -5922,13 +5938,13 @@ body {
 }
 .profile-view-row > span { color: var(--hfc-text-muted); font-size: 13px; font-weight: 600; }
 .profile-view-row > strong { color: var(--hfc-text); font-weight: 600; }
-.profile-view-actions { display: flex; gap: 10px; }
-.profile-view-actions .btn { flex: 1 1 0; min-width: 0; }
-.content--home .profile-view-actions .btn-primary {
+.profile-view-actions { display: grid; gap: 8px; }
+.profile-view-actions .btn { min-height: 48px; }
+.content--perfil .profile-view-actions .btn-primary {
   background: linear-gradient(180deg, var(--hfc-gold-200), var(--hfc-gold));
   color: #1a1200;
 }
-.content--home .profile-view-actions .btn-secondary {
+.content--perfil .profile-view-actions .btn-secondary {
   background: var(--hfc-glass);
   color: var(--hfc-text);
   border: 1px solid var(--hfc-glass-border);
@@ -6292,7 +6308,7 @@ body {
 .content--players .tag.is-ok { background: rgba(25, 195, 125, 0.16); color: var(--hfc-grass); }
 .content--players .tag.is-warn { background: rgba(240, 165, 0, 0.16); color: var(--hfc-gold-200); }
 .content--weekly_game .weekly-player-meta .tag.is-neutral,
-.content--home .profile-view-row .tag.is-neutral,
+.content--perfil .profile-view-row .tag.is-neutral,
 .content--players .tag.is-neutral { background: rgba(255, 255, 255, 0.08); color: var(--hfc-text-muted); }
 .content--players .switch-track { background: rgba(255, 255, 255, 0.16); }
 .content--players .switch-control.is-on .switch-track { background: var(--hfc-gold); }
@@ -6353,7 +6369,7 @@ body {
 .self-pix-submit-btn { width: 100%; }
 /* "Colar comprovante": secundário no vidro, igual ao de .profile-view-actions —
    sem isto ele herda o .btn-secondary cinza-claro do tema antigo. */
-.content--home .self-pix-block .btn-secondary {
+.content--perfil .self-pix-block .btn-secondary {
   background: var(--hfc-glass);
   color: var(--hfc-text);
   border: 1px solid var(--hfc-glass-border);
@@ -6555,12 +6571,12 @@ body {
 }
 .content--championship .championship-matrix-table thead .cm-freeze { z-index: 3; }
 .content--championship .championship-matrix-table .cm-c1 { left: 0; width: 44px; min-width: 44px; }
-.content--championship .championship-matrix-table .cm-c2 { left: 44px; width: 116px; min-width: 116px; max-width: 116px; }
-.content--championship .championship-matrix-table .cm-c3 { left: 160px; width: 44px; min-width: 44px; }
+.content--championship .championship-matrix-table .cm-c2 { left: 44px; width: 148px; min-width: 148px; max-width: 148px; }
+.content--championship .championship-matrix-table .cm-c3 { left: 192px; width: 44px; min-width: 44px; }
 
 /* ---------- NAV INFERIOR (chrome Stadium Glass) ---------- */
 .nav { display: none; }
-.content { padding-bottom: 86px; }
+.content { padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)); }
 .bottom-nav {
   position: fixed;
   bottom: 0;
@@ -6580,24 +6596,110 @@ body {
   backdrop-filter: blur(18px);
 }
 .bnav-btn {
-  flex: 0 0 auto;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 48px;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 4px;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 12px;
   background: none;
-  border: none;
+  color: var(--hfc-text-muted);
   cursor: pointer;
-  color: var(--hfc-text-dim);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 46px;
-  height: 40px;
-  border-radius: 13px;
-  padding: 0;
-  transition: color 0.15s ease, background 0.15s ease;
 }
+.bnav-btn > span { font-size: 11px; font-weight: 600; line-height: 1; }
 .bnav-btn.is-active {
   color: #1a1200;
   background: linear-gradient(180deg, var(--hfc-gold-200), var(--hfc-gold));
 }
+
+/* Tela "Mais" */
+.mais-lista { display: grid; gap: 8px; }
+.mais-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 64px;
+  padding: 12px 16px;
+  border: 1px solid var(--hfc-glass-border);
+  border-radius: var(--hfc-radius);
+  background: var(--hfc-glass);
+  color: var(--hfc-gold-200);
+  text-align: left;
+  cursor: pointer;
+}
+.mais-item strong { display: block; color: var(--hfc-text); font-size: 15px; }
+.mais-item small { color: var(--hfc-text-muted); font-size: 13px; }
+
+/* Tela "Meu perfil" */
+.perfil-topo { display: flex; align-items: center; gap: 12px; }
+.perfil-topo h1 { margin: 0; color: var(--hfc-text); font-size: 20px; font-weight: 800; }
+.perfil-rodape { display: grid; justify-items: center; gap: 24px; padding: 24px 0; }
+.perfil-rodape .profile-legal { margin: 0; }
+.perfil-excluir {
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: none;
+  color: var(--hfc-text-muted);
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Campo e botão secundário escuros em TODA tela: as regras por tela deixavam de
+   fora o Jogo da semana e o Início, onde saíam brancos. O color-scheme escurece
+   também o calendário e a lista do <select>. */
+.content .input,
+.content .select,
+.login-screen .select {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--hfc-glass-border);
+  color: var(--hfc-text);
+  color-scheme: dark;
+}
+.content .input::placeholder { color: var(--hfc-text-muted); }
+.content .input:focus,
+.content .select:focus,
+.login-screen .select:focus { border-color: var(--hfc-gold); outline: none; }
+.content .btn-secondary {
+  background: var(--hfc-glass);
+  color: var(--hfc-text);
+  border: 1px solid var(--hfc-glass-border);
+}
+
+/* Alvo de toque de 44 px (skill design-convocados). */
+.content button.btn-sm,
+.content button.filter-pill,
+.content .home-v2-link,
+.content .player-create-summary,
+.content .champ-collapse-summary { min-height: 44px; }
+.content .champ-collapse-summary { display: flex; align-items: center; }
+.content .icon-action-button,
+.content .carne-drag-handle { min-width: 44px; min-height: 44px; }
+.content .row-menu-item { min-height: 44px; }
+.content .row-menu-item.is-destructive { min-height: 48px; }
+.content .btn-danger { min-height: 48px; }
+.content .checkbox-line,
+.content .checkbox-row,
+.content label:has(> input[type="checkbox"]),
+.content label:has(> input[type="radio"]) { min-height: 44px; align-items: center; }
+.perfil-rodape .profile-legal a { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* A própria linha */
+.churrasco-rank-row.is-minha,
+.carne-rotation-item.is-minha { border-color: var(--hfc-accent-blue); }
+.content--championship .championship-table tr.is-minha td {
+  border-top-color: var(--hfc-accent-blue);
+  border-bottom-color: var(--hfc-accent-blue);
+}
+.championship-player-name small { display: block; color: var(--hfc-accent-blue); font-size: 11px; font-weight: 600; }
+.carne-nome { white-space: nowrap; }
+#club-profile-form .btn-primary { min-height: 48px; }
+.carne-minha-vez { margin: 12px 0 0; color: var(--hfc-text); font-size: 15px; }
 
 /* Campeonato: congelar cabeçalho da matriz (scroll box + thead sticky) */
 .content--championship .championship-matrix-wrap {
@@ -7454,7 +7556,7 @@ body.vote-open { overflow: hidden; }
 .row-menu > summary {
   list-style: none;
   display: inline-flex; align-items: center; justify-content: center;
-  width: 34px; height: 34px; border-radius: 10px;
+  width: 44px; height: 44px; border-radius: 12px;
   color: var(--hfc-text-muted, #9fb0cc);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--hfc-glass-border, rgba(255, 255, 255, 0.10));
@@ -7561,7 +7663,7 @@ body.vote-open { overflow: hidden; }
   font-weight: 700; font-size: 13px;
   background: rgba(240, 165, 0, 0.16); color: var(--hfc-gold-200, #ffd980);
 }
-.churrasco-rank-name { flex: 1 1 auto; min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.churrasco-rank-name { flex: 1 1 auto; min-width: 0; font-weight: 600; }
 .churrasco-rank-avg { flex: 0 0 auto; font-weight: 700; color: var(--hfc-gold-200, #ffd980); }
 .churrasco-rank-avg small { font-weight: 600; color: var(--hfc-text-muted, #9fb0cc); margin-left: 4px; }
 /* Dupla do rodízio sem churrasco votado: fica no fim, sem posição nem dourado. */

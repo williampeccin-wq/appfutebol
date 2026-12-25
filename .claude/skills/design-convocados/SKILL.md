@@ -229,7 +229,8 @@ extraída:
 | **home** | `core/app.js` → `renderHome` |
 | **weekly_game** | `core/app.js` → `renderWeeklyGame`, `renderPresenceList`, `renderTeamDraw` |
 | **config** | `core/app.js` → `renderConfig` |
-| navegação inferior | `core/app.js` → `renderBottomNav`, `renderNavButton` |
+| navegação inferior e tela Mais | `modules/nav/nav.view.js` → `renderBottomNav`, `renderMaisScreen` |
+| perfil | `modules/players/perfil.view.js` → `renderPerfil` |
 
 Duas coisas que a tabela não mostra e importam:
 

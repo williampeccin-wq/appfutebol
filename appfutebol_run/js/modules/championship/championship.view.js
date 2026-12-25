@@ -1,3 +1,4 @@
+import { euPrimeiro, nomesCurtos } from '../../domain/nomes.js';
 import { diaLocalIso } from '../../domain/proximo-jogo.js';
 import { getChampionshipPoints } from '../../domain/club-profile.js';
 import {
@@ -107,13 +108,28 @@ function getPositionShortLabel(position) {
 // `notas` mapeia player_id -> { avg, votes } quando a nota é calculada fora
 // (o anual, que soma temporada corrente + encerradas). Sem ele, vale a nota
 // gravada na própria linha — é o caso das temporadas congeladas.
-function renderRankingTable(rows, { annual = false, snapshot = null, notas = null } = {}) {
+// Nome que cabe na coluna, a própria linha marcada e no topo. A posição é a da
+// classificação (row.rank), nunca a da linha na tela.
+function prepararLinhas(rows, meuId) {
+  // Linha de temporada importada pode não ter player_id: aí vale o nome.
+  const chave = (row) => String(row.player_id || row.name);
+  const curtos = nomesCurtos(rows.map((row) => ({ id: chave(row), name: row.name })));
+  const minha = (row) => !!meuId && String(row.player_id) === String(meuId);
+  return {
+    linhas: euPrimeiro(rows, minha),
+    minha,
+    nome: (row) => `${escapeHtml(curtos.get(chave(row)) || row.name)}${minha(row) ? ' <small>você</small>' : ''}`,
+  };
+}
+
+function renderRankingTable(rows, { annual = false, snapshot = null, notas = null, meuId = null } = {}) {
   if (!rows.length) {
     return '<div class="empty-state">Nenhum jogador elegível para o campeonato.</div>';
   }
 
   const notaDe = (row) => (notas ? notas[String(row.player_id)] : (row.rating || null));
-  const mostrarNota = !!notas || rows.some((row) => row.rating);
+  const mostrarNota = rows.some((row) => notaDe(row)?.votes);
+  const { linhas, minha, nome } = prepararLinhas(rows, meuId);
 
   return `
     <div class="championship-table-wrap">
@@ -128,10 +144,10 @@ function renderRankingTable(rows, { annual = false, snapshot = null, notas = nul
           </tr>
         </thead>
         <tbody>
-          ${rows.map((row) => `
-            <tr>
+          ${linhas.map((row) => `
+            <tr${minha(row) ? ' class="is-minha"' : ''}>
               <td><span class="rank-badge">${row.rank}</span></td>
-              <td class="championship-player-avatar">${renderChampionshipPlayerAvatar(snapshot, row)}</td><td class="championship-player-name">${escapeHtml(row.name)}</td>
+              <td class="championship-player-avatar">${renderChampionshipPlayerAvatar(snapshot, row)}</td><td class="championship-player-name" title="${escapeHtml(row.name)}">${nome(row)}</td>
               <td><strong>${row.points}</strong></td>
               ${mostrarNota ? `<td class="championship-nota-cell">${renderNotaCell(notaDe(row))}</td>` : ''}
               ${annual ? `
@@ -170,7 +186,7 @@ function renderNotaCell(nota) {
 // Matriz jogador × data: replica a planilha Rei da Quadra (Pos, Jogador, Pts,
 // V/E/D/WO, Ap% e uma coluna por rodada com os pontos daquele dia, coloridos
 // pelo resultado). É a visão principal do campeonato atual.
-function renderRoundMatrix(snapshot) {
+function renderRoundMatrix(snapshot, meuId = null) {
   const ranking = calculateCurrentRanking(snapshot);
   if (!ranking.length) {
     return '<div class="empty-state">Nenhum jogador elegível para o campeonato.</div>';
@@ -185,11 +201,14 @@ function renderRoundMatrix(snapshot) {
   // não por rodada lançada: a votação acontece logo após o jogo, antes de o
   // resultado ser lançado, e restringir aos game_keys com resultado esconderia
   // as notas recém-dadas.
-  const showNota = isVotingEnabled();
+  const comVotacao = isVotingEnabled();
   // Nota DA TEMPORADA: mesma janela dos pontos. Sem o recorte, a coluna era a
   // média vitalícia — uma temporada recém-aberta nascia mostrando as notas da
   // anterior ao lado de zero ponto e zero jogo.
-  const playerAvg = showNota ? playerRatingAverages(getCachedRatings(), getSeasonWindow(snapshot)) : {};
+  const playerAvg = comVotacao ? playerRatingAverages(getCachedRatings(), getSeasonWindow(snapshot)) : {};
+  // Coluna de nota sem nenhuma nota só empurrava o placar para fora da tela.
+  const showNota = ranking.some((row) => playerAvg[String(row.player_id)]?.votes);
+  const { linhas, minha, nome } = prepararLinhas(ranking, meuId);
 
   return `
     <div class="championship-table-wrap championship-matrix-wrap">
@@ -205,12 +224,12 @@ function renderRoundMatrix(snapshot) {
           </tr>
         </thead>
         <tbody>
-          ${ranking.map((row) => {
+          ${linhas.map((row) => {
             const ap = row.played ? Math.round((row.points / (3 * row.played)) * 100) : null;
             return `
-              <tr>
+              <tr${minha(row) ? ' class="is-minha"' : ''}>
                 <td class="cm-freeze cm-c1"><span class="rank-badge">${row.rank}</span></td>
-                <td class="cm-freeze cm-c2 championship-player-name championship-matrix-name-col"><div class="cm-name">${renderChampionshipPlayerAvatar(snapshot, row)}<span>${escapeHtml(row.name)}</span></div></td>
+                <td class="cm-freeze cm-c2 championship-player-name championship-matrix-name-col"><div class="cm-name">${renderChampionshipPlayerAvatar(snapshot, row)}<span title="${escapeHtml(row.name)}">${nome(row)}</span></div></td>
                 <td class="cm-freeze cm-c3"><strong>${row.points}</strong></td>
                 ${showNota ? `<td class="championship-nota-cell">${renderNotaCell(playerAvg[String(row.player_id)])}</td>` : ''}
                 <td>${row.wins}</td><td>${row.draws}</td><td>${row.losses}</td><td>${row.no_play}</td>
@@ -756,14 +775,14 @@ export function renderChampionshipScreen(snapshot, currentPlayer, selectedDrawId
       ${collapsibleCard({
         title: `Classificação atual · ${escapeHtml(activeMeta.name || activeMeta.label || 'temporada')}`,
         note: `Pontos por rodada (${p.win} vitória · ${p.draw} empate · ${p.loss} derrota · ${p.no_play} não jogou).${temImportacao ? ' Importado da planilha Rei da Quadra +' : ' Calculado a partir dos'} resultados lançados no app.`,
-        body: renderRoundMatrix(snapshot),
+        body: renderRoundMatrix(snapshot, currentPlayer?.id),
         open: true,
       })}
 
       ${collapsibleCard({
         title: `Classificação anual · ${escapeHtml(String(anoCorrente || ''))}`,
         note: 'Soma das temporadas já encerradas neste ano com a temporada em andamento.',
-        body: renderRankingTable(annualRanking, { annual: true, snapshot, notas: notaAnual }),
+        body: renderRankingTable(annualRanking, { annual: true, snapshot, notas: notaAnual, meuId: currentPlayer?.id }),
       })}
 
       ${renderSeasonEditCard(snapshot, currentPlayer, status)}

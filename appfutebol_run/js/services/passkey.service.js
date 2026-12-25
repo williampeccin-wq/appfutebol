@@ -49,18 +49,18 @@ export async function conditionalMediationAvailable() {
 // Auth da sessão atual). Injeta a sessão atual no SDK antes da cerimônia.
 export async function registerPasskeyForCurrentUser() {
   try {
-    if (!passkeySupported()) return { ok: false, message: 'Este aparelho/navegador não suporta passkey.' };
+    if (!passkeySupported()) return { ok: false, message: 'Este aparelho/navegador não permite entrar com digital ou rosto.' };
     const stored = JSON.parse(localStorage.getItem('harmonia_auth_session') || 'null');
     if (!stored?.access_token || !stored?.refresh_token) {
-      return { ok: false, message: 'Faça login primeiro para registrar a passkey.' };
+      return { ok: false, message: 'Faça login primeiro para ativar a digital ou o rosto.' };
     }
     const client = await getPasskeyClient();
     await client.auth.setSession({ access_token: stored.access_token, refresh_token: stored.refresh_token });
     const { data, error } = await client.auth.registerPasskey();
-    if (error) return { ok: false, message: error.message || 'Falha ao registrar a passkey.' };
+    if (error) return { ok: false, message: error.message || 'Não deu para ativar a digital ou o rosto.' };
     return { ok: true, data };
   } catch (e) {
-    return { ok: false, message: e?.message || 'Erro ao registrar a passkey.' };
+    return { ok: false, message: e?.message || 'Não deu para ativar a digital ou o rosto.' };
   }
 }
 
@@ -69,18 +69,18 @@ export async function registerPasskeyForCurrentUser() {
 // auth.service adotar.
 export async function signInWithPasskey({ conditional = false } = {}) {
   try {
-    if (!passkeySupported()) return { ok: false, message: 'Este aparelho/navegador não suporta passkey.' };
+    if (!passkeySupported()) return { ok: false, message: 'Este aparelho/navegador não permite entrar com digital ou rosto.' };
     const client = await getPasskeyClient();
     // mediation:'conditional' = autofill (espera o usuário tocar no campo).
     const opts = conditional ? { mediation: 'conditional' } : undefined;
     const { data, error } = await client.auth.signInWithPasskey(opts);
-    if (error) return { ok: false, message: error.message || 'Falha ao entrar com passkey.' };
+    if (error) return { ok: false, message: error.message || 'Não deu para entrar com digital ou rosto.' };
     const session = data?.session || data;
     if (!session?.access_token || !session?.user?.id) {
-      return { ok: false, message: 'A passkey não retornou uma sessão válida.' };
+      return { ok: false, message: 'Não deu para entrar com digital ou rosto. Use a senha.' };
     }
     return { ok: true, session };
   } catch (e) {
-    return { ok: false, message: e?.message || 'Erro ao entrar com passkey.' };
+    return { ok: false, message: e?.message || 'Não deu para entrar com digital ou rosto.' };
   }
 }
