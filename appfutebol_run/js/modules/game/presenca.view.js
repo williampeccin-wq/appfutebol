@@ -22,7 +22,7 @@ export function renderAcaoPresenca(presenca, { classeBotao = 'btn btn-primary' }
     case 'bloqueado':
       return `
         <button class="${classeBotao} is-blocked" type="button" disabled>Bloqueado · Inadimplente</button>
-        <p class="footer-note presenca-nota">Mensalidade pendente e o vencimento já passou. Regularize com o administrador para confirmar presença.</p>`;
+        <p class="footer-note presenca-nota">Falta pagar a mensalidade e o vencimento já passou. Regularize com o administrador para confirmar presença.</p>`;
     case 'confirmar':
       return `<button class="${classeBotao}" type="button" id="confirm-btn">${presenca.rotulo}</button>`;
     default:

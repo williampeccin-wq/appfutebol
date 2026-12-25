@@ -108,21 +108,6 @@ export async function deleteLedgerEntry(id) {
   }
 }
 
-// Membros pagantes SEM mensalidade lançada no mês (inadimplentes). Usa o roster
-// + as receitas de mensalidade com player_id do mês de referência.
-export function pendingMembersThisMonth(snapshot, rows = getCachedLedger(), refYm = currentYm()) {
-  const players = Array.isArray(snapshot?.players) ? snapshot.players : [];
-  // `pending` = cadastro aguardando aprovação: nem entra no app ainda, então não
-  // deve nem a mensalidade. Incluí-lo inflava a meta de coleta e liberava o botão
-  // "Cobrar" para quem não é membro.
-  const payers = players.filter((p) => p && !p.deleted && p.pending !== true && (p.plays_football !== false || p.in_carne_group));
-  const paid = new Set();
-  for (const r of (Array.isArray(rows) ? rows : [])) {
-    if (r.kind === 'receita' && r.category === 'mensalidade' && ym(r.date) === refYm && r.player_id) paid.add(String(r.player_id));
-  }
-  return payers.filter((p) => !paid.has(String(p.id))).map((p) => ({ id: String(p.id), name: p.name || '' }));
-}
-
 // Cobra um membro em atraso via push (Edge Function send-push, admin-only). O
 // alvo é o player_id exibido no "Em atraso". Retorna ok mesmo se o membro não
 // tiver push ligado (0 assinaturas) — o admin vê o feedback de envio.
@@ -137,7 +122,7 @@ export async function chargeMember(playerId, name = '', amount = 0) {
       headers: headers(),
       body: JSON.stringify({
         target: String(playerId),
-        title: 'Mensalidade pendente',
+        title: 'Falta pagar a mensalidade',
         body: `Opa${primeiro ? ', ' + primeiro : ''}! Sua mensalidade${valor} está em aberto. Manda o PIX quando puder. 🙏`,
         url: './',
       }),
@@ -201,28 +186,21 @@ export function ledgerSummary(rows = getCachedLedger(), refYm = currentYm()) {
   return { saldo, entMes, saiMes };
 }
 
-// Taxa de coleta da mensalidade do mês: quanto entrou de mensalidade vs. o
-// esperado (nº de membros × valor). Precisa do snapshot (membros + valor).
-export function collectionThisMonth(snapshot, rows = getCachedLedger(), refYm = currentYm()) {
-  const amount = Number(snapshot?.settings?.mens_amount) || 0;
-  const players = Array.isArray(snapshot?.players) ? snapshot.players : [];
-  // `pending` = cadastro aguardando aprovação: nem entra no app ainda, então não
-  // deve nem a mensalidade. Incluí-lo inflava a meta de coleta e liberava o botão
-  // "Cobrar" para quem não é membro.
-  const payers = players.filter((p) => p && !p.deleted && p.pending !== true && (p.plays_football !== false || p.in_carne_group));
-  const totalMembers = payers.length;
-  const paidIds = new Set();
-  let collected = 0;
-  for (const r of (Array.isArray(rows) ? rows : [])) {
-    if (r.kind !== 'receita' || r.category !== 'mensalidade' || ym(r.date) !== refYm) continue;
-    collected += Number(r.amount) || 0;
-    if (r.player_id) paidIds.add(String(r.player_id));
-  }
-  return {
-    collected,
-    expected: totalMembers * amount,
-    totalMembers,
-    paidCount: paidIds.size,
-    missing: Math.max(0, totalMembers - paidIds.size),
-  };
+// Quanto entrou de mensalidade no mês, pelo caixa. Quem pagou e quem falta é
+// outra conta: domain/mensalidade.js.
+export function mensalidadeNoCaixa(rows = getCachedLedger(), refYm = currentYm()) {
+  return (Array.isArray(rows) ? rows : [])
+    .filter((r) => r.kind === 'receita' && r.category === 'mensalidade' && ym(r.date) === refYm)
+    .reduce((soma, r) => soma + (Number(r.amount) || 0), 0);
+}
+
+// O resumo é publicado à mão, de propósito: é o admin quem decide o que o grupo
+// vê. O preço é ele envelhecer sem ninguém notar (em 24/12/2026 o grupo lia o
+// saldo de -R$ 450,00 de setembro com R$ 620,00 em caixa).
+export function resumoDesatualizado(pub, rows = getCachedLedger(), hoje = currentYm()) {
+  if (!pub || !pub.ym) return '';
+  if (pub.ym < hoje) return 'mes';
+  const atual = ledgerSummary(rows, pub.ym);
+  const mudou = ['saldo', 'entMes', 'saiMes'].some((k) => Math.round(atual[k] * 100) !== Math.round((Number(pub[k]) || 0) * 100));
+  return mudou ? 'valores' : '';
 }

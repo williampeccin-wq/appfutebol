@@ -1,8 +1,10 @@
 // Tela do LIVRO-CAIXA (aba Financeiro, Pro). Render síncrono a partir do cache
 // (finance.ledger.service). Ver docs/finance-design.md e o mock aprovado.
 
-import { getCachedLedger, getLedgerStatus, ledgerSummary, collectionThisMonth, pendingMembersThisMonth, getPublicSummary } from './finance.ledger.service.js';
+import { getCachedLedger, getLedgerStatus, ledgerSummary, mensalidadeNoCaixa, resumoDesatualizado, getPublicSummary } from './finance.ledger.service.js';
 import { isoToDisplay } from '../players/players.service.js';
+import { mensalidadeDefinida, nomeDoMes, oQueFaltaDefinir, pagamentosDoMes } from '../../domain/mensalidade.js';
+import { diaLocalIso } from '../../domain/proximo-jogo.js';
 
 function esc(s) {
   return String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -59,6 +61,21 @@ function entryRow(r, nameById, showDelete = true) {
     </div>`;
 }
 
+function dataDoResumo(pub) {
+  return isoToDisplay(diaLocalIso(pub?.publishedAt || pub?.updatedAt || ''));
+}
+
+function renderAvisoResumo(pub, defasagem) {
+  const quando = dataDoResumo(pub);
+  const mesAtual = nomeDoMes(currentYmStr());
+  return `
+      <section class="card resumo-aviso">
+        <div class="card-title">${defasagem === 'mes' ? `O grupo ainda vê o resumo de ${esc(nomeDoMes(pub.ym))}` : 'O caixa mudou depois que você publicou'}</div>
+        <p class="footer-note">Para os jogadores, o saldo é ${brl(pub.saldo)}${quando ? `, publicado em ${esc(quando)}` : ''}.</p>
+        <button class="btn btn-primary" type="button" data-action="finance-publish" data-ym="${currentYmStr()}">Publicar resumo de ${esc(mesAtual)}</button>
+      </section>`;
+}
+
 export function renderFinanceScreen(snapshot, _currentPlayer, refYm) {
   // Enquanto o livro-caixa não carregou, NÃO renderizamos números. Um 401/5xx
   // passageiro fazia a tela afirmar "saldo R$ 0,00" e jogar o roster inteiro em
@@ -83,9 +100,12 @@ export function renderFinanceScreen(snapshot, _currentPlayer, refYm) {
   const isCurrent = ym >= currentYmStr();
   const { saldo, entMes, saiMes } = ledgerSummary(rows, ym);
   const netMes = entMes - saiMes;
-  const col = collectionThisMonth(snapshot, rows, ym);
-  const pending = pendingMembersThisMonth(snapshot, rows, ym);
-  const pct = col.expected > 0 ? Math.min(100, Math.round((col.collected / col.expected) * 100)) : 0;
+  const mens = pagamentosDoMes(snapshot, rows, ym);
+  const definida = mensalidadeDefinida(snapshot?.settings);
+  const valor = Number(snapshot?.settings?.mens_amount) || 0;
+  const total = mens.pagantes.length;
+  const pct = total ? Math.round((mens.pagos.length / total) * 100) : 0;
+  const defasagem = resumoDesatualizado(pub, rows);
   const nameById = new Map((Array.isArray(snapshot?.players) ? snapshot.players : []).map((p) => [String(p.id), p.name || '']));
   const mesNome = mesNomeDe(ym);
   const mesAbrev = mesAbrevDe(ym);
@@ -98,6 +118,8 @@ export function renderFinanceScreen(snapshot, _currentPlayer, refYm) {
 
   return `
     <section class="section-stack">
+
+      ${defasagem ? renderAvisoResumo(pub, defasagem) : ''}
 
       <section class="card">
         <div class="card-subtitle" style="text-transform:uppercase;letter-spacing:.04em;">Saldo em caixa</div>
@@ -118,31 +140,33 @@ export function renderFinanceScreen(snapshot, _currentPlayer, refYm) {
         </div>
       </section>
 
-      <section class="card">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-          <span style="font-size:15px;font-weight:600;">${esc(mesNome)}</span>
-          <span class="footer-note">${col.paidCount} de ${col.totalMembers} membros</span>
+      <section class="card mens-card">
+        <div class="mens-linha">
+          <span class="card-title">Mensalidade de ${esc(nomeDoMes(ym))}</span>
+          <span class="footer-note">${mens.pagos.length} de ${total} pagos</span>
         </div>
-        <div style="height:8px;background:rgba(130,140,160,.32);border-radius:6px;overflow:hidden;">
-          <div style="width:${pct}%;height:100%;background:#f0c040;"></div>
-        </div>
-        <div class="footer-note" style="margin-top:6px;">${brlShort(col.collected)} de ${brlShort(col.expected)}${col.missing ? ` · faltam ${col.missing}` : ''}</div>
+        <progress class="mens-barra" max="100" value="${pct}" aria-label="Mensalidades pagas"></progress>
+        ${mens.peloCaixa ? '<p class="footer-note">De meses anteriores, só aparece quem tem pagamento lançado no caixa. Quem foi marcado como pago à mão não fica registrado.</p>' : ''}
+        ${valor > 0 ? `<p class="footer-note">${brlShort(mensalidadeNoCaixa(rows, ym))} lançados no caixa · ${brlShort(total * valor)} previstos</p>` : ''}
+        ${definida ? '' : `
+          <p class="mens-definir">${oQueFaltaDefinir(snapshot?.settings)}</p>
+          <button class="btn btn-primary" type="button" data-definir-mensalidade>Definir mensalidade</button>`}
       </section>
 
-      ${(col.expected > 0 && pending.length) ? `
+      ${(valor > 0 && mens.faltam.length) ? `
       <section class="card">
-        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
-          <span class="card-title" style="margin:0;">Em atraso</span>
-          <span class="footer-note">${pending.length} de ${col.totalMembers}</span>
+        <div class="mens-linha">
+          <span class="card-title">${mens.peloCaixa ? 'Sem pagamento lançado' : 'Falta pagar'}</span>
+          <span class="footer-note">${mens.faltam.length} de ${total}</span>
         </div>
         <div class="player-compact-list">
-          ${pending.map((p) => `
+          ${mens.faltam.map((p) => `
             <div class="player-compact-row" role="row">
-              <div class="player-compact-main" style="display:flex;align-items:center;gap:11px;">
-                <span style="width:32px;height:32px;border-radius:50%;background:rgba(240,137,123,.16);color:#f0897b;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0;">${esc(initials(p.name))}</span>
+              <div class="player-compact-main">
+                <span class="mens-iniciais">${esc(initials(p.name))}</span>
                 <div class="player-compact-text"><div class="row-title">${esc(p.name)}</div></div>
               </div>
-              <button class="btn btn-secondary btn-sm" type="button" data-action="finance-charge" data-id="${esc(p.id)}" data-name="${esc(p.name)}" style="white-space:nowrap;">Cobrar</button>
+              <button class="btn btn-secondary btn-sm mens-cobrar" type="button" data-action="finance-charge" data-id="${esc(p.id)}" data-name="${esc(p.name)}">Cobrar</button>
             </div>`).join('')}
         </div>
       </section>
@@ -176,10 +200,11 @@ export function renderFinanceScreen(snapshot, _currentPlayer, refYm) {
         </div>
         <input id="fin-desc" class="input" type="text" placeholder="Descrição (ex.: aluguel da quadra)" style="margin-top:10px;" />
         <button class="btn btn-primary" type="button" data-action="finance-submit" style="width:100%;margin-top:12px;">Adicionar lançamento</button>
-        <div style="text-align:center;margin-top:14px;">
-          <button class="btn btn-secondary btn-sm" type="button" data-action="finance-publish">Publicar resumo ao grupo</button>
-          <p class="footer-note" style="margin-top:6px;">${pub && pub.updatedAt ? `Publicado · o grupo vê saldo e entradas/saídas do mês.` : `O grupo verá saldo e entradas/saídas do mês (sem quem está devendo).`}</p>
-        </div>
+        ${(defasagem && isCurrent) ? '' : `
+        <div class="resumo-publicar">
+          <button class="btn btn-secondary btn-sm" type="button" data-action="finance-publish" data-ym="${esc(ym)}">Publicar resumo de ${esc(nomeDoMes(ym))}</button>
+          <p class="footer-note">${pub ? `O grupo vê o resumo de ${esc(nomeDoMes(pub.ym))}, publicado em ${esc(dataDoResumo(pub))}.` : 'O grupo verá o saldo e os lançamentos do mês.'}</p>
+        </div>`}
       </section>
 
     </section>`;
@@ -199,6 +224,7 @@ export function renderPublicFinanceScreen(snapshot) {
   }
   const mes = p.ym ? `${mesNomeDe(p.ym)} ${anoDe(p.ym)}` : '';
   const ab = p.ym ? mesAbrevDe(p.ym) : '';
+  const quando = dataDoResumo(p);
   // Lançamentos do mês publicado (read-only). Os nomes são resolvidos aqui, no
   // cliente do membro, para não engordar o payload publicado nem congelá-los.
   const entries = Array.isArray(p.entries) ? p.entries : [];
@@ -211,7 +237,9 @@ export function renderPublicFinanceScreen(snapshot) {
       <section class="card">
         <div class="card-subtitle" style="text-transform:uppercase;letter-spacing:.04em;">Saldo em caixa</div>
         <div style="font-size:30px;font-weight:700;letter-spacing:-.01em;">${brl(p.saldo)}</div>
-        ${mes ? `<div class="footer-note" style="margin-top:2px;">Prestação de contas · ${esc(mes)}</div>` : ''}
+        ${quando ? `<p class="footer-note">Saldo em ${esc(quando)}</p>` : ''}
+        ${mes ? `<p class="footer-note">Prestação de contas · ${esc(mes)}</p>` : ''}
+        ${p.ym && p.ym < currentYmStr() ? `<p class="resumo-antigo">O resumo de ${esc(nomeDoMes(currentYmStr()))} ainda não foi publicado.</p>` : ''}
       </section>
       <section class="card">
         <div class="kpi-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">

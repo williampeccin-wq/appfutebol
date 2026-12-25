@@ -155,7 +155,7 @@ function getBlockMessage(reason) {
     case 'carne_only':
       return 'Perfis somente carne não participam da confirmação do jogo.';
     case 'mensalidade_pendente':
-      return 'Você não pode confirmar presença pois a mensalidade está pendente e o vencimento já passou.';
+      return 'Você não pode confirmar presença porque falta pagar a mensalidade e o vencimento já passou.';
     case 'inscricoes_fechadas':
       return 'As inscrições estão fechadas.';
     case 'game_full':

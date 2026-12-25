@@ -63,7 +63,7 @@ test('as contagens não mudam com o filtro ativo', () => {
     const html = render(filtro);
     assert.ok(html.includes('Todos <strong>4</strong>'), `Todos deve contar 4 em ${filtro}`);
     assert.ok(html.includes('Pagos <strong>2</strong>'), `Pagos deve contar 2 em ${filtro}`);
-    assert.ok(html.includes('Pendentes <strong>2</strong>'), `Pendentes deve contar 2 em ${filtro}`);
+    assert.ok(html.includes('Falta pagar <strong>2</strong>'), `Pendentes deve contar 2 em ${filtro}`);
     assert.ok(html.includes('Dentro do jogo <strong>2</strong>'), `Dentro do jogo deve contar 2 em ${filtro}`);
   }
 });
@@ -85,7 +85,7 @@ test('filtro sem ninguém mostra recado em vez de lista vazia', () => {
   const todosPagos = jogadores.map((p) => ({ ...p, mens_ok: true }));
   const html = renderPlayersScreen(snapshot, admin, todosPagos, null, 'pending');
   assert.ok(html.includes('players-filter-empty'), 'precisa do estado vazio');
-  assert.ok(html.includes('Pendentes <strong>0</strong>'), 'contador de pendentes deve zerar');
+  assert.ok(html.includes('Falta pagar <strong>0</strong>'), 'contador de pendentes deve zerar');
 });
 
 test('filtro desconhecido não some com a lista', () => {

@@ -6240,6 +6240,33 @@ body {
   color: var(--hfc-text) !important;
 }
 .content--finance .btn-secondary:hover { background: rgba(255, 255, 255, 0.12) !important; }
+.mens-card, .resumo-aviso { display: grid; gap: 8px; }
+.content--finance .mens-linha {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+}
+.content--finance .mens-linha .card-title { margin: 0; }
+.mens-barra { appearance: none; width: 100%; height: 8px; border: 0; border-radius: 999px; overflow: hidden; background: var(--hfc-glass-border); }
+.mens-barra::-webkit-progress-bar { background: var(--hfc-glass-border); }
+.mens-barra::-webkit-progress-value { background: var(--hfc-grass); }
+.mens-barra::-moz-progress-bar { background: var(--hfc-grass); }
+.mens-definir { margin: 8px 0 0; font-size: 15px; font-weight: 600; }
+.mens-iniciais {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  width: 32px; height: 32px; border-radius: 999px;
+  background: rgba(240, 165, 0, 0.16); color: var(--hfc-gold-200);
+  font-size: 13px; font-weight: 600;
+}
+.mens-cobrar { min-height: 44px; }
+.content--finance .mens-card .btn-primary,
+.content--finance .resumo-aviso .btn-primary {
+  min-height: 48px;
+  background: linear-gradient(180deg, var(--hfc-gold-200), var(--hfc-gold));
+  color: var(--hfc-navy-900);
+}
+.content--finance .resumo-antigo { margin: 8px 0 0; color: var(--hfc-gold-200); font-size: 13px; }
+.resumo-publicar { display: grid; justify-items: center; gap: 8px; margin-top: 16px; text-align: center; }
+.resumo-publicar .btn { min-height: 44px; }
+
 .content--players .players-switch-row.is-current { background: rgba(143, 180, 255, 0.08); }
 
 .content--players .filter-pill {
@@ -6264,6 +6291,8 @@ body {
 
 .content--players .tag.is-ok { background: rgba(25, 195, 125, 0.16); color: var(--hfc-grass); }
 .content--players .tag.is-warn { background: rgba(240, 165, 0, 0.16); color: var(--hfc-gold-200); }
+.content--weekly_game .weekly-player-meta .tag.is-neutral,
+.content--home .profile-view-row .tag.is-neutral,
 .content--players .tag.is-neutral { background: rgba(255, 255, 255, 0.08); color: var(--hfc-text-muted); }
 .content--players .switch-track { background: rgba(255, 255, 255, 0.16); }
 .content--players .switch-control.is-on .switch-track { background: var(--hfc-gold); }
@@ -6284,7 +6313,7 @@ body {
   border: 1px solid var(--hfc-glass-border);
 }
 .content--players .avatar { background: rgba(143, 180, 255, 0.16); color: #cfe0ff; }
-.content--players .switch-legend { color: var(--hfc-text-muted); }
+.content--players .switch-legend { color: var(--hfc-text-muted); background: var(--hfc-glass-2); border-color: var(--hfc-glass-border); }
 
 .content--players .players-pay-actions {
   display: flex;

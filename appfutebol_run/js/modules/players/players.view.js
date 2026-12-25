@@ -20,6 +20,7 @@ import { isMensalidadeExempt } from '../../domain/authz.js';
 import { isPro } from '../../domain/gating.js';
 import { presencaAutomatica } from '../../domain/club-profile.js';
 import { isMensOkEffective } from '../../domain/rules.engine.js';
+import { jogadoresPagantes, mensalidadeDefinida, mesDasMarcas, nomeDoMes, oQueFaltaDefinir } from '../../domain/mensalidade.js';
 import { CARNE_GROUP_ID, CARNE_GROUP_NAME, isCarneGroupId } from '../../domain/carne.js';
 
 function isCarneOnly(player) {
@@ -30,12 +31,18 @@ function isFinancePending(player, game) {
   return !isMensalidadeExempt(player) && !isMensOkEffective(player, game);
 }
 
+// Etiqueta de pagamento, visível para todo jogador. Goleiro isento não deve nada.
+export function tagMensalidade(player) {
+  if (isMensalidadeExempt(player)) return '<span class="tag is-neutral">Isento</span>';
+  return isMensOkEffective(player) ? '<span class="tag is-ok">Pago</span>' : '<span class="tag is-warn">Falta pagar</span>';
+}
+
 function renderFinanceControls(player, currentPlayer, game) {
   if (isMensalidadeExempt(player)) return '<span class="switch-placeholder">—</span>';
 
   const isPaid = !isFinancePending(player, game);
   const action = isPaid ? 'mark-debt' : 'mark-paid';
-  const label = isPaid ? 'Pago' : 'Pendente';
+  const label = isPaid ? 'Pago' : 'Falta pagar';
 
   if (!isAdmin(currentPlayer)) {
     return `
@@ -78,7 +85,7 @@ function renderFinanceControls(player, currentPlayer, game) {
       data-action="${action}"
       data-id="${player.id}"
       aria-pressed="${isPaid ? 'true' : 'false'}"
-      title="${isPaid ? 'Marcar como pendente' : 'Marcar como pago'}"
+      title="${isPaid ? 'Desmarcar pagamento' : 'Marcar como pago'}"
     >
       <span class="switch-track"><span class="switch-thumb"></span></span>
       <span class="switch-label ${isPaid ? 'is-ok' : 'is-warn'}">${label}</span>
@@ -217,7 +224,7 @@ export function renderPlayersScreen(snapshot, currentPlayer, projectedPlayers = 
   // "Somente churrasco" = qualquer perfil que não joga (independente do grupo), para
   // garantir que todos sejam editáveis aqui na aba Jogadores.
   const carneOnly = activePlayers.filter((player) => player.plays_football === false);
-  const jogadoresFinanceiros = jogadores.filter((player) => !isMensalidadeExempt(player));
+  const jogadoresFinanceiros = jogadoresPagantes(jogadores);
   const mensDue = String(snapshot?.settings?.mens_expire_date || '').slice(0, 10);
   const periodGame = { mens_expire_date: mensDue };
   const pagosList = jogadoresFinanceiros.filter((player) => isMensOkEffective(player, periodGame));
@@ -233,7 +240,7 @@ export function renderPlayersScreen(snapshot, currentPlayer, projectedPlayers = 
   const FILTERS = [
     { key: 'all', label: 'Todos', tone: 'is-active', list: jogadores },
     { key: 'paid', label: 'Pagos', tone: 'is-ok', list: pagosList },
-    { key: 'pending', label: 'Pendentes', tone: 'is-warn', list: pendentesList },
+    { key: 'pending', label: 'Falta pagar', tone: 'is-warn', list: pendentesList },
     { key: 'in_game', label: 'Dentro do jogo', tone: 'is-ok', list: dentroDoJogoList },
   ];
   const currentFilter = FILTERS.some((f) => f.key === activeFilter) ? activeFilter : 'all';
@@ -241,7 +248,7 @@ export function renderPlayersScreen(snapshot, currentPlayer, projectedPlayers = 
   const isFiltered = currentFilter !== 'all';
   const emptyFilterMessages = {
     paid: 'Ningu\u00e9m com a mensalidade em dia neste per\u00edodo.',
-    pending: 'Ningu\u00e9m com mensalidade pendente. \ud83c\udf89',
+    pending: 'Todo mundo pagou.',
     in_game: 'Ningu\u00e9m confirmado no jogo ainda.',
   };
 
@@ -254,7 +261,7 @@ export function renderPlayersScreen(snapshot, currentPlayer, projectedPlayers = 
         <div class="players-admin-header">
           <div>
             <h2>Jogadores</h2>
-            
+            <div class="players-pay-due">Mensalidade de ${nomeDoMes(mesDasMarcas(snapshot))}: <strong>${emDia} de ${jogadoresFinanceiros.length} pagos</strong></div>
           </div>
           <div class="players-filter-row">
             ${FILTERS.map((f) => `
@@ -271,9 +278,12 @@ export function renderPlayersScreen(snapshot, currentPlayer, projectedPlayers = 
 
         ${isAdmin(currentPlayer) ? `
           <div class="players-pay-actions">
-            <span class="players-pay-due">Vencimento da mensalidade: <strong>${mensDueLabel}</strong></span>
+            ${mensalidadeDefinida(snapshot?.settings)
+              ? `<span class="players-pay-due">Vencimento da mensalidade: <strong>${mensDueLabel}</strong></span>`
+              : `<span class="players-pay-due">${oQueFaltaDefinir(snapshot?.settings)}</span>
+                 <button class="btn btn-secondary btn-sm" type="button" data-definir-mensalidade>Definir mensalidade</button>`}
             ${isPro()
-              ? `<button class="btn btn-secondary btn-sm" type="button" id="copy-payments-btn">Copiar pagos/pendentes</button>`
+              ? `<button class="btn btn-secondary btn-sm" type="button" id="copy-payments-btn">Copiar lista de pagamentos</button>`
               : `<button class="btn btn-secondary btn-sm" type="button" data-action="pro-upsell" data-feature="Relatório de pagamentos">🔒 Relatório de pagamentos (Pro)</button>`}
           </div>
         ` : ''}
@@ -286,7 +296,7 @@ export function renderPlayersScreen(snapshot, currentPlayer, projectedPlayers = 
 
         <div class="switch-legend">
           <span><span class="legend-switch is-on"></span> Pago</span>
-          <span><span class="legend-switch is-off"></span> Pendente</span>
+          <span><span class="legend-switch is-off"></span> Falta pagar</span>
         </div>
 
         ${!isFiltered && carneOnly.length ? `
@@ -534,7 +544,7 @@ function renderCarneMemberRow(player) {
       </div>
       <div class="carne-member-tags">
         <span class="position-pill">${player.plays_football === false ? 'Somente churrasco' : getPositionLabel(player.position)}</span>
-        ${player.plays_football !== false ? `<span class="tag ${isMensOkEffective(player) ? 'is-ok' : 'is-warn'}">${isMensOkEffective(player) ? 'Pago' : 'Pendente'}</span>` : ''}
+        ${player.plays_football !== false ? tagMensalidade(player) : ''}
       </div>
     </div>
   `;

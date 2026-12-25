@@ -1445,7 +1445,7 @@ document.addEventListener("click", async (e) => {
     e.preventDefault();
     const clubId = getCurrentClubId();
     if (!clubId) { showToast('Não identifiquei o clube. Recarregue e tente de novo.', 'error'); return; }
-    const pubYm = financeEffectiveYm();
+    const pubYm = trigger.dataset.ym || financeEffectiveYm();
     const allRows = getCachedLedger();
     const s = ledgerSummary(allRows, pubYm);
     // Os lançamentos do mês vão junto do resumo: prestação de contas item a item,
@@ -1459,7 +1459,7 @@ document.addEventListener("click", async (e) => {
     publishSummary(clubId, { saldo: s.saldo, entMes: s.entMes, saiMes: s.saiMes, ym: pubYm, entries: pubEntries, publishedAt: new Date().toISOString() })
       .then((res) => {
         trigger.disabled = false;
-        if (res.ok) { showToast('Resumo publicado pro grupo. 📢', 'success'); render(getState()); }
+        if (res.ok) { showToast('Resumo publicado para o grupo.', 'success'); render(getState()); }
         else showToast('Não deu pra publicar. Tente de novo.', 'error');
       })
       .catch(() => { trigger.disabled = false; showToast('Falha ao publicar o resumo.', 'error'); });
@@ -3031,7 +3031,7 @@ if (action === "admin-add-to-game") {
     replaceState(safeSnapshot);
 
     uiActionInFlight = false;
-    showToast(action === "mark-paid" ? "Mensalidade marcada como paga" : "Jogador marcado como inadimplente", "success");
+    showToast(action === "mark-paid" ? "Mensalidade marcada como paga" : "Pagamento desmarcado: falta pagar", "success");
     return;
   }
 });
@@ -3070,6 +3070,7 @@ import { validateAndRepairState } from "../domain/state.guard.js";
 import { getMensalidadeMode, MENSALIDADE_MODES, isMensOkEffective, reconcileMensalidadeMonthTurn, cedeVezNaFilaPorMensalidade, jogoJaComecou } from "../domain/rules.engine.js";
 import { APP_VERSION } from "./version.js";
 import { renderAcaoPresenca } from '../modules/game/presenca.view.js';
+import { jogadoresPagantes, mesDasMarcas, nomeDoMes } from '../domain/mensalidade.js';
 import { renderSemJogoVigente } from '../modules/game/proximo-jogo.view.js';
 import { situacaoDoJogo, rotuloDoDia, horarioDeMadrugada, diaLocalIso } from '../domain/proximo-jogo.js';
 import { getState, patchState, replaceState, subscribe } from './state.js';
@@ -3080,7 +3081,7 @@ import { createPlayerAccessOperation, deletePlayerOperation, leaveTeamOperation,
 import { getCurrentPlayer, login, logout, register, restoreSession, prepareStoredSession, refreshSession, updateOwnPassword, loginWithPasskeySession, deleteOwnAccount } from '../services/auth.service.js';
 import { signInWithPasskey, registerPasskeyForCurrentUser, passkeySupported, conditionalMediationAvailable } from '../services/passkey.service.js';
 import { renderAuthScreen } from '../modules/auth/auth.view.js';
-import { renderPlayersScreen, renderCarneScreen } from '../modules/players/players.view.js';
+import { renderPlayersScreen, tagMensalidade, renderCarneScreen } from '../modules/players/players.view.js';
 import { renderFinanceScreen, renderPublicFinanceScreen } from '../modules/finance/finance.ledger.view.js';
 import { loadLedgerCache, addLedgerEntry, deleteLedgerEntry, chargeMember, publishSummary, loadPublicSummary, getPublicSummary, ledgerSummary, getCachedLedger } from '../modules/finance/finance.ledger.service.js';
 import { renderChampionshipScreen } from '../modules/championship/championship.view.js';
@@ -3560,8 +3561,8 @@ async function maybeTurnMensalidadeMonth() {
       return false;
     }
     const novoPrazo = result.dueDateMoved ? isoToDisplay(result.dueDate) : '';
-    console.info(`[mensalidade] Virou o mês: ${result.zerados} jogador(es) voltaram a Pendente.${novoPrazo ? ` Vencimento agora ${novoPrazo}.` : ''}`);
-    showToast(`Virou o mês: a mensalidade de ${result.zerados} jogador(es) voltou para Pendente.${novoPrazo ? ` Vencimento agora ${novoPrazo}.` : ''}`);
+    console.info(`[mensalidade] Virou o mês: ${result.zerados} jogador(es) voltaram a Falta pagar.${novoPrazo ? ` Vencimento agora ${novoPrazo}.` : ''}`);
+    showToast(`Virou o mês: a mensalidade de ${result.zerados} jogador(es) voltou para Falta pagar.${novoPrazo ? ` Vencimento agora ${novoPrazo}.` : ''}`);
     return true;
   } catch (error) {
     console.warn('[mensalidade] Virada de mês falhou; tenta de novo na próxima abertura.', error);
@@ -4624,7 +4625,7 @@ function getPresenceReasonLabel(reason) {
     case 'carne_only':
       return 'Somente churrasco';
     case 'mensalidade_pendente':
-      return 'Mensalidade pendente';
+      return 'Falta pagar a mensalidade';
     case 'mensalidade_sem_data':
       return 'Mensalidade sem data';
     case 'mensalidade_vencida':
@@ -4899,13 +4900,12 @@ function bindAppEvents(currentPlayer) {
 
   appElement.querySelector('[data-marcar-jogo]')?.addEventListener('click', () => {
     if (!requireAdmin(getState(), 'Apenas administrador pode marcar jogos')) return;
-    patchState({ ui: { currentTab: 'config' } });
-    requestAnimationFrame(() => {
-      const formulario = appElement.querySelector('.create-game-details');
-      if (!formulario) return;
-      formulario.open = true;
-      formulario.scrollIntoView({ block: 'start' });
-    });
+    abrirConfigEm('.create-game-details');
+  });
+
+  appElement.querySelector('[data-definir-mensalidade]')?.addEventListener('click', () => {
+    if (!requireAdmin(getState(), 'Apenas administrador pode alterar a mensalidade')) return;
+    abrirConfigEm('.mensalidade-config-card');
   });
 
   const buttons = appElement.querySelectorAll('[data-tab]');
@@ -5317,7 +5317,7 @@ function bindAppEvents(currentPlayer) {
 
   const mensalidadeForm = appElement.querySelector('#mensalidade-config-form');
   if (mensalidadeForm) {
-    mensalidadeForm.addEventListener('submit', (event) => {
+    mensalidadeForm.addEventListener('submit', async (event) => {
       event.preventDefault();
       if (!requireAdmin(getState(), 'Apenas administrador pode alterar a mensalidade')) return;
       const formData = new FormData(mensalidadeForm);
@@ -5328,6 +5328,19 @@ function bindAppEvents(currentPlayer) {
       const mensBeneficiary = String(formData.get('mens_beneficiary') || '').trim();
       const goalkeepersPay = formData.get('goalkeepers_pay') === 'on';
       const filaPriorizaEmDia = formData.get('fila_prioriza_em_dia') === 'on';
+      // Vencimento novo zera a marca de quem já pagou: antes isso só era dito
+      // depois de feito, no aviso de "salvo".
+      const vencimentoAtual = String(getState().settings?.mens_expire_date || '').slice(0, 10);
+      const jaPagos = jogadoresPagantes(getState().players).filter((p) => isMensOkEffective(p)).length;
+      if (mensExpireDate && mensExpireDate !== vencimentoAtual && jaPagos) {
+        const seguir = await showConfirmModal({
+          title: 'Começar novo período?',
+          message: `Com o vencimento novo, ${jaPagos === 1 ? '1 jogador marcado como pago volta' : `${jaPagos} jogadores marcados como pagos voltam`} para "Falta pagar".`,
+          confirmText: 'Salvar e zerar',
+          cancelText: 'Voltar',
+        });
+        if (!seguir) return;
+      }
       const next = structuredClone(getState());
       const oldExpireDate = String(next.settings?.mens_expire_date || '').slice(0, 10);
       next.settings = { ...(next.settings || {}), mens_expire_date: mensExpireDate, mens_enforcement_mode: mensMode, mens_amount: mensAmount, mens_beneficiary: mensBeneficiary, goalkeepers_pay: goalkeepersPay, fila_prioriza_em_dia: filaPriorizaEmDia };
@@ -5348,7 +5361,7 @@ function bindAppEvents(currentPlayer) {
       savePersistedState(safeSnapshot);
       render(safeSnapshot);
       const modeLabel = mensMode === MENSALIDADE_MODES.TOTAL ? 'Bloqueio total' : mensMode === MENSALIDADE_MODES.PARTIAL ? 'Bloqueio parcial' : 'Sem bloqueio';
-      const resetMsg = (mensExpireDate && mensExpireDate !== oldExpireDate) ? ' Todos ficaram pendentes para o novo período.' : '';
+      const resetMsg = (mensExpireDate && mensExpireDate !== oldExpireDate) ? ' Falta todos pagarem o novo período.' : '';
       showToast(`Mensalidade salva. Regra: ${modeLabel}.${resetMsg}`);
     });
   }
@@ -5756,7 +5769,7 @@ function renderHome(snapshot, currentPlayer) {
   const homeClosedSubline = (game && game.auto_open_at)
     ? `Abre automaticamente: ${formatAutoOpenLabel(game.auto_open_at)}`
     : 'Abertura das inscrições em breve.';
-  const homePresenceText = waitlisted ? 'Na fila' : (confirmed ? 'Confirmado' : (financeBlocked ? 'Inadimplente' : ((game && game.open) ? (presenca.avisouQueNaoVai ? 'Fora' : 'Pendente') : 'Abertura das inscrições em breve')));
+  const homePresenceText = waitlisted ? 'Na fila' : (confirmed ? 'Confirmado' : (financeBlocked ? 'Inadimplente' : ((game && game.open) ? (presenca.avisouQueNaoVai ? 'Fora' : presenca.estado === 'comecou' ? 'Não confirmou' : 'Falta confirmar') : 'Abertura das inscrições em breve')));
   const homeLineAvatars = homeLinePlayers.map((player) => renderAvatarForApp(player, 'home-v2-avatar')).join('');
   const homeGoalkeeperAvatars = [
     ...homeGoalkeepers.map((player) => renderAvatarForApp(player, 'home-v2-avatar')),
@@ -5937,7 +5950,7 @@ function renderProfilePanel(activePlayer, game) {
       <div class="profile-view-rows">
         <div class="profile-view-row"><span>Telefone</span><strong>${escapeHtml(formatPhone(activePlayer.phone || '')) || '—'}</strong></div>
         <div class="profile-view-row"><span>Nascimento</span><strong>${(() => { const m = String(activePlayer.birthDate || '').match(/^(\d{4})-(\d{2})-(\d{2})$/); return m ? `${m[3]}/${m[2]}/${m[1]}` : (escapeHtml(activePlayer.birthDate || '') || '—'); })()}</strong></div>
-        ${carneOnly ? '' : `<div class="profile-view-row"><span>Mensalidade</span><strong class="tag ${isMensOkEffective(activePlayer, game) ? 'is-ok' : 'is-warn'}">${isMensOkEffective(activePlayer, game) ? 'Em dia' : 'Pendente'}</strong></div>`}
+        ${carneOnly ? '' : `<div class="profile-view-row"><span>Mensalidade</span>${tagMensalidade(activePlayer)}</div>`}
       </div>
 
       ${(!carneOnly && !isMensOkEffective(activePlayer, game)) ? `
@@ -5983,6 +5996,16 @@ function renderProfilePanel(activePlayer, game) {
     </section>
   `;
 }
+function abrirConfigEm(seletor) {
+  patchState({ ui: { currentTab: 'config' } });
+  requestAnimationFrame(() => {
+    const alvo = appElement.querySelector(seletor);
+    if (!alvo) return;
+    if (alvo.tagName === 'DETAILS') alvo.open = true;
+    alvo.scrollIntoView({ block: 'start' });
+  });
+}
+
 function renderSemJogo(situacao, currentPlayer) {
   return renderSemJogoVigente(situacao, {
     admin: authzIsAdmin(currentPlayer),
@@ -6190,8 +6213,7 @@ async function shareTeamDrawImage() {
   }
 }
 function buildPaymentsShareText(snapshot) {
-  const players = (snapshot.players || [])
-    .filter((player) => player && player.plays_football !== false && player.role !== 'carne')
+  const players = jogadoresPagantes(snapshot.players)
     .sort((a, b) => String(a.name || '').localeCompare(String(b.name || ''), 'pt-BR'));
   const due = String(snapshot.settings?.mens_expire_date || '').slice(0, 10);
   const sharePeriodGame = { mens_expire_date: due };
@@ -6200,10 +6222,10 @@ function buildPaymentsShareText(snapshot) {
   const list = (arr) => (arr.length ? arr.map((player, index) => `${index + 1}. ${player.name}`).join('\n') : '—');
 
   return [
-    '💰 Mensalidade Convocados',
+    `💰 Mensalidade de ${nomeDoMes(mesDasMarcas(snapshot))}`,
     due ? `Vencimento: ${formatDate(due)}` : 'Vencimento: não definido',
     '',
-    `❌ Pendentes (${unpaid.length}):`,
+    `❌ Falta pagar (${unpaid.length}):`,
     list(unpaid),
     '',
     `✅ Pagos (${paid.length}):`,
@@ -6529,6 +6551,15 @@ function renderPresenceList(snapshot, currentPlayer) {
   // entra o primeiro da fila, e quem cedeu assume a frente da fila.
   const temFila = waitlistEntries.length > 0;
 
+  // Em jogo de presença automática, quem tem registro e não está dentro avisou
+  // que não vai: não falta confirmar nada.
+  const avisouQueNaoVai = (player) => game?.presence_mode === 'opt_out' && (snapshot.confirmations || []).some((entry) =>
+    String(entry?.game_key || '') === String(gameKey) && String(entry?.player_id || '') === String(player.id));
+  const semConfirmar = (player) => {
+    if (avisouQueNaoVai(player)) return 'Fora';
+    return game?.open && !jogoJaComecou(game) ? 'Falta confirmar' : 'Não confirmou';
+  };
+
   const renderWeeklyRow = (player, confirmed = false) => `
     <div class="weekly-player-row">
       <div class="players-switch-player">
@@ -6539,7 +6570,7 @@ function renderPresenceList(snapshot, currentPlayer) {
         </div>
       </div>
       <div class="weekly-player-meta">
-        <span class="tag ${isMensOkEffective(player, game) ? 'is-ok' : 'is-warn'}">${isMensOkEffective(player, game) ? 'Pago' : 'Pendente'}</span>
+        ${tagMensalidade(player)}
         ${adminMode && confirmed && temFila ? `
           <button class="btn btn-secondary btn-sm" type="button" data-action="admin-ceder-vaga" data-id="${player.id}">Ceder vaga</button>
         ` : ''}
@@ -6555,7 +6586,7 @@ function renderPresenceList(snapshot, currentPlayer) {
             <span class="switch-track"><span class="switch-thumb"></span></span>
             <span class="switch-label ${confirmed ? 'is-ok' : 'is-neutral'}">${confirmed ? 'Dentro' : 'Fora'}</span>
           </button>
-        ` : `<span class="tag ${confirmed ? 'is-ok' : 'is-neutral'}">${confirmed ? 'Confirmado' : 'Pendente'}</span>`}
+        ` : `<span class="tag ${confirmed ? 'is-ok' : 'is-neutral'}">${confirmed ? 'Confirmado' : semConfirmar(player)}</span>`}
       </div>
     </div>
   `;
@@ -7397,7 +7428,7 @@ function buildMensalidadeMeta(game, currentPlayer, mode = MENSALIDADE_MODES.NONE
     }
     return {
       className: 'is-danger',
-      title: 'Pendente',
+      title: 'Falta pagar',
       subline: game?.mens_expire_date
         ? `Vencimento ${formatDate(game.mens_expire_date)}. ${consequence}`
         : consequence,
