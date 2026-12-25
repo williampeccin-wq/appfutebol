@@ -924,6 +924,17 @@ rabiscadas. Voz: *"Quanto tem no caixa da sua pelada agora?"*
 | 7 (39–45s) | Rosto | *"Isso é do Pro — e hoje tá liberado pra quem está começando com a gente. Manda pro tesoureiro do seu grupo."* |
 
 **Áudio:** **só voz**, sem música. É a peça de credibilidade, igual à R2.
+> **A cena 4 mudou na gravação, e para melhor.** A fala dizia "marca pago e já
+> lança no caixa". A tela não faz isso: marcar como pago e lançar no caixa são
+> dois passos, e o app avisa em letra miúda que *"está marcado como pago, mas o
+> dinheiro não entrou no saldo"*. Em vez de maquiar, a peça virou essa separação
+> em argumento — ela é justamente o que faz a cena 6 existir, porque a diferença
+> que o app explica é o dinheiro que está marcado e ainda não entrou. A frase do
+> app aparece em tamanho de ler, entre aspas, com o painel por baixo como prova.
+>
+> **A regra que fica:** fala de reel se confere na tela antes de virar locução. O
+> servidor de demonstração existe para isso, e custa um comando.
+
 **A cena 6 é a razão de existir deste reel.** "O app lê o comprovante" qualquer um promete;
 "o mesmo print não passa duas vezes" é específico, verificável e ninguém mais diz. Se
 precisar cortar o vídeo, corte a 4, nunca a 6.
@@ -1010,13 +1021,13 @@ soltos. Voz: *"Você cuida do dinheiro da pelada. E se alguém pedir a conta?"*
 
 | Cena | Imagem | Fala / texto na tela |
 |---|---|---|
-| 1 (0–4s) | Celular, grupo rolando, prints de comprovante entre mensagens | `E SE PEDIREM A CONTA?` |
-| 2 (4–10s) | Mesma rolagem, agora procurando um comprovante antigo | *"Você cuida do dinheiro de trinta caras pelo celular, procurando um print de março."* |
-| 3 (10–18s) | **Corta pro computador.** Tabela do ano: jogadores nas linhas, meses nas colunas | *"Agora abre no computador. O ano inteiro numa tela: quem pagou e quem não pagou, mês a mês."* `O ANO INTEIRO` |
-| 4 (18–24s) | Zoom num mês em **Aberto**, clique, vira pago e cai no caixa | *"Clica no mês que está aberto: marca pago e já lança no caixa."* `ABERTO = FALTA PAGAR` |
-| 5 (24–32s) | Campo da conferência: digita o saldo do extrato → `Bate com o caixa` | *"Você digita o saldo que está no banco e o app diz se bate com o caixa."* `BATE COM O CAIXA` |
-| 6 (32–38s) | Caso em que **não** bate: o aviso explicando a diferença | *"E quando não bate, ele diz o porquê: é o mesmo valor dos pagos que ainda não foram lançados."* `E DIZ O PORQUÊ` |
-| 7 (38–45s) | O admin lança uma despesa no computador; **corta** pro celular de um jogador na aba Financeiro, com o saldo já sendo o novo | *"Você lança aqui, e no celular de todo mundo o caixa já está atualizado. Isso é do Pro — e hoje tá liberado pra quem está começando com a gente."* `PRESTAÇÃO DE CONTAS` |
+| 1 (0–4,7s) | Grupo do zap desenhado, cobrando o caixa | *"Você cuida do dinheiro da pelada. E se pedirem a conta?"* `E SE PEDIREM A CONTA?` |
+| 2 (4,7–9,2s) | A conversa rolando para cima, procurando o print antigo | *"Trinta caras pagando, e você procurando um print de março."* `ROLANDO ATRÁS DE UM PRINT DE MARÇO` |
+| 3 (9,2–16,2s) | **Corta pro computador.** A tabela do ano, com a câmera passeando dos nomes até dezembro | *"Abre no computador: o ano inteiro numa tela, quem pagou e quem não pagou, mês a mês."* `O ANO INTEIRO, MÊS A MÊS` |
+| 4 (16,2–24,2s) | O painel do mês em aberto; depois, o aviso de "pago fora do caixa" | *"Clica no mês em aberto e marca como pago. O caixa só muda quando você lança: são dois toques, de propósito."* `FALTA PAGAR` → `SÃO DOIS TOQUES, DE PROPÓSITO` |
+| 5 (24,2–30,2s) | Saldo em caixa e, embaixo, a conferência: `Bate com o caixa` | *"Você digita o saldo do banco e o app diz se bate com o caixa."* `BATE COM O CAIXA` |
+| 6 (30,2–36,7s) | O caso em que **não** bate, com o aviso explicando a diferença | *"E quando não bate, ele diz o porquê: é o mesmo valor dos pagos que ainda não foram lançados."* `ELE DIZ O PORQUÊ` |
+| 7 (36,7–46,7s) | A despesa entrando no extrato; os dois celulares do jogador, antes e depois; o cartão de marca | *"Você lança aqui, e o caixa de todo mundo já está atualizado. Isso é do Pro, e hoje tá liberado pra quem está começando com a gente."* `BOLA NOVA · −R$ 180,00` |
 
 **Áudio:** **só voz**, sem música — é peça de credibilidade, como a R2 e a R11.
 **A cena 6 é a razão de existir deste reel.** "Confere com o banco" qualquer planilha faz;
@@ -1038,6 +1049,34 @@ encurtar, corte a 2, nunca a 6.
 - A cena 7 depende da **v1.231.0**, que tirou o "Publicar resumo" e pôs o caixa sempre
   atual. Está no ar em `convocados.app.br` desde 24/12, conferido pelo `version.js`
   publicado — então grave à vontade.
+
+> **O reel está montado e renderizado** (24/12): composição `R13Financeiro` em
+> `~/Downloads/convocados-video/src/R13Financeiro.tsx`, **46,68s**, 1080×1920,
+> em `out/R13Financeiro.mp4`. As sete cenas seguem as janelas da tabela acima
+> (140/135/210/240/180/195/300 frames a 30 fps), e as durações saem de `CENAS`
+> no topo do arquivo.
+>
+> **As telas saem do app rodando, não de markup copiado.** O `render-telas.mjs`
+> monta tela de celular a partir dos templates; a tela larga tem tabela do ano
+> inteiro e dezenas de células, e copiar isso à mão envelhece em uma semana.
+> Então entrou um irmão dele, `marketing/instagram/render-tela-viva.mjs`: o
+> navegador abre o app no servidor de demonstração, você deixa a tela no estado
+> que quer, despeja o `#app` e o script redesenha o despejo com a folha de
+> estilo do app em 3× — 3300 px de largura, nítido para recortar.
+>
+> **Duas armadilhas desse caminho,** as duas descobertas aqui. O despejo pega só
+> o que está dentro do `#app`: **modal não vem junto**, porque ele é pendurado no
+> `body` — a batida do "Lançar no caixa?" ficou de fora por isso. E **valor que o
+> script digita não aparece no despejo**: mexer no `value` de um `input` por
+> JavaScript não mexe no atributo, e o `outerHTML` sai com o campo vazio. Para
+> campo preenchido, o jeito é digitar de verdade ou gravar o atributo também.
+>
+> **A tela larga não cabe legível em 9:16, e a solução é movimento.** A tabela do
+> ano espremida vira textura. A cena 3 usa um recorte que **passeia** na
+> diagonal: começa nos nomes e nos primeiros meses e termina em dezembro, onde
+> estão os `Aberto` e os `Lançar` em ouro — que é o gancho da cena 4. Onde a
+> letra do app é miúda demais para o celular, o texto grande diz o que importa e
+> o recorte fica embaixo como prova; foi assim na cena 4.
 
 **Como gravar: há um clube de demonstração pronto.** Não grave em produção e não
 invente um mockup — o servidor em `.claude/demo-server.mjs`, no repositório principal
