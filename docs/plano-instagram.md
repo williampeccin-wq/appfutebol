@@ -110,6 +110,39 @@ seguidor, curtida avulsa não vira nada. Texto pronto, em três formatos, em
 que o pedido não chegou nas pessoas. Repita por mensagem individual **antes** de produzir
 mais peça.
 
+> **A Fase 0 está encerrada, e não por ter dado certo (25/12/2026).** O pedido foi feito
+> a quem o William conhece **e** joga bola; a conta chegou a 13 seguidores. Alargar para
+> gente que não joga pelada foi descartado, e a razão é boa:
+>
+> *"eles vão acessar pra fazer um favor, hoje, amanhã, e depois disso não vão mais
+> acessar porque não é da realidade deles."*
+>
+> **Seguidor que não assiste é pior que nenhum**, e o dado da própria conta sustenta a
+> suspeita: no período todo o alcance a seguidores foi **10**, contra 119 a não
+> seguidores. Os 13 que já existem quase não veem as peças. Somar 50 desinteressados
+> piora a média que o Instagram observa antes de decidir distribuir — não melhora.
+>
+> **A consequência é dura e tem de ficar escrita:** não existe atalho de rede pessoal
+> para esta conta. O alcance precisa vir de **estranho que repassa**, e é por isso que
+> a seção 1 inteira é sobre conteúdo mandável. A grade por faixa de seguidor acima
+> continua valendo, mas a faixa "até 50" deixou de ser um degrau de passagem: é onde
+> esta conta vive até uma peça furar sozinha.
+>
+> **Os dois caminhos que sobram**, nenhum deles "pedir favor":
+>
+> 1. **Formato frio.** A única peça que andou (124 views, 103 alcançados, 119 deles de
+>    não seguidores) não falava do produto: lista de tipos de jogador, 22s. É o formato
+>    com prova dentro de casa. Barato de fazer — sem tela de app, sem captura.
+> 2. **Sair do Instagram.** O comprador do produto é o admin de pelada, e ele passa
+>    pela **quadra**, não pelo explorar. Dono de quadra conhece vinte admins. Isso não
+>    é marketing de conteúdo e não cabe neste plano — mas é honesto registrar que pode
+>    render mais que a 14ª peça.
+>
+> **E uma terceira coisa, barata, que ninguém testou:** R$ 50 de impulsionamento na
+> melhor peça, segmentado. Não para crescer — para **separar duas hipóteses que hoje se
+> confundem**: "ninguém vê" e "veem e não ligam". Enquanto o alcance for 3, as duas
+> explicam o mesmo resultado.
+
 ### A grade, por faixa de seguidor
 
 A mistura muda com o tamanho da conta, porque a distribuição muda:
@@ -1713,7 +1746,9 @@ foi ela que tirou a peça do tom de slide de software.
 > saía com a frase do app cortada no meio: o carimbo `Pago fora do caixa` e o
 > botão de ouro `Lançar no caixa`.
 
-> **Agendada** em 25/12/2026 para **terça, 05/01/2027, 19h** (America/Sao_Paulo),
+> **Agendada** em 25/12/2026 para **terça, 05/01/2027, 12h** (America/Sao_Paulo) —
+> movida das 19h para o meio-dia em 25/12, porque a única peça que andou na conta saiu
+> ao meio-dia e as três que não andaram saíram às 22h (seção 9),
 > no perfil `default` do Upload-Post, conta `convocados.app`, como Reel com
 > `share_to_feed`. `job_id` `2b88ea5fd4764ee1a4320ba8987baf42`.
 >
