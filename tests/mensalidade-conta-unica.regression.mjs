@@ -1,10 +1,11 @@
 // 24/12/2026: Jogadores dizia "24 pagos" e Financeiro "0 de 26 · faltam 26" no
-// mesmo dia; e o grupo lia o saldo de setembro sem saber que era antigo.
+// mesmo dia; e o grupo lia um saldo antigo.
 // Rodar: node --test "tests/*.regression.mjs"
 process.env.TZ = 'America/Sao_Paulo';
 import assert from 'node:assert/strict';
 globalThis.window = { HARMONIA_SUPABASE: { url: 'http://x', anonKey: 'k' }, location: { hostname: 'teste.local' } };
-globalThis.localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+const guardado = { harmonia_auth_session: JSON.stringify({ access_token: 'x', user: { id: 'u' } }) };
+globalThis.localStorage = { getItem: (k) => guardado[k] ?? null, setItem: (k, v) => { guardado[k] = v; }, removeItem: () => {} };
 globalThis.document = { getElementById: () => null, querySelector: () => null };
 
 const ymDe = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
@@ -22,15 +23,16 @@ const lancamentos = [
   { id: 'a', kind: 'receita', category: 'mensalidade', amount: 50, date: `${mesPassado}-10`, player_id: '3' },
   { id: 'b', kind: 'receita', category: 'outro', amount: 620, date: `${mesPassado}-11` },
 ];
-let publicado = { data: { saldo: -450, entMes: 0, saiMes: 400, ym: mesPassado, publishedAt: `${mesPassado}-10T01:00:00Z` }, updated_at: `${mesPassado}-10T01:00:00Z` };
-globalThis.fetch = async (url) => ({ ok: true, json: async () => (String(url).includes('finance_public') ? [publicado] : lancamentos) });
+let doBanco = { saldo: 670, total: 2, lancamentos: [] };
+let rpcOk = true;
+globalThis.fetch = async (url) => (String(url).includes('rpc/caixa_do_clube') ? { ok: rpcOk, json: async () => doBanco } : { ok: true, json: async () => lancamentos });
 
 const { pagamentosDoMes, mesDasMarcas, nomeDoMes, oQueFaltaDefinir } = await import('../appfutebol_run/js/domain/mensalidade.js');
 const svc = await import('../appfutebol_run/js/modules/finance/finance.ledger.service.js');
 const { renderFinanceScreen, renderPublicFinanceScreen } = await import('../appfutebol_run/js/modules/finance/finance.ledger.view.js');
 const { renderPlayersScreen, tagMensalidade } = await import('../appfutebol_run/js/modules/players/players.view.js');
+(await import('../appfutebol_run/js/services/clube-ativo.js')).fixarClube('clube');
 await svc.loadLedgerCache(true);
-await svc.loadPublicSummary('clube', true);
 
 const comMensalidade = { players, settings: { mens_last_reset_month: mes, mens_amount: 50, mens_expire_date: `${mes}-10` } };
 const semMensalidade = { players, settings: { mens_last_reset_month: mes, mens_amount: 0, mens_expire_date: '' } };
@@ -58,16 +60,19 @@ assert.match(renderFinanceScreen(semMensalidade, admin, mes), /Defina o valor e 
 assert.ok(!financeiro.includes('Definir mensalidade'));
 assert.match(tagMensalidade(players[3]), /Isento/);
 
-// Resumo antigo: o jogador vê a data, o admin vê o aviso com o botão.
-const doGrupo = renderPublicFinanceScreen(comMensalidade);
-const [a, m] = mesPassado.split('-');
-assert.ok(doGrupo.includes(`Saldo em 09/${m}/${a}`), 'dia no fuso do aparelho, não em UTC');
-assert.ok(doGrupo.includes(`O resumo de ${nomeDoMes(mes)} ainda não foi publicado`));
-assert.ok(financeiro.includes(`O grupo ainda vê o resumo de ${nomeDoMes(mesPassado)}`));
-assert.ok(financeiro.includes(`data-ym="${mes}"`));
-// Em dia: some o aviso. Mesmo mês com saldo diferente: volta.
-const atual = { ...svc.ledgerSummary(lancamentos, mes), ym: mes };
-assert.equal(svc.resumoDesatualizado(atual, lancamentos), '');
-assert.equal(svc.resumoDesatualizado({ ...atual, saldo: 1 }, lancamentos), 'valores');
-assert.equal(svc.resumoDesatualizado(null, lancamentos), '', 'nunca publicou: é escolha do admin');
-console.log('OK — uma conta só, mês escrito e resumo com data.');
+// O jogador vê o caixa atual, não uma cópia publicada.
+await svc.loadCaixaDoGrupo(mes);
+assert.ok(renderPublicFinanceScreen(comMensalidade, mes).includes('670,00'));
+doBanco = { ...doBanco, saldo: 1950 };
+await svc.loadCaixaDoGrupo(mes, true);
+const doGrupo = renderPublicFinanceScreen(comMensalidade, mes);
+assert.ok(doGrupo.includes('1.950,00') && !doGrupo.includes('670,00'), 'relê, não fica com o valor da primeira vez');
+assert.ok(!/Excluir|finance-submit/.test(doGrupo), 'só leitura');
+for (const html of [doGrupo, financeiro]) assert.ok(!/publicar|publicou|publicado/i.test(html));
+// Falhou depois de já ter lido: mantém e avisa. Mês ainda não lido: não inventa zero.
+rpcOk = false;
+await svc.loadCaixaDoGrupo(mes, true);
+assert.match(renderPublicFinanceScreen(comMensalidade, mes), /1\.950,00[\s\S]*podem estar desatualizados/);
+await svc.loadCaixaDoGrupo(mesPassado);
+assert.match(renderPublicFinanceScreen(comMensalidade, mesPassado), /Não consegui carregar/);
+console.log('OK — uma conta só, mês escrito e caixa sempre atual.');

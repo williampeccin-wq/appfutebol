@@ -145,6 +145,13 @@ conflito quase sempre é vocabulário: o Harmonia diz "carnê" onde o Convocados
     dinheiro entrou. Para saber de que mês é uma mensalidade, use `mesDaMensalidade`.
   - Campo que a pessoa digita nessa tela leva `id` e `data-guarda`: o sync redesenha tudo
     por `innerHTML`, e é isso que devolve o texto e o foco.
+- **O jogador vê o caixa sempre atual (v1.231.0), sem "Publicar resumo".** Ele não lê
+  `finance_entries`: a função `caixa_do_clube(clube, mes)` devolve saldo e lançamentos do
+  mês, só para quem está no clube. Rode a migration `20261225130000` **antes** do push do
+  app. A aba relê a cada 15s (`manterCaixaAtual` no `core/app.js`), para admin e jogador.
+  `finance_public` ficou no banco sem uso.
+- **Gravar tela sem dado real:** `node .claude/demo-server.mjs` sobe o app com um clube
+  fictício em `localhost:8011` (`/__in` admin, `/__in?como=jogador` jogador).
 - A presença automática e o agendamento no Free **não foram portados** para a
   `production`. O Harmonia não precisa deles enquanto usar o modo de sempre;
   lá o clube único já vale como Pro.

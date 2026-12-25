@@ -6276,7 +6276,7 @@ body {
   color: var(--hfc-text) !important;
 }
 .content--finance .btn-secondary:hover { background: rgba(255, 255, 255, 0.12) !important; }
-.mens-card, .resumo-aviso { display: grid; gap: 8px; }
+.mens-card { display: grid; gap: 8px; }
 .content--finance .mens-linha {
   display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
 }
@@ -6293,15 +6293,20 @@ body {
   font-size: 13px; font-weight: 600;
 }
 .mens-cobrar { min-height: 44px; }
-.content--finance .mens-card .btn-primary,
-.content--finance .resumo-aviso .btn-primary {
+.content--finance .mens-card .btn-primary {
   min-height: 48px;
   background: linear-gradient(180deg, var(--hfc-gold-200), var(--hfc-gold));
   color: var(--hfc-navy-900);
 }
-.content--finance .resumo-antigo { margin: 8px 0 0; color: var(--hfc-gold-200); font-size: 13px; }
-.resumo-publicar { display: grid; justify-items: center; gap: 8px; margin-top: 16px; text-align: center; }
-.resumo-publicar .btn { min-height: 44px; }
+.fin-mes { display: flex; align-items: center; justify-content: center; gap: 16px; }
+.fin-mes span { min-width: 136px; text-align: center; font-size: 15px; font-weight: 600; }
+.fin-mes .icon-action-button { min-width: 44px; min-height: 44px; }
+.fin-mes .icon-action-button:disabled { opacity: .4; }
+.content--finance .btn + .footer-note { margin-top: 12px; }
+.fin-rotulo { text-transform: uppercase; letter-spacing: .04em; }
+.fin-saldo { font-size: 24px; font-weight: 800; }
+.fin-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.content--finance .kpi-value.is-entrada { color: var(--hfc-grass); }
 
 /* ---------- FINANCEIRO NO COMPUTADOR (.fpc, a partir de 1024px) ----------
    A única tela que passa dos 480px do shell. O markup mora em

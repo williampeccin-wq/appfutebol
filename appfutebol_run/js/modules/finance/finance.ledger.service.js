@@ -3,7 +3,7 @@
 // Leitura via REST (RLS: só admin do clube lê/escreve). Cache preenchido async,
 // UI lê o cache síncrono (mesmo padrão de ratings.service). Ver docs/finance-design.md.
 
-import { comClube, filtroDoClube } from '../../services/clube-ativo.js';
+import { clubeAtivo, comClube, filtroDoClube } from '../../services/clube-ativo.js';
 import { mesDaMensalidade } from '../../domain/mensalidade.js';
 
 function getSupabase() {
@@ -41,6 +41,7 @@ export function getLedgerStatus() { return { ok: _cache.ok, failed: _cache.faile
 // O PostgREST corta a resposta em 1000 linhas sem erro nem aviso, e o saldo é a
 // soma de TODAS: faltando uma página, a tela mostraria um saldo errado com cara de
 // certo. Por isso pagina, e uma página que falha derruba a leitura inteira.
+const FRESCO_MS = 10000;
 const PAGINA = 1000;
 async function lerTodos(alvo) {
   const rows = [];
@@ -57,19 +58,24 @@ async function lerTodos(alvo) {
   }
 }
 
-// Carrega os lançamentos do clube (RLS já escopa por clube + admin). Cache 15s;
+// Carrega os lançamentos do clube (RLS já escopa por clube + admin). Cache 10s;
 // force=true ignora o cache (após uma escrita). NÃO lança: devolve {ok, rows}
 // para o chamador decidir (o `ensureLedgerLoaded` usa isso para permitir retry).
+let _pedido = 0;
 export async function loadLedgerCache(force = false) {
   const { url, anonKey } = getSupabase();
   if (!url || !anonKey) { _cache.failed = true; return { ok: false, rows: _cache.rows }; }
-  if (!force && _cache.ok && _cache.loadedAt && Date.now() - _cache.loadedAt < 15000) {
+  if (!force && _cache.ok && _cache.loadedAt && Date.now() - _cache.loadedAt < FRESCO_MS) {
     return { ok: true, rows: _cache.rows };
   }
+  // A aba relê sozinha: uma leitura que saiu antes de uma gravação e chegou depois
+  // da releitura traria o caixa velho de volta. Só a última pedida vale.
+  const pedido = ++_pedido;
   try {
     const sel = 'select=id,kind,category,amount,date,description,player_id,cycle_id,source,created_at';
     const rows = await lerTodos(`${url}/rest/v1/finance_entries?${sel}${filtroDoClube()}&order=date.desc,created_at.desc,id.desc`);
-    if (!rows) { _cache.failed = true; return { ok: false, rows: _cache.rows }; }
+    if (!rows) { if (pedido === _pedido) _cache.failed = true; return { ok: false, rows: _cache.rows }; }
+    if (pedido !== _pedido) return { ok: true, rows };
     _cache = { rows, loadedAt: Date.now(), ok: true, failed: false };
     return { ok: true, rows: _cache.rows };
   } catch (_) {
@@ -184,40 +190,37 @@ export async function chargeMember(playerId, name = '', amount = 0) {
   }
 }
 
-// ---- Publicar resumo ao grupo (finance_public: admin escreve, membros leem) ----
-let _pub = { data: null, loadedAt: 0 };
-export function getPublicSummary() { return _pub.data; }
+// ---- O caixa que o jogador vê (só leitura) ----
+// Jogador não lê finance_entries: a função `caixa_do_clube` do banco devolve o
+// saldo e os lançamentos de um mês. Nada é publicado, então nada envelhece.
+let _grupo = { chave: '', dados: null, loadedAt: 0, failed: false };
+const chaveDoGrupo = (mes) => `${clubeAtivo() || ''}|${mes}`;
 
-export async function loadPublicSummary(clubId, force = false) {
-  const { url, anonKey } = getSupabase();
-  if (!url || !anonKey || !clubId) return _pub.data;
-  if (!force && _pub.loadedAt && Date.now() - _pub.loadedAt < 15000) return _pub.data;
-  try {
-    const resp = await fetch(`${url}/rest/v1/finance_public?club_id=eq.${encodeURIComponent(clubId)}&select=data,updated_at&limit=1`, { headers: headers() });
-    if (resp.ok) {
-      const rows = await resp.json();
-      const row = Array.isArray(rows) ? rows[0] : null;
-      _pub = { data: row ? { ...(row.data || {}), updatedAt: row.updated_at } : null, loadedAt: Date.now() };
-    }
-  } catch (_) { /* mantém */ }
-  return _pub.data;
+export function getCaixaDoGrupo(mes) {
+  const daVez = _grupo.chave === chaveDoGrupo(mes);
+  return { dados: daVez ? _grupo.dados : null, failed: daVez && _grupo.failed };
 }
 
-export async function publishSummary(clubId, summary) {
-  const { url } = getSupabase();
-  if (!url || !clubId) return { ok: false, reason: 'invalid' };
+export async function loadCaixaDoGrupo(mes, force = false) {
+  const { url, anonKey } = getSupabase();
+  const clube = clubeAtivo();
+  if (!url || !anonKey || !clube) return;
+  const chave = chaveDoGrupo(mes);
+  if (_grupo.chave !== chave) _grupo = { chave, dados: null, loadedAt: 0, failed: false };
+  if (!force && _grupo.loadedAt && Date.now() - _grupo.loadedAt < FRESCO_MS) return;
+  let dados = null;
   try {
-    const resp = await fetch(`${url}/rest/v1/finance_public?on_conflict=club_id`, {
-      method: 'POST',
-      headers: headers({ Prefer: 'resolution=merge-duplicates,return=minimal' }),
-      body: JSON.stringify({ club_id: clubId, data: summary, updated_at: new Date().toISOString() }),
-    });
-    if (!resp.ok) return { ok: false, reason: 'http_' + resp.status, detail: await resp.text().catch(() => '') };
-    await loadPublicSummary(clubId, true);
-    return { ok: true };
-  } catch (e) {
-    return { ok: false, reason: 'network', detail: String(e && e.message || e) };
-  }
+    const resp = await fetch(`${url}/rest/v1/rpc/caixa_do_clube`, { method: 'POST', headers: headers(), body: JSON.stringify({ p_clube: clube, p_mes: mes }) });
+    if (resp.ok) dados = await resp.json();
+  } catch (_) { /* cai no failed */ }
+  if (_grupo.chave !== chave) return; // trocou de mês enquanto lia
+  if (dados && Array.isArray(dados.lancamentos)) _grupo = { chave, dados, loadedAt: Date.now(), failed: false };
+  else _grupo.failed = true; // mantém o que já tinha; a tela avisa
+}
+
+// Muda quando o que está na tela mudaria. Serve para reler sem redesenhar à toa.
+export function retratoDoCaixa() {
+  return JSON.stringify([_cache.rows, _cache.ok, _cache.failed, _grupo.chave, _grupo.dados, _grupo.failed]);
 }
 
 function ym(date) { return String(date || '').slice(0, 7); }
@@ -242,15 +245,4 @@ export function mensalidadeNoCaixa(rows = getCachedLedger(), refYm = currentYm()
   return (Array.isArray(rows) ? rows : [])
     .filter((r) => r.kind === 'receita' && r.category === 'mensalidade' && mesDaMensalidade(r) === refYm)
     .reduce((soma, r) => soma + (Number(r.amount) || 0), 0);
-}
-
-// O resumo é publicado à mão, de propósito: é o admin quem decide o que o grupo
-// vê. O preço é ele envelhecer sem ninguém notar (em 24/12/2026 o grupo lia o
-// saldo de -R$ 450,00 de setembro com R$ 620,00 em caixa).
-export function resumoDesatualizado(pub, rows = getCachedLedger(), hoje = currentYm()) {
-  if (!pub || !pub.ym) return '';
-  if (pub.ym < hoje) return 'mes';
-  const atual = ledgerSummary(rows, pub.ym);
-  const mudou = ['saldo', 'entMes', 'saiMes'].some((k) => Math.round(atual[k] * 100) !== Math.round((Number(pub[k]) || 0) * 100));
-  return mudou ? 'valores' : '';
 }

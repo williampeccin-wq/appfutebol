@@ -1,7 +1,7 @@
 // Financeiro no computador (só admin, a partir de 1024px): o ano inteiro por
 // jogador e o caixa em forma de extrato. No celular vale finance.ledger.view.js.
-import { getCachedLedger, getPublicSummary, ledgerSummary, resumoDesatualizado } from './finance.ledger.service.js';
-import { brl, dataDoResumo, esc, renderAvisoResumo } from './finance.ledger.view.js';
+import { getCachedLedger, ledgerSummary } from './finance.ledger.service.js';
+import { brl, esc } from './finance.ledger.view.js';
 import { isoToDisplay } from '../players/players.service.js';
 import { mensalidadeDefinida, mesDasMarcas, nomeDoMes, oQueFaltaDefinir, pagamentosDoMes } from '../../domain/mensalidade.js';
 import { diaLocalIso } from '../../domain/proximo-jogo.js';
@@ -144,16 +144,13 @@ function conferencia(ui, saldo, fora) {
 
 export function renderFinanceDesktop(snapshot, ui) {
   const rows = getCachedLedger();
-  const pub = getPublicSummary();
   const corrente = mesDasMarcas(snapshot);
   const { saldo } = ledgerSummary(rows, corrente);
   const mens = pagamentosDoMes(snapshot, rows, corrente);
   const valor = Number(snapshot?.settings?.mens_amount) || 0;
-  const defasagem = resumoDesatualizado(pub, rows);
   const { primeiro, atual } = anosDoCaixa(rows);
   const mensal = ui.visao === 'mensalidades';
   const faltam = mens.faltam.length;
-  const hoje = diaLocalIso().slice(0, 7);
   return `
     <section class="fpc">
       <header class="fpc-topo">
@@ -164,10 +161,8 @@ export function renderFinanceDesktop(snapshot, ui) {
         </div>
         <div class="fpc-botoes">
           <button class="btn btn-secondary" type="button" data-fpc="csv">Exportar para Excel (CSV)</button>
-          ${defasagem ? '' : `<button class="btn btn-secondary" type="button" data-action="finance-publish" data-ym="${hoje}"${pub ? ` title="O grupo vê o resumo de ${esc(nomeDoMes(pub.ym))}, publicado em ${esc(dataDoResumo(pub))}."` : ''}>Publicar resumo de ${esc(nomeDoMes(hoje))}</button>`}
         </div>
       </header>
-      ${defasagem ? renderAvisoResumo(pub, defasagem) : ''}
       <div class="fpc-resumo">
         <div><p class="fpc-nota">Saldo em caixa</p><p class="fpc-grande">${brl(saldo)}</p></div>
         <div>${mensalidadeDefinida(snapshot?.settings)

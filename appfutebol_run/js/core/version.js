@@ -1,1 +1,1 @@
-export const APP_VERSION = 'v1.230.0-financeiro-no-computador';
+export const APP_VERSION = 'v1.231.0-caixa-sempre-atual';

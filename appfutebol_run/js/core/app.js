@@ -1462,30 +1462,6 @@ document.addEventListener("click", async (e) => {
     return;
   }
 
-  if (action === "finance-publish") {
-    e.preventDefault();
-    const clubId = getCurrentClubId();
-    if (!clubId) { showToast('Não identifiquei o clube. Recarregue e tente de novo.', 'error'); return; }
-    const pubYm = trigger.dataset.ym || financeEffectiveYm();
-    const allRows = getCachedLedger();
-    const s = ledgerSummary(allRows, pubYm);
-    // Os lançamentos do mês vão junto do resumo: prestação de contas item a item,
-    // não só os totais. Levamos só campos de exibição — o NOME do jogador é
-    // resolvido no cliente do membro (payload menor e nome sempre atual).
-    const pubEntries = allRows
-      .filter((r) => String(r.date || '').slice(0, 7) === pubYm)
-      .map((r) => ({ id: r.id, kind: r.kind, category: r.category, amount: r.amount, date: r.date, description: r.description, player_id: r.player_id, source: r.source }));
-    trigger.disabled = true;
-    publishSummary(clubId, { saldo: s.saldo, entMes: s.entMes, saiMes: s.saiMes, ym: pubYm, entries: pubEntries, publishedAt: new Date().toISOString() })
-      .then((res) => {
-        trigger.disabled = false;
-        if (res.ok) { showToast('Resumo publicado para o grupo.', 'success'); render(getState()); }
-        else showToast('Não deu pra publicar. Tente de novo.', 'error');
-      })
-      .catch(() => { trigger.disabled = false; showToast('Falha ao publicar o resumo.', 'error'); });
-    return;
-  }
-
   // Copiar o código de convite do clube (área admin). Independe do estado.
   if (action === "abrir-clubes") {
     abrirSeletorDeClubes({ aoEntrarEmOutro: () => abrirFormOutroClube({ avisar: showToast }) });
@@ -3185,7 +3161,7 @@ import { renderAuthScreen } from '../modules/auth/auth.view.js';
 import { renderPlayersScreen, tagMensalidade, renderCarneScreen } from '../modules/players/players.view.js';
 import { desenharFinanceDesktop, devolverDigitacao, guardarDigitacao, ligarFinanceDesktop, limparNovoLancamento, usarFinanceDesktop } from '../modules/finance/finance.desktop.controller.js';
 import { renderFinanceScreen, renderPublicFinanceScreen } from '../modules/finance/finance.ledger.view.js';
-import { loadLedgerCache, addLedgerEntry, deleteLedgerEntry, chargeMember, publishSummary, loadPublicSummary, getPublicSummary, ledgerSummary, getCachedLedger } from '../modules/finance/finance.ledger.service.js';
+import { loadLedgerCache, addLedgerEntry, deleteLedgerEntry, chargeMember, getCachedLedger, loadCaixaDoGrupo, retratoDoCaixa } from '../modules/finance/finance.ledger.service.js';
 import { renderChampionshipScreen } from '../modules/championship/championship.view.js';
 import { isPro, renderProLock, renderProLockInline, showProUpsellModal } from '../domain/gating.js';
 import { idDaEntrada, rotuloDoTime, semQuemCancelou, timesDoSorteio } from '../domain/draw-teams.js';
@@ -3224,30 +3200,20 @@ function ensureRatingsLoaded() {
     .catch(() => { _ratingsLoadStarted = false; });
 }
 
-// Livro-caixa (aba Financeiro, Pro): carrega uma vez e re-renderiza quando chega.
-let _ledgerLoadStarted = false;
-function ensureLedgerLoaded() {
-  if (_ledgerLoadStarted) return;
-  _ledgerLoadStarted = true;
-  loadLedgerCache()
-    .then((res) => {
-      // `loadLedgerCache` nunca rejeita, então o .catch abaixo era código morto:
-      // uma falha passageira deixava `_ledgerLoadStarted` travado em true e a aba
-      // inutilizável pelo resto da sessão. Libera a flag para nova tentativa.
-      if (!res?.ok) _ledgerLoadStarted = false;
-      render(getState());
-    })
-    .catch(() => { _ledgerLoadStarted = false; });
-}
-
-// Resumo financeiro publicado ao grupo (finance_public): carrega uma vez.
-let _pubLoadStarted = false;
-function ensureFinancePublicLoaded() {
-  if (_pubLoadStarted) return;
-  const clubId = getCurrentClubId();
-  if (!clubId) return;
-  _pubLoadStarted = true;
-  loadPublicSummary(clubId).then(() => render(getState())).catch(() => { _pubLoadStarted = false; });
+// Mantém o caixa em dia enquanto a aba Financeiro está aberta: a cada desenho, a
+// cada 15s e ao voltar para o app. Quem lê guarda por 10s, então chamar é barato, e
+// só redesenha se algo mudou. Antes lia uma vez por sessão, e em 24/12/2026 o
+// jogador via R$ 620,00 com R$ 1.950,00 em caixa.
+let _lendoCaixa = false;
+async function manterCaixaAtual() {
+  if (_lendoCaixa || document.hidden || getState().ui?.currentTab !== 'finance' || !getCurrentPlayer()) return;
+  _lendoCaixa = true;
+  const antes = retratoDoCaixa();
+  const mes = financeEffectiveYm();
+  const admin = canManageFinance(getCurrentPlayer());
+  try { await (admin ? loadLedgerCache() : loadCaixaDoGrupo(mes)); } finally { _lendoCaixa = false; }
+  if (retratoDoCaixa() !== antes) render(getState());
+  else if (!admin && mes !== financeEffectiveYm()) manterCaixaAtual(); // trocou de mês no meio
 }
 
 // Avisa por push quem foi promovido da fila. Best-effort, fora do fluxo de UI;
@@ -3875,6 +3841,7 @@ async function syncRemoteOnce() {
 
 function startRemoteSync() {
   window.setInterval(syncRemoteOnce, REMOTE_SYNC_INTERVAL_MS);
+  window.setInterval(manterCaixaAtual, 15000);
   // Ao voltar o foco à aba, sincroniza na hora (o poll pausa em segundo plano)
   // e checa se saiu uma versão nova do app (PWA aberto por dias não recarrega).
   if (typeof document !== 'undefined') {
@@ -3887,6 +3854,7 @@ function startRemoteSync() {
         // boot. Roda ANTES do sync: a escrita local pendente faz o poll pular o
         // ciclo (hasPendingRemoteWrites) em vez de aplicar o remoto por cima.
         maybeTurnMensalidadeMonth().finally(() => syncRemoteOnce());
+        manterCaixaAtual();
         checkForNewVersion();
       }
     });
@@ -4515,10 +4483,7 @@ function renderInner(snapshot) {
     || (requestedTab === 'championship' && !campeonatoDisponivel(snapshot).ok);
   const activeTab = blockedTab ? 'home' : requestedTab;
   ensureRatingsLoaded(); // carrega as notas (uma vez) p/ rankings + áurea em todo lugar
-  if (activeTab === 'finance') {
-    ensureFinancePublicLoaded(); // resumo publicado (admin vê status; membro vê o resumo)
-    if (canManageFinance(currentPlayer)) ensureLedgerLoaded(); // livro-caixa (só admin lê)
-  }
+  if (activeTab === 'finance') manterCaixaAtual();
   if (activeTab !== requestedTab) {
     patchState({ ui: { currentTab: activeTab } });
     return;
@@ -5616,7 +5581,7 @@ function renderTab(snapshot, activeTab, currentPlayer) {
       return renderChampionshipScreen(snapshot, currentPlayer, championshipDrawId, championshipLineup, championshipResultCardOpen);
     case 'finance':
       if (!isPro()) return renderProLock({ title: 'Controle financeiro', benefit: 'Livro-caixa do clube: mensalidade, despesas e demonstrativo — tudo num lugar só. Disponível no Pro.' });
-      if (!canManageFinance(currentPlayer)) return renderPublicFinanceScreen(snapshot);
+      if (!canManageFinance(currentPlayer)) return renderPublicFinanceScreen(snapshot, financeEffectiveYm());
       if (usarFinanceDesktop()) return desenharFinanceDesktop(snapshot);
       return renderFinanceScreen(snapshot, currentPlayer, financeEffectiveYm());
     case 'mais':

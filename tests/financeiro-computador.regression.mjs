@@ -84,6 +84,17 @@ assert.equal((await svc.loadLedgerCache(true)).ok, false);
 assert.equal(svc.getCachedLedger().length, 2300, 'a falha não troca o caixa por um pedaço');
 falhar = -1;
 
+// A aba relê sozinha: a leitura antiga que chega por último não volta o caixa.
+const fetchNormal = globalThis.fetch;
+let soltar;
+globalThis.fetch = () => new Promise((r) => { soltar = () => r({ ok: true, json: async () => [{ id: 'velho' }] }); });
+const atrasada = svc.loadLedgerCache(true);
+globalThis.fetch = fetchNormal;
+await svc.loadLedgerCache(true);
+soltar();
+await atrasada;
+assert.equal(svc.getCachedLedger().length, 2300);
+
 // Editar: só campos permitidos, e zero linha gravada é falha.
 assert.equal((await svc.updateLedgerEntry('l1', { amount: 10.129, date: '2026-01-02', source: 'pix_ia', club_id: 'outro' })).ok, true);
 assert.deepEqual(patch.body, { date: '2026-01-02', amount: 10.13 });

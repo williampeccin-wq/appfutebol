@@ -27,17 +27,17 @@ export function usarFinanceDesktop() {
 
 export function guardarDigitacao(raiz) {
   const foco = document.activeElement;
-  const campos = [...raiz.querySelectorAll('.fpc [data-guarda][id]')].map((el) => [el.id, el.value]);
-  if (!foco?.id || !foco.closest?.('.fpc')) return { campos };
+  const campos = [...raiz.querySelectorAll('.content--finance [data-guarda][id]')].map((el) => [el.id, el.value]);
+  if (!foco?.id || !foco.closest?.('.content--finance')) return { campos };
   let cursor = null;
   try { cursor = [foco.selectionStart, foco.selectionEnd]; } catch (_) { /* select não tem cursor */ }
   return { campos, foco: foco.id, cursor };
 }
 
 export function devolverDigitacao({ campos = [], foco = '', cursor = null } = {}) {
-  campos.forEach(([id, valor]) => { const el = document.getElementById(id); if (el?.closest('.fpc')) el.value = valor; });
+  campos.forEach(([id, valor]) => { const el = document.getElementById(id); if (el?.closest('.content--finance')) el.value = valor; });
   const el = foco ? document.getElementById(foco) : null;
-  if (!el?.closest('.fpc')) return;
+  if (!el?.closest('.content--finance')) return;
   el.focus({ preventScroll: true });
   if (cursor && cursor[0] !== null) { try { el.setSelectionRange(cursor[0], cursor[1]); } catch (_) { /* idem */ } }
 }

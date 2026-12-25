@@ -18,7 +18,7 @@ let urlLida = '';
 globalThis.fetch = async (url, opts = {}) => {
   if (opts.method === 'POST') { enviado = JSON.parse(opts.body); linhas = [...linhas, { id: 'novo', ...enviado }]; }
   else if (String(url).includes('finance_entries')) urlLida = String(url);
-  return { ok: true, status: 200, json: async () => (String(url).includes('finance_public') ? [] : linhas) };
+  return { ok: true, status: 200, json: async () => linhas };
 };
 
 const { mensalidadeLancada, mesDaMensalidade, pagamentosDoMes } = await import('../appfutebol_run/js/domain/mensalidade.js');
@@ -59,10 +59,9 @@ await svc.loadLedgerCache(true);
 html = renderFinanceScreen(snapshot, null, mes);
 assert.equal(html.match(/data-action="finance-delete-entry"/g).length, 75);
 
-// Os caminhos do app que marcam pago oferecem o lançamento; publicar não corta.
+// Os caminhos do app que marcam pago oferecem o lançamento.
 const app = readFileSync(new URL('../appfutebol_run/js/core/app.js', import.meta.url), 'utf8');
 const trecho = (de, ate) => app.slice(app.indexOf(de), app.indexOf(ate, app.indexOf(de)));
 assert.match(trecho('action === "mark-paid" || action === "mark-debt"', 'function '), /oferecerLancamentoDaMensalidade[\s\S]*oferecerTirarMensalidadeDoCaixa/);
 assert.match(trecho('action === "open-pix-review"', 'action === "mark-paid"'), /oferecerLancamentoDaMensalidade\(id, pagoNoPix\)/);
-assert.ok(!/slice\(0, 60\)/.test(trecho('action === "finance-publish"', 'publishSummary(')), 'o grupo vê o mês inteiro');
 console.log('OK — pago oferece o caixa e a lista mostra o mês inteiro.');
