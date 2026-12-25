@@ -19,11 +19,11 @@
 // "Pró" vai com acento DE PROPÓSITO: sem ele a voz lê "prô", que em português
 // é a preposição, não o nome do plano. Na tela continua escrito "Pro".
 //
-// Preço (decidido em 25/12/2026): a peça NÃO diz "hoje tá liberado", NÃO diz
-// que o financeiro é do Pro e NÃO diz o valor. A régua que a fala 10 enuncia é
-// a outra ponta: o que faz o JOGO acontecer é de graça, e sempre vai ser. Que
-// há recurso pago fica como nota de rodapé na tela da última cena — sem dizer
-// qual nem quanto.
+// Preço (decidido em 25/12/2026): a peça NÃO diz "hoje tá liberado" — essa
+// frase está aposentada, porque promete grandfathering que ninguém decidiu.
+// Mas DIZ, na voz e na tela, que o financeiro é do Pro e quanto custa:
+// R$39,90/mês pelo clube todo. Nada mudou sobre o financeiro ser pago; ele
+// sempre foi.
 export const NOME = 'r13';
 export const VOZ = 'pt-BR-AntonioNeural';
 export const TOM_PADRAO = 25;
@@ -42,8 +42,12 @@ export const FALAS = [
   { cena: 7, nome: 'confere', teto: 9.4, texto: 'No fim do mês você digita o saldo do banco. E se não bater, ele não fica calado: é o mesmo valor dos pagos que você ainda não lançou.' },
   { cena: 8, nome: 'assinatura', teto: 4.9, texto: 'Convocados. Convoca, joga, resenha.' },
   { cena: 9, nome: 'lojas', teto: 7.2, texto: 'No Android, está no Google Play. E no iPhone, é só abrir no navegador e adicionar à tela de início.' },
-  // A régua, dita em voz alta: o que faz o JOGO acontecer é de graça. Preço e
-  // nome do plano saíram da fala — ficam como nota de rodapé na tela. Tudo o
-  // que esta fala promete está na lista verde da seção 10 do plano.
-  { cena: 10, nome: 'fechamento', teto: 9.6, texto: 'O que faz o jogo acontecer — convocar, sortear, fila de espera — é de graça, e sempre vai ser. Manda pro tesoureiro do seu grupo.' },
+  // O preço é dito e escrito. Esconder quanto custa, numa peça que vende a
+  // parte paga, deixa o perfil sem nunca dizer o valor — e o R$39,90 escrito é
+  // justamente a arma contra quem esconde preço (seção 10).
+  //
+  // Esta fala já fechou, por um dia, com "convocar, sortear, fila de espera é
+  // de graça". Não volte: o reel não fala de sorteio em nenhum momento, e
+  // terminar nele é mudar de assunto no último segundo.
+  { cena: 10, nome: 'fechamento', teto: 8.8, texto: 'O financeiro faz parte do Pró: trinta e nove e noventa por mês, pelo clube todo. Manda pro tesoureiro do seu grupo.' },
 ];
