@@ -1910,6 +1910,75 @@ de ouro ou brasa diz o que quer dizer:
 | 5 | — | `VISUALIZA E NÃO RESPONDE NADA` · `ESSE TEM EM TODO GRUPO` |
 | 6 | — | `MARCA O TRADUTOR OFICIAL DO TEU GRUPO` |
 
+> **A R15 virou o teste de animação (25/12/2026).** Pergunta do William: os reels
+> "feitos com Opus" que circulam no Instagram são reais, ou a gente é que não sabe
+> fazer o prompt? **Nenhuma das duas.** Claude não gera vídeo — não produz pixel,
+> quadro nem áudio, e nenhum prompt destrava isso. O que esses perfis chamam de
+> "feito com Opus" é o modelo **escrevendo o código que desenha a animação**, que
+> depois é renderizado em MP4. É exatamente o que estas peças já são.
+>
+> Então o teste foi separar as duas alavancas que de fato existem, e medir uma
+> contra a outra:
+>
+> | | A R14 | A R15 |
+> |---|---|---|
+> | animação | como estava (controle) | refeita |
+> | footage | clipes antigos | prompts novos em `marketing/instagram/prompts-flow-r15.md` |
+>
+> **O que entrou na R15, e que não custa um crédito de Flow:** o footage respira
+> (Ken Burns lento) em vez de ser papel de parede parado; grão de filme e vinheta
+> por cima de tudo, deslocados a cada quadro; o número entra por **máscara**, não
+> por escala, em contorno vazado e andando em paralaxe mais devagar que o texto; a
+> frase entra **palavra a palavra**; um trilho `5 · 4 · 3 · 2 · 1` deitado no pé dá
+> estrutura à contagem; e varrida dourada entre as cenas no lugar do corte seco.
+>
+> O trilho não é enfeite: a contagem regressiva é a promessa do reel, e antes dela
+> **não existia nenhum sinal visual de progresso** — quem entrava no meio não sabia
+> que faltavam duas.
+>
+> **A R14 fica como está de propósito.** Se a R15 andar mais, a diferença é essa, e
+> não o assunto: as duas são peça fria, saem ao meio-dia e pedem a mesma coisa nos
+> comentários.
+>
+> **Três clipes chegaram em 25/12, e ensinaram duas coisas.** `d5_joelho`,
+> `d4_compromisso` e `d3_carro` vieram do Flow em `720x1280`, 4s, enquadramento
+> certo — e aí apareceram dois problemas que o footage antigo escondia:
+>
+> 1. **Véu de 0,66 apaga clipe noturno.** Os clipes antigos eram claros; estes são
+>    noite de verdade. O mesmo véu que dava contraste ao texto comia a careta de
+>    dor e a cara de culpa, que são o assunto. O `escurece` virou **por cena**
+>    (0,34 a 0,44 nos cinco clipes do Flow). Clipe escuro pede véu
+>    leve, e quem decide o limite é a legibilidade do texto.
+> 2. **Footage com rosto muda a hierarquia.** O número gigante ficava em cima da
+>    cara do sujeito. Desceu de `topo 410` para `700` e encolheu de 540 para 400:
+>    agora passa **atrás da frase**, como textura, e o rosto fica livre. Com o
+>    trilho fazendo a contagem, o número gigante não precisa mais liderar.
+>
+> Terceiro ajuste, menor: os números apagados do trilho eram cinza-escuro e sumiam
+> sobre footage noturno. Viraram cinza claro a 0,5, com sombra.
+>
+> **A jaqueta do `d3_carro` tem uma etiqueta de marca no peito** — o Veo escapou do
+> "sem marca". No quadro composto ela fica atrás do número e sob o véu, ilegível, e
+> foi aceita assim. Se um dia sobrar crédito, vale regerar.
+>
+> **Os dois últimos chegaram em 28/12, e a peça ficou inteira.** `d2_numero` é a
+> quadra vazia vista de trás do gol, com três de braço cruzado esperando;
+> `d1_nove` é a fila do time de cabeça baixa, que de tão parecida com minuto de
+> silêncio virou a imagem certa para "confirmou, não foi, e não avisou ninguém".
+> Nenhum footage emprestado sobrou: os cinco clipes são da desculpa que está
+> escrita por cima.
+>
+> **Terceira lição de enquadramento: onde o assunto está no quadro decide onde a
+> frase vai.** Nos close (joelho, culpa, carro) o rosto ocupa o alto e a frase fica
+> embaixo, como sempre. Na quadra vazia o assunto é pequeno e está no meio — a
+> frase no lugar de sempre caiu bem em cima dos três, que são a piada. Daí o `alto`
+> no `Desculpa`: sobe frase e número para o terço de cima, onde esse clipe tem céu
+> escuro sobrando e o texto ganha o melhor contraste da peça. **Plano aberto pede
+> texto no céu; close pede texto no pé.**
+>
+> `FOOTAGE_R15`, no topo de `src/MemesPelada.tsx`, continua sendo o lugar único
+> onde se troca clipe — cinco linhas.
+
 **R15 — as desculpas.** Contagem regressiva, o número gigante e translúcido atrás
 da frase: 5 dor no joelho · 4 surgiu um compromisso · 3 tô sem carro · 2 achei que
 não ia dar número · **1 confirmou, não foi, e não avisou ninguém** (`ESSA NEM
@@ -1934,7 +2003,13 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > |---|---|---|
 > | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `7618b359d43045c7ba1740f613c3425a` |
 > | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `2b88ea5fd4764ee1a4320ba8987baf42` |
-> | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `f587bbac25e34362ad58731995d83f9c` |
+> | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `9f8a46bac8e84c41949518d6aad08682` |
+>
+> **O agendado da R15 foi trocado em 28/12**, quando os dois últimos clipes
+> chegaram. O `edit_scheduled` muda texto e data, **nunca a mídia**: trocar o
+> vídeo é criar um agendamento novo e cancelar o velho, nessa ordem, para não
+> ficar sem a vaga se a criação falhar. O cancelamento devolveu o crédito. Daí
+> o job_id novo; o antigo era `f587bbac25e34362ad58731995d83f9c`.
 >
 > **A R15 não foi para 31/12 de propósito.** A grade pede terça e quinta, mas a
 > quinta daquela semana é a véspera do Ano Novo, e meio-dia de 31/12 é dos piores
