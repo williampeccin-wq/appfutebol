@@ -2003,7 +2003,13 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > |---|---|---|
 > | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `7618b359d43045c7ba1740f613c3425a` |
 > | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `2b88ea5fd4764ee1a4320ba8987baf42` |
-> | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `f587bbac25e34362ad58731995d83f9c` |
+> | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `9f8a46bac8e84c41949518d6aad08682` |
+>
+> **O agendado da R15 foi trocado em 28/12**, quando os dois últimos clipes
+> chegaram. O `edit_scheduled` muda texto e data, **nunca a mídia**: trocar o
+> vídeo é criar um agendamento novo e cancelar o velho, nessa ordem, para não
+> ficar sem a vaga se a criação falhar. O cancelamento devolveu o crédito. Daí
+> o job_id novo; o antigo era `f587bbac25e34362ad58731995d83f9c`.
 >
 > **A R15 não foi para 31/12 de propósito.** A grade pede terça e quinta, mas a
 > quinta daquela semana é a véspera do Ano Novo, e meio-dia de 31/12 é dos piores
