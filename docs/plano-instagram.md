@@ -1947,7 +1947,7 @@ de ouro ou brasa diz o que quer dizer:
 > 1. **Véu de 0,66 apaga clipe noturno.** Os clipes antigos eram claros; estes são
 >    noite de verdade. O mesmo véu que dava contraste ao texto comia a careta de
 >    dor e a cara de culpa, que são o assunto. O `escurece` virou **por cena**
->    (0,38 a 0,44 nos novos, 0,62 no que sobrou do antigo). Clipe escuro pede véu
+>    (0,34 a 0,44 nos cinco clipes do Flow). Clipe escuro pede véu
 >    leve, e quem decide o limite é a legibilidade do texto.
 > 2. **Footage com rosto muda a hierarquia.** O número gigante ficava em cima da
 >    cara do sujeito. Desceu de `topo 410` para `700` e encolheu de 540 para 400:
@@ -1961,10 +1961,23 @@ de ouro ou brasa diz o que quer dizer:
 > "sem marca". No quadro composto ela fica atrás do número e sob o véu, ilegível, e
 > foi aceita assim. Se um dia sobrar crédito, vale regerar.
 >
-> **O footage ainda é o elo fraco.** Nenhum clipe atual tem a ver com a desculpa
-> escrita por cima — a piada está só no texto. Os cinco prompts para resolver isso
-> estão escritos; é o William que roda no Flow. `FOOTAGE_R15`, no topo de
-> `src/MemesPelada.tsx`, existe para que trocar seja mexer em cinco linhas.
+> **Os dois últimos chegaram em 28/12, e a peça ficou inteira.** `d2_numero` é a
+> quadra vazia vista de trás do gol, com três de braço cruzado esperando;
+> `d1_nove` é a fila do time de cabeça baixa, que de tão parecida com minuto de
+> silêncio virou a imagem certa para "confirmou, não foi, e não avisou ninguém".
+> Nenhum footage emprestado sobrou: os cinco clipes são da desculpa que está
+> escrita por cima.
+>
+> **Terceira lição de enquadramento: onde o assunto está no quadro decide onde a
+> frase vai.** Nos close (joelho, culpa, carro) o rosto ocupa o alto e a frase fica
+> embaixo, como sempre. Na quadra vazia o assunto é pequeno e está no meio — a
+> frase no lugar de sempre caiu bem em cima dos três, que são a piada. Daí o `alto`
+> no `Desculpa`: sobe frase e número para o terço de cima, onde esse clipe tem céu
+> escuro sobrando e o texto ganha o melhor contraste da peça. **Plano aberto pede
+> texto no céu; close pede texto no pé.**
+>
+> `FOOTAGE_R15`, no topo de `src/MemesPelada.tsx`, continua sendo o lugar único
+> onde se troca clipe — cinco linhas.
 
 **R15 — as desculpas.** Contagem regressiva, o número gigante e translúcido atrás
 da frase: 5 dor no joelho · 4 surgiu um compromisso · 3 tô sem carro · 2 achei que
