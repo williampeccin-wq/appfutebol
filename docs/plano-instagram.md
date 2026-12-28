@@ -463,6 +463,20 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
   (seta ↗) e **escolha faixa com menos de 100 mil usos**; faixa saturada não entrega
   nada. Para reel de tela, **voz sozinha funciona melhor** que música.
 - **A última cena é sempre o CTA de envio**, não a de instalação.
+- **Depois do CTA vem a assinatura, em todo reel, sem exceção** (decidido em
+  28/12/2026): tela do escudo grande — que já escreve CONVOCADOS — e, embaixo,
+  "Convoca. Joga. **Resenha.**", com *Resenha* em dourado. **A locução lê a
+  assinatura**; só escrita já foi reprovada uma vez, em 15/12. Vale também para
+  peça fria, onde o produto não aparece em lugar nenhum: quem chega pelo explorar
+  não sabe de quem é o vídeo, e a arroba no canto é pequena e some contra footage
+  claro. O que **não** entra nessa tela é selo de loja e endereço do site — isso
+  transformaria a peça fria em anúncio, que é o oposto do que ela existe para ser.
+  Em peça de produto, a tela de onde baixar continua existindo; a assinatura é a
+  última mesmo assim.
+- **A assinatura não pode ser acelerada.** Ela leva 4,6s na voz da casa (+8%), e
+  o `teto` da fala tem de ser 5,4s. Com teto de 4,2s o gerador a comprimiu para
+  +22% — acima de +20% a leitura soa artificial, e é justamente o nome da marca
+  que sairia corrido. A cena pede 150 quadros (5s).
 - **Legenda:** primeiras ~125 caracteres são o que aparece na busca antes do "mais"
   ([Dinheiro da Minha Empresa](https://dinheirodaminhaempresa.com/onclick/instagram-legenda-pesquisavel-seo-social-2026/)) —
   então a palavra-chave vai na **primeira linha**, nunca no fim.
@@ -2001,15 +2015,25 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 >
 > | Peça | Quando | job_id |
 > |---|---|---|
-> | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `7618b359d43045c7ba1740f613c3425a` |
-> | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `2b88ea5fd4764ee1a4320ba8987baf42` |
-> | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `9f8a46bac8e84c41949518d6aad08682` |
+> | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `4a9da542d76f4c7b82deac4d4178b119` |
+> | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `764eaad769d144a09a16341025d9e921` |
+> | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `fe5907092f8343998d676f2b273be9cc` |
 >
 > **O agendado da R15 foi trocado em 28/12**, quando os dois últimos clipes
 > chegaram. O `edit_scheduled` muda texto e data, **nunca a mídia**: trocar o
 > vídeo é criar um agendamento novo e cancelar o velho, nessa ordem, para não
 > ficar sem a vaga se a criação falhar. O cancelamento devolveu o crédito. Daí
 > o job_id novo; o antigo era `f587bbac25e34362ad58731995d83f9c`.
+>
+> **Em 28/12 as duas foram trocadas de novo**, quando a assinatura virou regra:
+> a R14 e a R15 ganharam a tela do escudo no fim e subiram outra vez, e a R13
+> junto. São esses os job_id da tabela.
+>
+> **Na R13 a assinatura já existia, mas no meio da peça e sem escudo** — era texto
+> sobre footage, entre a conferência e a tela de onde baixar, e a voz já a lia. O
+> conserto foi dar o escudo a essa cena e movê-la para o fim, depois do "manda pro
+> tesoureiro". A duração não mudou: 68,3s. Numa peça de produto a ordem passa a ser
+> **onde baixar → preço e CTA de envio → assinatura**.
 >
 > **A R15 não foi para 31/12 de propósito.** A grade pede terça e quinta, mas a
 > quinta daquela semana é a véspera do Ano Novo, e meio-dia de 31/12 é dos piores

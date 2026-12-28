@@ -22,4 +22,5 @@ export const FALAS = [
   { cena: 5, nome: 'dois', teto: 4.2, texto: 'Dois: achei que não ia dar número.' },
   { cena: 6, nome: 'um', teto: 6.0, texto: 'E a número um, campeã absoluta: confirmou, não foi, e não avisou ninguém.' },
   { cena: 7, nome: 'cta', teto: 5.0, texto: 'Marca o campeão de desculpa do teu grupo.' },
+  { cena: 8, nome: 'assinatura', teto: 5.4, texto: 'Convocados. Convoca, joga, resenha.' },
 ];
