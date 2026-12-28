@@ -24,4 +24,5 @@ export const FALAS = [
   { cena: 4, nome: 'avisa', teto: 6.0, texto: 'Me avisa se faltar alguém. Ou seja: quer jogar, mas não quer confirmar.' },
   { cena: 5, nome: 'campeao', teto: 5.0, texto: 'E o campeão de todos: visualiza e não responde nada.' },
   { cena: 6, nome: 'cta', teto: 4.6, texto: 'Marca aí o tradutor oficial do teu grupo.' },
+  { cena: 7, nome: 'assinatura', teto: 5.4, texto: 'Convocados. Convoca, joga, resenha.' },
 ];
