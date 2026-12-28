@@ -2016,7 +2016,7 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > | Peça | Quando | job_id |
 > |---|---|---|
 > | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `4a9da542d76f4c7b82deac4d4178b119` |
-> | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `2b88ea5fd4764ee1a4320ba8987baf42` |
+> | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `764eaad769d144a09a16341025d9e921` |
 > | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `fe5907092f8343998d676f2b273be9cc` |
 >
 > **O agendado da R15 foi trocado em 28/12**, quando os dois últimos clipes
@@ -2026,8 +2026,14 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > o job_id novo; o antigo era `f587bbac25e34362ad58731995d83f9c`.
 >
 > **Em 28/12 as duas foram trocadas de novo**, quando a assinatura virou regra:
-> a R14 e a R15 ganharam a tela do escudo no fim e subiram outra vez. São esses
-> os job_id da tabela.
+> a R14 e a R15 ganharam a tela do escudo no fim e subiram outra vez, e a R13
+> junto. São esses os job_id da tabela.
+>
+> **Na R13 a assinatura já existia, mas no meio da peça e sem escudo** — era texto
+> sobre footage, entre a conferência e a tela de onde baixar, e a voz já a lia. O
+> conserto foi dar o escudo a essa cena e movê-la para o fim, depois do "manda pro
+> tesoureiro". A duração não mudou: 68,3s. Numa peça de produto a ordem passa a ser
+> **onde baixar → preço e CTA de envio → assinatura**.
 >
 > **A R15 não foi para 31/12 de propósito.** A grade pede terça e quinta, mas a
 > quinta daquela semana é a véspera do Ano Novo, e meio-dia de 31/12 é dos piores
