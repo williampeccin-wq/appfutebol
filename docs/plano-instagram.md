@@ -423,10 +423,19 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
-| Ter 05/01, 19h | **Reel** novo — "Como voltar com a pelada em janeiro sem perder metade do grupo" | 1 | "Janeiro é o mês que mais mata pelada. Não é o calor." | **Manda pro admin** |
-| Qua 06/01, 19h | **Carrossel** 6 telas — "Monta sua pelada do zero em 5 minutos" (passo a passo de tela) | 2 | "Do zero ao primeiro jogo marcado: 5 telas." | **Salva.** Link na bio |
-| Qui 07/01, 9h | **Reel** — remix do R2 (PIX com IA) com gancho novo | 2 | "A mensalidade de janeiro você vai conferir na mão de novo?" | Link na bio |
-| — | **Reel de teste**: gancho de janeiro — *só com 200+ seguidores; senão vai como reel normal (seção 3)* | 1 | — | — |
+| Ter 05/01, 12h | **Reel R13** — "E o caixa, como tá?" · *agendado* | 2 | "Se alguém pedir a conta hoje, você tem resposta?" | **Manda pro tesoureiro.** Link na bio |
+| Qui 07/01, 12h | **Reel R15** — "As 5 desculpas" · peça fria · *agendado* | 1 | "Você já usou pelo menos duas, seja honesto." | **Marca o campeão de desculpa** |
+
+> **Esta tabela foi reescrita em 29/12/2026 para bater com o que está agendado de
+> verdade.** Ela ainda marcava, para 05/01 às 19h, um reel "Como voltar com a
+> pelada em janeiro" e, para 07/01 às 9h, um remix do R2 — e o horário de
+> publicação virou **12h** desde a medição de 25/12. O carrossel de 06/01 saiu
+> junto: a revisão de 07/12 tirou o carrossel da frente enquanto a conta estiver
+> fria.
+>
+> **O reel de janeiro não foi descartado — virou a R16**, que é melhor do que a
+> linha que estava aqui, e entra em **14/01**. O gancho sobreviveu inteiro: *"é o
+> mês que mais mata pelada, e não é o calor"*.
 
 > **Janeiro é a semana mais importante das oito.** É quando grupo de pelada reinicia,
 > troca de quadra, redefine mensalidade e o admin está receptivo a trocar de método.
@@ -436,9 +445,8 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
 
 | Data | Formato | Pilar | Gancho | CTA |
 |---|---|---|---|---|
-| Ter 12/01, 19h | **Reel** — prova social: um admin real contando (áudio dele, autorizado) | 4 | "Não sou eu falando do app. É quem usa." | Link na bio |
-| Qua 13/01, 19h | **Carrossel** 5 telas — "Mensalidade de pelada: o jeito que dá menos briga" | 5 | "Cobrar amigo é a pior parte de organizar." | **Salva** |
-| Qui 14/01, 9h | **Reel** — remix do gancho campeão de dezembro | 1 ou 3 | (o que venceu) | **Manda pro mano** |
+| Ter 12/01, 12h | **Reel R14** — "O idioma do grupo" · peça fria · *a agendar em 01/01* | 3 | "Todo grupo de pelada tem idioma próprio." | **Marca o tradutor oficial** |
+| Qui 14/01, 12h | **Reel R16** — "Janeiro mata pelada" · peça fria · *montada, à espera dos clipes* | 1 | "Janeiro é o mês que mais mata pelada. E não é o calor." | **Manda pro mano que sempre marca** |
 | Sex 15/01 | **Revisão de 8 semanas** (seção 9) + decidir o ciclo seguinte | — | — | — |
 
 ---
@@ -2052,11 +2060,21 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `764eaad769d144a09a16341025d9e921` |
 > | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `fe5907092f8343998d676f2b273be9cc` |
 > | R14 — o idioma do grupo | terça, 12/01/2027, 12h | *sem agendado — cancelada em 29/12* |
+> | R16 — janeiro mata pelada | quinta, 14/01/2027, 12h | *sem agendado — montada em 29/12* |
 >
 > **Os dois agendados que sobraram ainda carregam a mídia velha.** A partir de
 > 01/01, cada um precisa de um agendamento novo com o arquivo refeito e o antigo
-> cancelado depois — nessa ordem. São três trocas (R13, R15, R14), seis arquivos
-> de staging, dentro dos 20 do mês.
+> cancelado depois — nessa ordem. São três trocas (R13, R15, R14) mais o
+> agendamento novo da R16: **oito arquivos de staging**, dentro dos 20 do mês. A
+> cota de posts não aperta — em 29/12 estavam 2 de 10 usados, e ela só vira em
+> 24/01.
+>
+> **A R16 depende de duas coisas antes de poder subir**, e nenhuma delas é o
+> limite do Upload-Post: os dois clipes de quadra vazia que o William gera no
+> Flow (`marketing/instagram/prompts-flow-r16.md`), e o render refeito depois da
+> troca. O `out/r16-janeiro.mp4` de 29/12 é **maquete**: os dois arquivos de
+> footage em `public/` são cópias de clipes antigos, postas ali só para conferir
+> tipografia e tempo.
 >
 > **Em 29/12 a R14 saiu da fila e a publicação inteira foi para janeiro.** Depois
 > de assistir às três peças, o William pediu arroba, selo do Play e a linha do
@@ -2154,6 +2172,73 @@ As 5 desculpas pra furar a pelada. Você já usou pelo menos duas, seja honesto.
 A número 1 nem desculpa é. É a que deixa o time com 9.
 
 👇 Marca o campeão de desculpa do teu grupo aqui nos comentários.
+
+#pelada #futebolamador #peladadesabado #resenha #futebol
+```
+
+---
+
+### R16 — "Janeiro mata pelada" · **peça fria** · 39s
+
+> **Por que esta peça existe, e por que agora.** A seção 4 chama janeiro de "a
+> semana mais importante das oito": é quando grupo de pelada reinicia, troca de
+> quadra, redefine mensalidade e o admin está receptivo a trocar de método. A
+> fila de janeiro tinha três peças prontas — R13, R14 e R15 — e **nenhuma delas
+> fala de janeiro**. Esta é a única da fila com razão de existir *naquela data*.
+>
+> Vale a regra da peça fria, inteira: o produto não aparece. Nem nome falado, nem
+> tela, nem preço, nem "link na bio" na voz.
+
+**O arco é um calendário que vai esvaziando.** Oito cenas:
+
+| # | Cena | O que aparece | O veredito |
+|---|---|---|---|
+| 1 | abertura | quadra vazia à noite | `JANEIRO É O MÊS QUE MAIS MATA PELADA` · `E NÃO É O CALOR` |
+| 2 | 3 de janeiro | "Galera, quem volta dia 10?" | `RESPONDERAM DOIS` |
+| 3 | 10 de janeiro | "esse fim de semana não dá, tô na praia" | `E MAIS QUATRO IGUAIS` |
+| 4 | 17 de janeiro | "e aí, vai ter?" | `VISUALIZADO POR 14` |
+| 5 | 24 de janeiro | **nada** | `NINGUÉM PERGUNTA MAIS` |
+| 6 | em março | "que saudade da nossa pelada" | `O GRUPO TEM 23 PESSOAS` |
+| 7 | virada | quadra vazia à noite | `NÃO MORREU DE CALOR. MORREU PORQUE NINGUÉM MARCOU.` · `MARCA O MANO QUE SEMPRE MARCA` |
+| 8 | assinatura | a tela da casa | escudo · frase · arroba · Play e iPhone |
+
+> **A cena 5 não tem balão de propósito.** É a única sem mensagem nenhuma, e é o
+> acontecimento da peça: a pelada não acaba numa briga, acaba quando param de
+> perguntar. Tirar o balão ali é o que faz o silêncio ser visível.
+>
+> **A virada é o que torna a peça mandável.** Até a cena 6 é só reconhecimento —
+> "é exatamente o meu grupo". A frase final troca o culpado: não foi o verão, foi
+> a falta de alguém marcando. Quem recebe isso é o cara que sempre marca, que é
+> justamente quem baixaria o app. A peça nunca diz isso.
+
+**A gramática é a da R14**: o balão diz o que a pessoa escreve, a **voz** dá o
+veredito. A locução não lê a pergunta do balão — ler as duas coisas estourava o
+tempo e deixava a leitura afobada. Quando a primeira versão não coube, **quem
+cedeu foi a cena, não a leitura**: as oito falas saem a +8%, a voz da casa, e
+nenhuma é acelerada. Foi o que levou a peça de 34s para 39s.
+
+**As quatro datas têm o número fantasma embaixo**, não atrás do balão. Na primeira
+montagem ele morava no meio e sobrava um naco espremido entre o balão e o carimbo,
+que lia como defeito — e ainda deixava o terço de baixo do quadro vazio.
+
+**Footage:** só duas cenas usam vídeo, as duas de quadra vazia; as seis do meio
+rodam no gradiente navy. Os dois clipes são **gerados**, porque o acervo inteiro
+tem gente na tela e clipe com jogador diz o contrário do que a peça diz. Prompts
+em [`marketing/instagram/prompts-flow-r16.md`](../marketing/instagram/prompts-flow-r16.md).
+
+**Legenda da R16:**
+```
+Janeiro é o mês que mais mata pelada. E não é o calor.
+
+3 de janeiro: "galera, quem volta dia 10?" — respondem dois.
+10 de janeiro: "esse fim de semana não dá, tô na praia" — e mais quatro iguais.
+17 de janeiro: "e aí, vai ter?" — visualizado por 14.
+24 de janeiro: ninguém pergunta mais.
+Em março alguém manda "que saudade da nossa pelada" num grupo de 23 pessoas.
+
+Ela não morreu de calor. Morreu porque ninguém marcou.
+
+📲 Manda pro mano que sempre marca. Se ele parar, acabou.
 
 #pelada #futebolamador #peladadesabado #resenha #futebol
 ```
