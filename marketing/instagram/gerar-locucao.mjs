@@ -58,11 +58,31 @@ const BASE = Number(opcao('base', String(VELOCIDADE_PADRAO ?? 8)));
 const DESTINO = resolve(AQUI, 'saida', `locucao-${NOME}`);
 mkdirSync(DESTINO, { recursive: true });
 
+// O serviço da Microsoft limita rajada: numa locução de oito falas ele costuma
+// aceitar a primeira e fechar a conexão nas seguintes sem mandar áudio nenhum
+// (`ConnectionClosedBeforeAudio`, código 1006). Não é o texto — a mesma frase
+// que falha agora passa daqui a dois segundos. Sem a espera abaixo o script
+// morria no meio e perdia o lote inteiro (29/12/2026, gerando a R16).
+const esperar = (ms) => {
+  const fim = Date.now() + ms;
+  while (Date.now() < fim) { /* espera ocupada: execFileSync já é síncrono */ }
+};
+
 const falar = (texto, pct, saida) => {
   const rate = `${pct >= 0 ? '+' : ''}${pct}%`;
   const pitch = `${Number(TOM) >= 0 ? '+' : ''}${Number(TOM)}Hz`;
-  execFileSync('edge-tts', ['--voice', voz, '--rate', rate, '--pitch', pitch,
-    '--text', texto, '--write-media', saida], { stdio: ['ignore', 'ignore', 'inherit'] });
+  let ultimo;
+  for (let tentativa = 0; tentativa < 5; tentativa += 1) {
+    if (tentativa) esperar(1500 * tentativa);
+    try {
+      execFileSync('edge-tts', ['--voice', voz, '--rate', rate, '--pitch', pitch,
+        '--text', texto, '--write-media', saida], { stdio: ['ignore', 'ignore', 'ignore'] });
+      return;
+    } catch (erro) {
+      ultimo = erro;
+    }
+  }
+  throw ultimo;
 };
 
 const duracao = (arquivo) => {
