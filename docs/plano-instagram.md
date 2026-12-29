@@ -2049,17 +2049,35 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 >
 > | Peça | Quando | job_id |
 > |---|---|---|
-> | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `885c7d4208344f7a975e81e1874cc018` |
 > | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `764eaad769d144a09a16341025d9e921` |
 > | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `fe5907092f8343998d676f2b273be9cc` |
+> | R14 — o idioma do grupo | terça, 12/01/2027, 12h | *sem agendado — cancelada em 29/12* |
 >
-> **A assinatura uniforme não alcançou a R14 de 29/12.** No mesmo dia, depois de
-> assistir às três, o William pediu arroba, selo do Play e a linha do iPhone em
-> todas. As duas peças foram refeitas e renderizadas — mas o staging já estava
+> **Os dois agendados que sobraram ainda carregam a mídia velha.** A partir de
+> 01/01, cada um precisa de um agendamento novo com o arquivo refeito e o antigo
+> cancelado depois — nessa ordem. São três trocas (R13, R15, R14), seis arquivos
+> de staging, dentro dos 20 do mês.
+>
+> **Em 29/12 a R14 saiu da fila e a publicação inteira foi para janeiro.** Depois
+> de assistir às três peças, o William pediu arroba, selo do Play e a linha do
+> iPhone em todas. As duas foram refeitas na hora — mas o staging já estava
 > esgotado, e o `upload_video` com caminho local é recusado ("This hosted server
 > cannot read file paths"), então **não havia como subir nada antes do meio-dia**.
-> A R13 de 05/01 o William já tinha decidido deixar como está. A assinatura
-> completa estreia na R15, em 07/01.
+>
+> A decisão foi dele e é a que importa guardar: *"dada a audiência atual, não vejo
+> problemas em só subirmos depois do dia 01. O que precisamos é garantir que haja
+> uniformidade e entrega das informações necessárias a quem está assistindo para
+> que consiga baixar o aplicativo."* Com 13 seguidores, **perder uma data custa
+> menos que publicar uma peça que não diz como baixar.** Vale como régua para a
+> próxima vez que der esse conflito.
+>
+> O agendado da R14 (`885c7d4208344f7a975e81e1874cc018`) foi cancelado às 10h47 de
+> 29/12, pouco mais de uma hora antes de ir ao ar, e o crédito voltou. Ela não tem
+> data: entra na terça seguinte à R15, **12/01/2027**.
+>
+> **Efeito colateral bom:** como tudo foi para depois de 01/01, a R13 de 05/01
+> também passou a caber na assinatura nova — antes ela ia "como está" só porque
+> sairia antes do limite zerar.
 >
 > **Em 29/12 só a R14 trocou de abertura; a R15 ficou para janeiro.** Os dois
 > clipes novos chegaram e as duas peças foram renderizadas, mas o staging do
