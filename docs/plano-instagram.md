@@ -477,6 +477,19 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
   o `teto` da fala tem de ser 5,4s. Com teto de 4,2s o gerador a comprimiu para
   +22% — acima de +20% a leitura soa artificial, e é justamente o nome da marca
   que sairia corrido. A cena pede 150 quadros (5s).
+- **Duas peças seguidas não abrem no mesmo clipe** (29/12/2026). As três da fila
+  abriam no mesmo `discussao.mp4` — R14, R13 e R15, em nove dias —, e ele ainda é
+  fundo da R7, publicada. As capas eram diferentes entre si, então a grade do perfil
+  não repetia; o que repetia eram os cinco primeiros segundos, que é onde o reel
+  ganha ou perde o dedo. Footage repetido no **meio** de um reel não incomoda
+  ninguém; a primeira cena é a única que todo mundo vê. Antes de agendar, conferir
+  com que clipe abrem as duas peças anteriores da fila.
+- **A abertura mostra o assunto da peça, não gente genérica.** O mesmo caso de 29/12
+  revelou um erro maior que a repetição: a R14 fala do que o grupo *escreve* e abria
+  em gente **conversando**; a R15 fala de quem **não** apareceu e abria em cinco que
+  apareceram. Clipe de roda à noite serve para quase tudo, e é por isso que ele não
+  serve para nada. Prompts novos em
+  `marketing/instagram/prompts-flow-aberturas.md`.
 - **Legenda:** primeiras ~125 caracteres são o que aparece na busca antes do "mais"
   ([Dinheiro da Minha Empresa](https://dinheirodaminhaempresa.com/onclick/instagram-legenda-pesquisavel-seo-social-2026/)) —
   então a palavra-chave vai na **primeira linha**, nunca no fim.
@@ -2005,7 +2018,15 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > e `locucao-r15.mjs`. Nenhum clipe novo: tudo saiu do `public/`.
 >
 > **As duas capas não podem usar o mesmo clipe** — na grade ficam lado a lado e
-> parecem a mesma peça. A R14 usa `discussao.mp4`, a R15 `comemoracao.mp4`.
+> parecem a mesma peça. A R14 usa `c3_gol.mp4`, a R15 `comemoracao.mp4`.
+>
+> **A capa da R14 era `discussao.mp4` e mudou duas vezes em 29/12.** Quando a
+> abertura trocou, a capa foi junto, para `abre_celulares.mp4` — e ficou **preta**:
+> o degradê da `Capa` já é pesado, e sobre um clipe cuja única luz é a tela dos
+> celulares não sobra imagem nenhuma, só um bloco escuro na grade. Acabou em
+> `c3_gol.mp4`, que está no próprio reel e é claro o bastante para aguentar o
+> degradê. A regra que fica: **capa pede clipe claro**, e capa escura se confere
+> renderizando o still antes de subir, não depois.
 >
 > **Título de capa cabe em pouco:** "O QUE ELE ESCREVE × O QUE QUER DIZER"
 > quebrava em quatro linhas a 124px e atropelava o subtítulo. Na capa vai o
@@ -2015,9 +2036,23 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 >
 > | Peça | Quando | job_id |
 > |---|---|---|
-> | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `4a9da542d76f4c7b82deac4d4178b119` |
+> | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `885c7d4208344f7a975e81e1874cc018` |
 > | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `764eaad769d144a09a16341025d9e921` |
 > | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `fe5907092f8343998d676f2b273be9cc` |
+>
+> **Em 29/12 só a R14 trocou de abertura; a R15 ficou para janeiro.** Os dois
+> clipes novos chegaram e as duas peças foram renderizadas, mas o staging do
+> Upload-Post tem **limite mensal de 20 arquivos** e a R14 (vídeo + capa) gastou os
+> dois últimos de dezembro. O limite zera em **01/01/2027**, e a R15 só sai em
+> 07/01: dá seis dias de folga. O `out/r15-desculpas.mp4` já está renderizado com a
+> abertura nova — em janeiro é só subir e trocar, que o agendado `fe5907…` ainda
+> carrega o vídeo velho.
+>
+> **Esse limite é de arquivos, não de bytes, e conta cada troca.** Trocar a mídia de
+> um agendamento custa dois arquivos (vídeo e capa) toda vez, mesmo que o
+> cancelamento devolva o crédito do post. Três peças trocadas duas vezes em dezembro
+> deram nos 20. Antes de reagendar em lote no fim do mês, contar quantos arquivos
+> sobram.
 >
 > **O agendado da R15 foi trocado em 28/12**, quando os dois últimos clipes
 > chegaram. O `edit_scheduled` muda texto e data, **nunca a mídia**: trocar o
