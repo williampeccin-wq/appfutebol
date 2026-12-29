@@ -477,6 +477,19 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
   o `teto` da fala tem de ser 5,4s. Com teto de 4,2s o gerador a comprimiu para
   +22% — acima de +20% a leitura soa artificial, e é justamente o nome da marca
   que sairia corrido. A cena pede 150 quadros (5s).
+- **Duas peças seguidas não abrem no mesmo clipe** (29/12/2026). As três da fila
+  abriam no mesmo `discussao.mp4` — R14, R13 e R15, em nove dias —, e ele ainda é
+  fundo da R7, publicada. As capas eram diferentes entre si, então a grade do perfil
+  não repetia; o que repetia eram os cinco primeiros segundos, que é onde o reel
+  ganha ou perde o dedo. Footage repetido no **meio** de um reel não incomoda
+  ninguém; a primeira cena é a única que todo mundo vê. Antes de agendar, conferir
+  com que clipe abrem as duas peças anteriores da fila.
+- **A abertura mostra o assunto da peça, não gente genérica.** O mesmo caso de 29/12
+  revelou um erro maior que a repetição: a R14 fala do que o grupo *escreve* e abria
+  em gente **conversando**; a R15 fala de quem **não** apareceu e abria em cinco que
+  apareceram. Clipe de roda à noite serve para quase tudo, e é por isso que ele não
+  serve para nada. Prompts novos em
+  `marketing/instagram/prompts-flow-aberturas.md`.
 - **Legenda:** primeiras ~125 caracteres são o que aparece na busca antes do "mais"
   ([Dinheiro da Minha Empresa](https://dinheirodaminhaempresa.com/onclick/instagram-legenda-pesquisavel-seo-social-2026/)) —
   então a palavra-chave vai na **primeira linha**, nunca no fim.
