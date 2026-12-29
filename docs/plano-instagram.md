@@ -2076,8 +2076,15 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > data: entra na terça seguinte à R15, **12/01/2027**.
 >
 > **Efeito colateral bom:** como tudo foi para depois de 01/01, a R13 de 05/01
-> também passou a caber na assinatura nova — antes ela ia "como está" só porque
-> sairia antes do limite zerar.
+> também coube na assinatura nova — antes ela ia "como está" só porque sairia
+> antes do limite zerar. Foi refeita no mesmo dia: **as três peças da fila têm o
+> mesmo último quadro.**
+>
+> **Na R13 o Play e o iPhone aparecem duas vezes**, porque a `CenaLojas` já os
+> mostra uns dez segundos antes do fim. É deliberado: a cena de lojas é o meio do
+> argumento, a assinatura é o último quadro — o que fica na tela quando a pessoa
+> decide se vai atrás, e o único que ela vê se pular para o fim. A peça passou de
+> 68,3s para **70,4s** (2112 quadros).
 >
 > **Em 29/12 só a R14 trocou de abertura; a R15 ficou para janeiro.** Os dois
 > clipes novos chegaram e as duas peças foram renderizadas, mas o staging do
