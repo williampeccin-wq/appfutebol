@@ -469,14 +469,27 @@ Legenda de pilar: **1** dor do admin · **2** o app resolvendo · **3** resenha 
   assinatura**; só escrita já foi reprovada uma vez, em 15/12. Vale também para
   peça fria, onde o produto não aparece em lugar nenhum: quem chega pelo explorar
   não sabe de quem é o vídeo, e a arroba no canto é pequena e some contra footage
-  claro. O que **não** entra nessa tela é selo de loja e endereço do site — isso
-  transformaria a peça fria em anúncio, que é o oposto do que ela existe para ser.
-  Em peça de produto, a tela de onde baixar continua existindo; a assinatura é a
-  última mesmo assim.
+  claro. Em peça de produto, a tela de onde baixar continua existindo; a
+  assinatura é a última mesmo assim.
+- **A assinatura leva quatro coisas, e as quatro em todo reel** (29/12/2026):
+  escudo, "Convoca. Joga. **Resenha.**", **`@convocados.app`** e **como instalar** —
+  o selo do Google Play e, logo abaixo, o caminho do iPhone ("abra
+  convocados.app.br e toque em *Adicionar à Tela de Início*"). A locução continua
+  lendo só a assinatura; o resto é escrito.
+  **Isto revoga a regra de 28/12**, que mantinha selo de loja e endereço fora da
+  peça fria para ela não virar anúncio. O William assistiu às três peças seguidas
+  e o que saltou foi a falta de uniformidade: nenhuma dizia a arroba no fim,
+  nenhuma trazia o selo, e nenhuma avisava que no iPhone também dá — que é a
+  dúvida mais comum de quem vê o app num reel. Sem a arroba e sem o caminho de
+  instalar, quem chega pelo explorar assiste, gosta e não tem o que fazer com
+  aquilo. **Uniformidade vale mais que a pureza da peça fria.**
+  O bloco do iPhone não é detalhe: o app **não está na App Store**, e quem não lê
+  isso conclui que o produto é só de Android e sai.
 - **A assinatura não pode ser acelerada.** Ela leva 4,6s na voz da casa (+8%), e
   o `teto` da fala tem de ser 5,4s. Com teto de 4,2s o gerador a comprimiu para
   +22% — acima de +20% a leitura soa artificial, e é justamente o nome da marca
-  que sairia corrido. A cena pede 150 quadros (5s).
+  que sairia corrido. A cena pede **210 quadros (7s)** desde 29/12 — eram 150, e
+  não davam tempo de ler o bloco do iPhone, que é o mais longo da tela.
 - **Duas peças seguidas não abrem no mesmo clipe** (29/12/2026). As três da fila
   abriam no mesmo `discussao.mp4` — R14, R13 e R15, em nove dias —, e ele ainda é
   fundo da R7, publicada. As capas eram diferentes entre si, então a grade do perfil
@@ -2039,6 +2052,14 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `885c7d4208344f7a975e81e1874cc018` |
 > | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `764eaad769d144a09a16341025d9e921` |
 > | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `fe5907092f8343998d676f2b273be9cc` |
+>
+> **A assinatura uniforme não alcançou a R14 de 29/12.** No mesmo dia, depois de
+> assistir às três, o William pediu arroba, selo do Play e a linha do iPhone em
+> todas. As duas peças foram refeitas e renderizadas — mas o staging já estava
+> esgotado, e o `upload_video` com caminho local é recusado ("This hosted server
+> cannot read file paths"), então **não havia como subir nada antes do meio-dia**.
+> A R13 de 05/01 o William já tinha decidido deixar como está. A assinatura
+> completa estreia na R15, em 07/01.
 >
 > **Em 29/12 só a R14 trocou de abertura; a R15 ficou para janeiro.** Os dois
 > clipes novos chegaram e as duas peças foram renderizadas, mas o staging do
