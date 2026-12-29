@@ -95,6 +95,33 @@ chamando e o cara não responde — que é literalmente a desculpa número 1 do 
 
 ---
 
+## O que os dois clipes exigiram quando chegaram (29/12/2026)
+
+Os dois saíram do Flow **como o prompt pediu**, na primeira rodada: `720x1280`,
+4,03s, 24 fps, como todos os outros. Mas montar não foi só trocar o nome do arquivo.
+
+**O véu teve de cair quase pela metade.** A R14 estava em `escurece 0.52` e a R15 em
+`0.54`, calibrados para o `discussao.mp4`, que é um clipe de refletor. Os dois novos
+são escuros de propósito — a única luz é a tela do celular —, e com o véu antigo a
+roda e o sofá sumiam. Foram para **0,30 na R14 e 0,32 na R15**. É a mesma armadilha
+que já tinha mordido nos cinco clipes das desculpas: **véu é por clipe, nunca por
+peça.**
+
+**O texto subiu nas duas.** Com o assunto na metade de baixo, o título no lugar de
+sempre caía justamente em cima dele — na R14 o carimbo pousava nos celulares, que
+são a piada inteira. Título e carimbo foram para o alto, no escuro:
+
+| Peça | Título | Carimbo |
+|---|---|---|
+| R14 | 560 → **250** | 1060 → **540** |
+| R15 | 520 → **230** | 1040 → **560** |
+
+**E a capa da R14 teve de mudar duas vezes.** Como o `discussao.mp4` deixou de
+aparecer na peça, a capa foi junto para `abre_celulares.mp4` — e saiu **preta**: o
+degradê da `Capa` é pesado e sobre um clipe sem luz não sobra imagem, só um bloco
+escuro na grade. Ficou em `c3_gol.mp4`, que está no próprio reel e aguenta o
+degradê. **Capa pede clipe claro**, e isso se confere no still antes de subir.
+
 ## Depois de gerar
 
 Salvar os dois em `~/Downloads/convocados-video/public/` com exatamente esses nomes.
@@ -111,6 +138,13 @@ depois, que é a ordem que não perde o horário.
 
 **Um de cada vez serve.** As duas peças são independentes: trocar só a da R15 já
 desfaz a sequência de três, porque sobram R14 e R13 com sete dias entre elas.
+
+**Em 29/12 só a R14 chegou a subir.** Os dois clipes foram instalados e as duas
+peças renderizadas, mas o staging do Upload-Post tem limite de **20 arquivos por
+mês** e a R14 (vídeo + capa) gastou os dois últimos de dezembro. O limite zera em
+**01/01/2027** e a R15 só sai em 07/01. O `out/r15-desculpas.mp4` já está pronto com
+a abertura nova; falta subir e trocar o agendado `fe5907092f8343998d676f2b273be9cc`,
+que ainda carrega o vídeo velho.
 
 ## A regra que fica
 

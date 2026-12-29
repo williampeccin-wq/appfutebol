@@ -2018,7 +2018,15 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > e `locucao-r15.mjs`. Nenhum clipe novo: tudo saiu do `public/`.
 >
 > **As duas capas não podem usar o mesmo clipe** — na grade ficam lado a lado e
-> parecem a mesma peça. A R14 usa `discussao.mp4`, a R15 `comemoracao.mp4`.
+> parecem a mesma peça. A R14 usa `c3_gol.mp4`, a R15 `comemoracao.mp4`.
+>
+> **A capa da R14 era `discussao.mp4` e mudou duas vezes em 29/12.** Quando a
+> abertura trocou, a capa foi junto, para `abre_celulares.mp4` — e ficou **preta**:
+> o degradê da `Capa` já é pesado, e sobre um clipe cuja única luz é a tela dos
+> celulares não sobra imagem nenhuma, só um bloco escuro na grade. Acabou em
+> `c3_gol.mp4`, que está no próprio reel e é claro o bastante para aguentar o
+> degradê. A regra que fica: **capa pede clipe claro**, e capa escura se confere
+> renderizando o still antes de subir, não depois.
 >
 > **Título de capa cabe em pouco:** "O QUE ELE ESCREVE × O QUE QUER DIZER"
 > quebrava em quatro linhas a 124px e atropelava o subtítulo. Na capa vai o
@@ -2028,9 +2036,23 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 >
 > | Peça | Quando | job_id |
 > |---|---|---|
-> | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `4a9da542d76f4c7b82deac4d4178b119` |
+> | R14 — o idioma do grupo | **terça, 29/12/2026, 12h** | `885c7d4208344f7a975e81e1874cc018` |
 > | R13 — e o caixa, como tá? | terça, 05/01/2027, 12h | `764eaad769d144a09a16341025d9e921` |
 > | R15 — as 5 desculpas | **quinta, 07/01/2027, 12h** | `fe5907092f8343998d676f2b273be9cc` |
+>
+> **Em 29/12 só a R14 trocou de abertura; a R15 ficou para janeiro.** Os dois
+> clipes novos chegaram e as duas peças foram renderizadas, mas o staging do
+> Upload-Post tem **limite mensal de 20 arquivos** e a R14 (vídeo + capa) gastou os
+> dois últimos de dezembro. O limite zera em **01/01/2027**, e a R15 só sai em
+> 07/01: dá seis dias de folga. O `out/r15-desculpas.mp4` já está renderizado com a
+> abertura nova — em janeiro é só subir e trocar, que o agendado `fe5907…` ainda
+> carrega o vídeo velho.
+>
+> **Esse limite é de arquivos, não de bytes, e conta cada troca.** Trocar a mídia de
+> um agendamento custa dois arquivos (vídeo e capa) toda vez, mesmo que o
+> cancelamento devolva o crédito do post. Três peças trocadas duas vezes em dezembro
+> deram nos 20. Antes de reagendar em lote no fim do mês, contar quantos arquivos
+> sobram.
 >
 > **O agendado da R15 foi trocado em 28/12**, quando os dois últimos clipes
 > chegaram. O `edit_scheduled` muda texto e data, **nunca a mídia**: trocar o
