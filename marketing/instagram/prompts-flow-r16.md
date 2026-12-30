@@ -63,18 +63,43 @@ um clipe noturno, porque o gradiente da `Capa` é pesado. A segunda é que o sol
 estourado joga contra a frase da capa, que é **"e não é o calor"**. A imagem diz
 calor, o texto diz que não é isso que mata.
 
-## Quando os clipes chegarem
+## Os clipes chegaram (30/12/2026)
 
-Os dois arquivos em `public/` hoje são **cópias de clipes antigos**, postas ali só
-para conferir tipografia e tempo. Trocar é copiar por cima, com os mesmos nomes —
-não há linha de código para mexer:
+`Empty_soccer_field_at_night` virou `jan_quadra_vazia.mp4` e
+`Empty_soccer_field_at_noon` virou `jan_quadra_sol.mp4`. Os dois vieram como o
+resto do Flow do William: 720×1280, 4,03 s, 24 fps. Vieram certos — quadra vazia,
+rede rasgada, garrafa caída, refletor com insetos; nenhuma pessoa, nenhuma marca.
+
+**E "não há linha de código para mexer" estava errado.** Trocar o arquivo é só
+copiar por cima, mas o véu **não** sobrevive à troca, e foi preciso mexer em três
+lugares:
+
+- **As duas cenas de footage escureceram de 0,34 e 0,42 para 0,10 e 0,18.** O
+  clipe da noite tem um refletor só e já é quase preto; o véu antigo, calibrado
+  no acervo antigo, apagava a rede, a garrafa e o gramado e deixava um borrão.
+- **A `Capa` ganhou a prop `veu`**, com o gradiente de sempre como padrão. O
+  gradiente da casa é mais pesado no pé (0,92) do que no topo, porque foi feito
+  para clipe noturno. Na capa clara isso apagava justamente o gramado no sol: a
+  capa lia como noite, contra a frase "e não é o calor".
+- **O véu da capa da R16 inverteu**: 0,20 no topo, 0,80 em 31%, 0,34 no pé. Assim
+  o céu estourado continua céu de meio-dia, o gramado continua verde, e o título
+  branco ainda tem fundo escuro embaixo dele.
+
+Duas tentativas antes dessa falharam e valem como aviso. Um véu chapado de 0,82
+no topo deixou o céu cinza-chumbo: lia como dia nublado. E uma rampa curta (0,30
+até 27%) criou uma **emenda horizontal visível** no céu, que lê como defeito. O
+céu só aceita rampa longa.
+
+## Quando trocar o clipe de novo
+
+Copiar por cima, com os mesmos nomes:
 
 ```bash
 cp ~/Downloads/<arquivo-do-flow>.mp4 ~/Downloads/convocados-video/public/jan_quadra_vazia.mp4
 ```
 
 Depois rode `npx remotion render R16Janeiro out/r16-janeiro.mp4` e
-`npx remotion still R16Capa out/r16-capa.png`, e **confira o quadro da capa antes
-de subir**. O véu de cada cena é calibrado por clipe, nunca por peça: a abertura
-está em 0,34 e a virada em 0,42, valores pensados para um clipe noturno e escuro.
-Se o que chegar do Flow vier mais claro, esses dois números sobem.
+`npx remotion still R16Capa out/r16-capa.png` — e **olhe um quadro de cada antes
+de confiar nos números acima**. O véu é do clipe, nunca da peça: clipe mais claro
+pede véu mais pesado, clipe mais escuro pede véu mais leve, e o da capa tem ainda
+a conta extra de deixar o título branco legível.
