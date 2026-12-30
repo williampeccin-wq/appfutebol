@@ -2069,12 +2069,13 @@ fato estraga a pelada, e é o que o produto resolve — mas a peça não diz iss
 > cota de posts não aperta — em 29/12 estavam 2 de 10 usados, e ela só vira em
 > 24/01.
 >
-> **A R16 depende de duas coisas antes de poder subir**, e nenhuma delas é o
-> limite do Upload-Post: os dois clipes de quadra vazia que o William gera no
-> Flow (`marketing/instagram/prompts-flow-r16.md`), e o render refeito depois da
-> troca. O `out/r16-janeiro.mp4` de 29/12 é **maquete**: os dois arquivos de
-> footage em `public/` são cópias de clipes antigos, postas ali só para conferir
-> tipografia e tempo.
+> **A R16 está pronta desde 30/12.** Os dois clipes de quadra vazia chegaram do
+> Flow, entraram em `public/` e o render foi refeito: 39,47 s, com a capa da
+> quadra no sol. O que travava a peça saiu; o que trava agora é só o staging.
+> A troca mexeu no código, ao contrário do que o doc dos prompts previa — o véu
+> das duas cenas de footage caiu de 0,34 e 0,42 para 0,10 e 0,18, porque o clipe
+> noturno veio quase preto, e a `Capa` ganhou a prop `veu` para não apagar o
+> gramado no sol. O detalhe está em `marketing/instagram/prompts-flow-r16.md`.
 >
 > **Em 29/12 a R14 saiu da fila e a publicação inteira foi para janeiro.** Depois
 > de assistir às três peças, o William pediu arroba, selo do Play e a linha do
@@ -2223,8 +2224,10 @@ que lia como defeito — e ainda deixava o terço de baixo do quadro vazio.
 
 **Footage:** só duas cenas usam vídeo, as duas de quadra vazia; as seis do meio
 rodam no gradiente navy. Os dois clipes são **gerados**, porque o acervo inteiro
-tem gente na tela e clipe com jogador diz o contrário do que a peça diz. Prompts
-em [`marketing/instagram/prompts-flow-r16.md`](../marketing/instagram/prompts-flow-r16.md).
+tem gente na tela e clipe com jogador diz o contrário do que a peça diz. Chegaram
+do Flow em 30/12 e custaram véu novo nas duas cenas e uma prop `veu` na `Capa`:
+prompts e a lição em
+[`marketing/instagram/prompts-flow-r16.md`](../marketing/instagram/prompts-flow-r16.md).
 
 **Legenda da R16:**
 ```
